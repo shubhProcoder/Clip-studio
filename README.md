@@ -8,11 +8,13 @@
 
 ## Preview
 
-### Landing Showcase (`/welcome` — "Heat on Ink")
+### Landing Showcase (`/welcome` — Editorial Engineering × Creative Production Software)
 
 ![Clip Studio Landing Page](./docs/landing_preview.png)
 
+### Studio Dashboard (`/#/home`)
 
+![Clip Studio Interface](./docs/preview.png)
 
 ## Features
 
@@ -33,8 +35,8 @@
 | **Media & Video Processing** | FFmpeg 6+, OpenCV, MediaPipe, Canvas API |
 | **Speech & Audio Intelligence** | Faster-Whisper (OpenAI Whisper via CTranslate2), RNNoise, libass |
 | **Highlight & Narrative Engine** | Multimodal heuristic scoring, Local LLM / Ollama fallback pass |
-| **Studio Web Dashboard** | Python Async HTTP Engine, Modern Vanilla JS, HTML5, Lucide Icons |
-| **Landing & Motion** | GSAP 3.13 (ScrollTrigger, SplitText), Lenis, Self-hosted Geist Sans & Mono, Strict `self`-only CSP |
+| **Studio Web Dashboard** | Python stdlib `ThreadingHTTPServer` (no framework), Modern Vanilla JS, HTML5, Lucide SVG icons |
+| **Landing & Motion** | Pure CSS3 & Interactive SVG telemetry timeline, strict 'self'-only CSP, zero external CDN, zero innerHTML |
 | **Draft Synthesis** | Native CapCut Desktop JSON Project Schema Engine |
 | **Deployment / Environment** | Local PC (Windows, macOS, Linux), Google Colab (T4 GPU) |
 
@@ -49,6 +51,7 @@ Clip-studio/
 │   ├── facecam.py        # Hybrid facecam border geometry & tracking fusion
 │   ├── creators.py       # Multi-creator workspaces & isolated brand kits
 │   ├── publish/          # Multi-platform publishing queue & scheduler
+│   ├── live/             # Real-time ingest, rolling ASR & clip triggers
 │   ├── dashboard/        # Studio web server, REST API, reframe editor & /welcome landing
 │   │   └── static/       # tokens.css, landing.{html,css,js}, vendored GSAP/Lenis & Geist fonts
 │   ├── asr.py            # Faster-Whisper chunked transcription engine
@@ -99,7 +102,7 @@ The following log details the development cadence and milestones achieved during
 
 | Date | Commit Hash | Scope & Description | Key Files Touched |
 |---|---|---|---|
-| **2026‑11‑25** | `942d619` | `chore(release): polish Clip Studio documentation, Colab notebook, and test fixtures` | `README.md`, `pyproject.toml`, `docs/`, `notebooks/` |
+| **2026‑11‑25** | `2c01083` | `chore(release): polish Clip Studio documentation, Colab notebook, and test fixtures` | `README.md`, `pyproject.toml`, `docs/`, `notebooks/` |
 | **2026‑11‑25** | `f2cc707` | `feat(workspaces-publishing): creator workspaces, multi-platform publishing queue, and scheduler` | `creators.py`, `publish/queue.py`, `dashboard/publishing.py` |
 | **2026‑11‑25** | `350d67a` | `feat(facecam): hybrid border geometry and face tracking fusion` | `facecam.py`, `layout.py`, `tests/test_facecam.py` |
 | **2026‑11‑24** | `6585ac2` | `feat(gaming): game profile registry, GTA VI event context, and unique chat reactions` | `games.py`, `chat.py`, `tests/test_games.py` |
