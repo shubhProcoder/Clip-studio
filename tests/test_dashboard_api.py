@@ -71,6 +71,11 @@ def test_index_static_and_headers(dash):
         "tokens.css",
         "landing.css",
         "landing.js",
+        "landing/hero-portal.js",
+        "landing/studio-monitor.js",
+        "landing/pipeline-scrub.js",
+        "landing/capabilities-bento.js",
+        "landing/local-architecture.js",
         "icons-sprite.svg",
         "vendor/gsap.min.js",
         "vendor/ScrollTrigger.min.js",
@@ -87,6 +92,8 @@ def test_index_static_and_headers(dash):
     landing_html = (server.STATIC_DIR / "landing.html").read_text(encoding="utf-8")
     assert "<style" not in landing_html and "https://fonts.googleapis.com" not in landing_html
     assert "innerHTML" not in (server.STATIC_DIR / "landing.js").read_text(encoding="utf-8")
+    for mod in ("hero-portal", "studio-monitor", "pipeline-scrub", "capabilities-bento", "local-architecture"):
+        assert "innerHTML" not in (server.STATIC_DIR / "landing" / f"{mod}.js").read_text(encoding="utf-8"), mod
 
 
 def body_of_index(dash) -> str:

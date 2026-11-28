@@ -55,6 +55,11 @@ STATIC_TYPES = {
     "editor.js": "application/javascript; charset=utf-8",
     "theme.js": "application/javascript; charset=utf-8",
     "landing.js": "application/javascript; charset=utf-8",
+    "landing/hero-portal.js": "application/javascript; charset=utf-8",
+    "landing/studio-monitor.js": "application/javascript; charset=utf-8",
+    "landing/pipeline-scrub.js": "application/javascript; charset=utf-8",
+    "landing/capabilities-bento.js": "application/javascript; charset=utf-8",
+    "landing/local-architecture.js": "application/javascript; charset=utf-8",
     "vendor/gsap.min.js": "application/javascript; charset=utf-8",
     "vendor/ScrollTrigger.min.js": "application/javascript; charset=utf-8",
     "vendor/SplitText.min.js": "application/javascript; charset=utf-8",
@@ -76,6 +81,7 @@ STATIC_TYPES = {
     "media/monitor-vertical.mp4": "video/mp4",
     "media/monitor-poster.jpg": "image/jpeg",
     "logo.png": "image/png",
+    "studio_preview.png": "image/png",
     "styles_gallery.jpg": "image/jpeg",
 }
 FILE_TYPES = {

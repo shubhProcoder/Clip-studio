@@ -1,33 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>StreamClipper — Stream clipping, engineered.</title>
+<title>Clip Studio — Gaming moments, found and framed automatically.</title>
 <link rel="icon" href="/static/logo.png">
 <link rel="preload" href="/static/fonts/geist-sans-300.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/static/fonts/geist-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/static/fonts/geist-mono-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/static/tokens.css">
 <link rel="stylesheet" href="/static/landing.css">
 <script src="/static/vendor/gsap.min.js" defer></script>
 <script src="/static/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/static/vendor/SplitText.min.js" defer></script>
 <script src="/static/vendor/lenis.min.js" defer></script>
+<script src="/static/landing/hero-portal.js" defer></script>
+<script src="/static/landing/studio-monitor.js" defer></script>
+<script src="/static/landing/pipeline-scrub.js" defer></script>
+<script src="/static/landing/capabilities-bento.js" defer></script>
+<script src="/static/landing/local-architecture.js" defer></script>
 <script src="/static/landing.js" defer></script>
 </head>
+
 <body data-media="{{MEDIA}}">
 
+<!-- ═══ Adaptive Floating Pill Navbar ═══ -->
 <header class="nav-wrap" id="nav-wrap">
-  <nav class="nav-pill" aria-label="Primary">
+  <nav class="nav-pill" id="nav-pill" aria-label="Primary">
     <a class="nav-brand" href="/welcome">
-      <img src="/static/logo.png" alt="" width="24" height="24">
-      <span>StreamClipper</span>
+      <img src="/static/logo.png" alt="" width="22" height="22">
+      <span class="brand-name">Clip Studio</span>
+      <span class="brand-dot" aria-hidden="true"></span>
     </a>
 
     <ul class="nav-links" id="nav-links">
-      <li><a href="#monitor">Monitor</a></li>
-      <li><a href="#pipeline">Pipeline</a></li>
-      <li><a href="#capabilities">Capabilities</a></li>
+      <li><a href="#signals">Multi-Signal</a></li>
+      <li><a href="#monitor">Simulator</a></li>
+      <li><a href="#workflow">Workflow</a></li>
+      <li><a href="#architecture">Architecture</a></li>
       <li><a href="https://github.com/shubhProcoder/Clip-studio" target="_blank" rel="noopener">GitHub</a></li>
     </ul>
 
@@ -43,60 +54,320 @@
   </nav>
 
   <div class="nav-drawer" id="nav-drawer" hidden>
-    <a href="#monitor">Monitor</a>
-    <a href="#pipeline">Pipeline</a>
-    <a href="#capabilities">Capabilities</a>
+    <a href="#signals">Multi-Signal</a>
+    <a href="#monitor">Simulator</a>
+    <a href="#workflow">Workflow</a>
+    <a href="#architecture">Architecture</a>
     <a href="https://github.com/shubhProcoder/Clip-studio" target="_blank" rel="noopener">GitHub</a>
   </div>
 </header>
 
 <main>
-  <section class="hero" aria-labelledby="hero-title">
+  <!-- ═══ Hero Section: Void Obsidian Broadcast Stage & Kinetic Aperture ═══ -->
+  <section class="hero" id="hero" aria-labelledby="hero-title">
+    <!-- Perimeter Calibration Marks & Swiss Viewfinder Crosshairs -->
+    <div class="hero-calibration" aria-hidden="true">
+      <span class="vf-mark vf-tl">+</span>
+      <span class="vf-mark vf-tr">+</span>
+      <span class="vf-mark vf-bl">+</span>
+      <span class="vf-mark vf-br">+</span>
+
+      <span class="cal-tag cal-tl">01_DETECTION</span>
+      <span class="cal-tag cal-tr">LOCAL_COMPUTE // 60FPS</span>
+      <span class="cal-tag cal-ml">-14 LUFS</span>
+      <span class="cal-tag cal-mr">-14 LUFS</span>
+      <span class="cal-tag cal-bl">18vw_APERTURE</span>
+      <span class="cal-tag cal-br">18vw_APERTURE</span>
+    </div>
+
+    <!-- Restrained Kinetic Typography Aperture (CLIP STUDIO) -->
+    <div class="hero-aperture-stage" aria-hidden="true">
+      <svg class="hero-aperture-svg" viewBox="0 0 1440 340" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <mask id="clip-studio-mask">
+            <rect x="0" y="0" width="1440" height="340" fill="black"/>
+            <text x="0" y="0" text-anchor="middle" transform="translate(720 264) scale(0.78 1.24)" class="aperture-mask-text" fill="white">CLIP STUDIO</text>
+          </mask>
+        </defs>
+        <g mask="url(#clip-studio-mask)">
+          <foreignObject x="0" y="0" width="1440" height="340">
+            <canvas class="hero-portal-canvas" id="hero-portal-canvas" width="1440" height="340"></canvas>
+          </foreignObject>
+        </g>
+        <text x="0" y="0" text-anchor="middle" transform="translate(720 264) scale(0.78 1.24)" class="aperture-ghost-text">CLIP STUDIO</text>
+      </svg>
+    </div>
+
+    <!-- Layer B: Editorial Headline & Actions -->
     <div class="hero-inner">
       <h1 class="hero-title" id="hero-title">
-        Stream clipping, <span class="heat-word">engineered.</span>
+        Your best plays. Captured.<span class="rec-dot" aria-hidden="true"></span>
       </h1>
+
       <p class="hero-sub">
-        Finds the 1v4 clutch from audio spikes and the kill feed, reframes facecam to 9:16, and renders captioned MP4s locally.
+        Turn gameplay into share-ready highlights. Detect, crop and export clips locally, without hours of manual editing.
       </p>
+
       <div class="hero-actions">
         <a class="btn-primary" href="/#/home" data-open-studio>
           <span>Open Studio</span>
           <svg class="ic" width="16" height="16" aria-hidden="true"><use href="/static/icons-sprite.svg#ic-arrow-right"/></svg>
         </a>
-        <a class="btn-ghost" href="https://github.com/shubhProcoder/Clip-studio" target="_blank" rel="noopener">
-          View source
+        <a class="btn-secondary" href="https://github.com/shubhProcoder/Clip-studio" target="_blank" rel="noopener">
+          <svg class="ic" width="15" height="15" aria-hidden="true"><use href="/static/icons-sprite.svg#ic-crosshair"/></svg>
+          <span>View source</span>
         </a>
       </div>
-      <div class="proof-chips" aria-label="Local-first guarantees">
-        <span class="proof-chip">
-          <svg class="ic" width="14" height="14" aria-hidden="true"><use href="/static/icons-sprite.svg#ic-shield-check"/></svg>
-          <span class="chip-full">0 cloud uploads</span>
-          <span class="chip-short">0 uploads</span>
-        </span>
-        <span class="proof-chip">
-          <svg class="ic" width="14" height="14" aria-hidden="true"><use href="/static/icons-sprite.svg#ic-cpu"/></svg>
-          <span class="chip-full">100% local GPU/CPU</span>
-          <span class="chip-short">Local GPU/CPU</span>
-        </span>
+    </div>
+
+    <!-- Layer C: Fold Bridge into Obsidian Monitor Preview (Zero overlapping badges) -->
+    <div class="hero-monitor-peek" aria-hidden="true">
+      <div class="hmp-bezel">
+        <div class="hmp-topbar">
+          <div class="hmp-brand">
+            <span class="hmp-live-dot"></span>
+            <span class="hmp-title">Studio Monitor</span>
+            <span class="hmp-sep">·</span>
+            <span class="hmp-mode">Live Clipping Simulator</span>
+          </div>
+          <div class="hmp-metrics">
+            <span class="hmp-fps">60 FPS</span>
+            <span class="hmp-tc">00:42:19:54</span>
+          </div>
+        </div>
+
+        <div class="hmp-workspace">
+          <div class="hmp-pane hmp-source">
+            <div class="hmp-pane-head">16:9 SOURCE</div>
+            <div class="hmp-viewport-box">
+              <div class="hmp-reticle">
+                <span class="hr-c hr-tl"></span>
+                <span class="hr-c hr-tr"></span>
+                <span class="hr-c hr-bl"></span>
+                <span class="hr-c hr-br"></span>
+                <span class="hmp-cam-tag">CAM · 0.99</span>
+              </div>
+              <div class="hmp-hud-pill">ELIMINATED · 1v4 CLUTCH</div>
+            </div>
+          </div>
+
+          <div class="hmp-pane hmp-output">
+            <div class="hmp-pane-head">9:16 OUTPUT</div>
+            <div class="hmp-vert-box">
+              <div class="hmp-vert-cap">NO WAY THAT HIT</div>
+            </div>
+          </div>
+
+          <div class="hmp-pane hmp-log">
+            <div class="hmp-pane-head">DETECTION LOG</div>
+            <div class="hmp-log-card">
+              <span class="hlc-score">Score 94</span>
+              <span class="hlc-name">1v4 Overtime Clutch</span>
+            </div>
+            <div class="hmp-log-rows">
+              <div class="hlr-row"><span class="hlr-s">94</span><span>0:35–0:31</span><span class="hlr-m">1 ms</span></div>
+              <div class="hlr-row"><span class="hlr-s">93</span><span>0:33–0:32</span><span class="hlr-m">1 ms</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hmp-footer-strip">
+          <span class="hfs-label">dB / Frame</span>
+          <div class="hfs-ruler">
+            <span class="hfs-playhead"></span>
+          </div>
+          <div class="hfs-meter">
+            <span class="hm-b on"></span><span class="hm-b on"></span><span class="hm-b on"></span>
+            <span class="hm-b peak"></span><span class="hm-b peak"></span><span class="hm-b"></span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ═══ 3.2 Studio Monitor (hero visual & scroll set piece) ═══ -->
-  <section class="monitor-section" id="monitor" aria-label="Studio Monitor">
-    <div class="monitor-spill" id="monitor-spill" aria-hidden="true"></div>
+  <!-- ═══ SIGNATURE VISUALIZATION: Multi-Signal Intelligence ═══ -->
+  <section class="signals-section" id="signals" aria-labelledby="signals-title">
+    <div class="sec-head">
+      <div class="sec-kicker-row">
+        <span class="sec-kicker">Signature Visualization</span>
+        <span class="kicker-pill">Multi-Signal Intelligence</span>
+      </div>
+      <h2 class="sec-title" id="signals-title">How Clip Studio discovers candidate moments.</h2>
+      <p class="sec-desc">
+        Candidate clips are never triggered by simple volume thresholds. Clip Studio correlates five distinct telemetry layers simultaneously—isolating complete narrative arcs while eliminating false alarms.
+      </p>
+    </div>
+
+    <div class="timeline-container" id="timeline-container">
+      <!-- Top Scrubber Control & Scenarios -->
+      <div class="timeline-toolbar">
+        <div class="scenario-switches" role="group" aria-label="Candidate scenarios">
+          <button class="sc-btn on" type="button" data-scenario="clutch">
+            <span class="sc-dot emerald"></span>
+            <span>00:42:18 · 1v4 Overtime Clutch (Score 94)</span>
+          </button>
+          <button class="sc-btn" type="button" data-scenario="reaction">
+            <span class="sc-dot cobalt"></span>
+            <span>01:14:05 · Chat Explosion + Facecam Scream (Score 88)</span>
+          </button>
+          <button class="sc-btn" type="button" data-scenario="false_alarm">
+            <span class="sc-dot amber"></span>
+            <span>01:58:30 · Lobby False Alarm (Score 24 · REJECTED)</span>
+          </button>
+        </div>
+        <div class="timeline-hint">
+          <svg class="ic" width="13" height="13" aria-hidden="true"><use href="/static/icons-sprite.svg#ic-crosshair"/></svg>
+          <span>Hover or drag across timecode to inspect telemetry</span>
+        </div>
+      </div>
+
+      <!-- Real-time HUD Telemetry Readout Bar -->
+      <div class="telemetry-bar">
+        <div class="tb-item">
+          <span class="tb-label">TIMECODE</span>
+          <span class="tb-val mon-tc" id="tel-tc">00:42:18.40</span>
+        </div>
+        <div class="tb-item">
+          <span class="tb-label">AUDIO LOUDNESS</span>
+          <span class="tb-val" id="tel-audio">+18.4 dB (PEAK)</span>
+        </div>
+        <div class="tb-item">
+          <span class="tb-label">CHAT VELOCITY</span>
+          <span class="tb-val" id="tel-chat">84 msgs/s · 92% Unique</span>
+        </div>
+        <div class="tb-item">
+          <span class="tb-label">GAME / HUD OCR</span>
+          <span class="tb-val" id="tel-hud">ELIMINATED · 1v4 CLUTCH</span>
+        </div>
+        <div class="tb-item">
+          <span class="tb-label">MOTION QUALITY</span>
+          <span class="tb-val" id="tel-quality">PASS · High Dynamics (Δ 0.82)</span>
+        </div>
+        <div class="tb-item tb-decision">
+          <span class="tb-label">DECISION</span>
+          <span class="tb-val tb-accept" id="tel-decision">CANDIDATE ACCEPTED · 94</span>
+        </div>
+      </div>
+
+      <!-- 5-Lane Synchronized Signal Visualization Track -->
+      <div class="lanes-wrapper" id="lanes-wrapper">
+        <div class="playhead-line" id="timeline-playhead">
+          <div class="playhead-badge" id="playhead-badge">00:42:18</div>
+        </div>
+
+        <!-- Lane 1: Audio Energy & Loudness Peaks -->
+        <div class="signal-lane" data-lane="audio">
+          <div class="lane-header">
+            <span class="lane-tag">01 · AUDIO</span>
+            <span class="lane-name">Acoustic Loudness &amp; Screams</span>
+            <span class="lane-meta" id="lane-audio-meta">Baseline -24 dB · Scream Threshold +24 dB</span>
+          </div>
+          <div class="lane-graph">
+            <div class="lane-ruler-grid"></div>
+            <div class="lane-threshold-line audio-thresh"></div>
+            <svg class="lane-svg" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true">
+              <path class="svg-area audio-area" d="" id="svg-audio-area"></path>
+              <path class="svg-stroke audio-stroke" d="" id="svg-audio-stroke"></path>
+            </svg>
+            <div class="lane-marker-tag" id="audio-marker-tag">PAYOFF PEAK: +18.4 dB</div>
+          </div>
+        </div>
+
+        <!-- Lane 2: Chat Activity & Acceleration -->
+        <div class="signal-lane" data-lane="chat">
+          <div class="lane-header">
+            <span class="lane-tag">02 · CHAT</span>
+            <span class="lane-name">Unique-Viewer Velocity &amp; Hype Spikes</span>
+            <span class="lane-meta" id="lane-chat-meta">Anti-spam filtered · Hype tokens: "kekw", "poggers", "clip"</span>
+          </div>
+          <div class="lane-graph">
+            <div class="lane-ruler-grid"></div>
+            <svg class="lane-svg" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true">
+              <path class="svg-area chat-area" d="" id="svg-chat-area"></path>
+              <path class="svg-stroke chat-stroke" d="" id="svg-chat-stroke"></path>
+            </svg>
+            <div class="lane-marker-tag chat-marker" id="chat-marker-tag">VELOCITY: 84 MSGS/S (92% UNIQUE)</div>
+          </div>
+        </div>
+
+        <!-- Lane 3: Game & HUD OCR Context -->
+        <div class="signal-lane" data-lane="hud">
+          <div class="lane-header">
+            <span class="lane-tag">03 · GAME HUD</span>
+            <span class="lane-name">In-Game Events &amp; Computer Vision</span>
+            <span class="lane-meta">GTA V/VI, Valorant, CS2, Fortnite, LoL HUD templates</span>
+          </div>
+          <div class="lane-graph hud-track" id="hud-events-track">
+            <div class="lane-ruler-grid"></div>
+            <div class="hud-event-pill" id="hud-pill-active">
+              <span class="hep-type">EVENT</span>
+              <span class="hep-name" id="hud-pill-name">ELIMINATED · 1v4 CLUTCH</span>
+              <span class="hep-conf">CONF 0.98</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lane 4: Quality & Motion-Map Filter -->
+        <div class="signal-lane" data-lane="quality">
+          <div class="lane-header">
+            <span class="lane-tag">04 · QUALITY</span>
+            <span class="lane-name">Static Range &amp; Loading Screen Rejection</span>
+            <span class="lane-meta">FFmpeg tblend/signalstats mean luma difference</span>
+          </div>
+          <div class="lane-graph">
+            <div class="lane-ruler-grid"></div>
+            <div class="lane-threshold-line static-thresh"></div>
+            <svg class="lane-svg" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true">
+              <path class="svg-area quality-area" d="" id="svg-quality-area"></path>
+              <path class="svg-stroke quality-stroke" d="" id="svg-quality-stroke"></path>
+            </svg>
+            <div class="lane-marker-tag quality-marker" id="quality-marker-tag">HIGH DYNAMICS: PASS</div>
+          </div>
+        </div>
+
+        <!-- Lane 5: Candidate Moments & Scoring Breakdown -->
+        <div class="signal-lane" data-lane="candidate">
+          <div class="lane-header">
+            <span class="lane-tag">05 · SCORING</span>
+            <span class="lane-name">Candidate Window &amp; Narrative Arc</span>
+            <span class="lane-meta">Hook (20%) + Story (25%) + Emotion (25%) + Pacing (10%) + HUD (15%)</span>
+          </div>
+          <div class="lane-graph candidate-track">
+            <div class="candidate-range" id="candidate-range-box">
+              <span class="cr-label cr-hook">2s HOOK</span>
+              <span class="cr-label cr-setup">SETUP</span>
+              <span class="cr-label cr-payoff">PAYOFF</span>
+              <span class="cr-label cr-reaction">REACTION</span>
+              <span class="cr-score" id="cr-score-badge">SCORE 94</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Interactive Studio Monitor Simulator ═══ -->
+  <section class="monitor-section" id="monitor" aria-label="Studio Monitor Simulator">
+    <div class="sec-head">
+      <span class="sec-kicker">Interactive Inspector</span>
+      <h2 class="sec-title">Dual-Viewport Reframe Simulator</h2>
+      <p class="sec-desc">
+        Inspect live gameplay tracking alongside vertical 9:16 reels. Clip Studio synthesizes facecam positioning with dynamic pan keyframes.
+      </p>
+    </div>
+
     <div class="monitor-frame">
-      <div class="beam" id="peak-beam" aria-hidden="true"></div>
+      <div class="monitor-caustic" aria-hidden="true"></div>
 
       <div class="monitor-bar">
         <div class="monitor-bar-left">
           <span class="rec-dot" aria-hidden="true"></span>
-          <span>Studio Monitor · Hybrid 9:16 Reframe</span>
+          <span>Studio Monitor · Live Clipping Simulator</span>
         </div>
         <div class="monitor-bar-right">
-          <span class="mon-profile" id="mon-profile">FPS profile</span>
-          <span class="mon-tc" id="mon-tc">00:42:18.12</span>
+          <span class="mon-badge">60 FPS</span>
+          <span class="mon-badge" id="mon-profile">FPS profile</span>
+          <span class="mon-tc" id="mon-tc">00:42:18:12</span>
         </div>
       </div>
 
@@ -113,11 +384,17 @@
                 <span class="vf-badge">16:9 Source</span>
                 <span class="vf-badge vf-score" id="mon-score">Score 94</span>
               </div>
+              <!-- MediaPipe face tracking reticle -->
               <div class="track-box track-cam" id="track-cam">
-                <span class="track-tag">FACECAM</span>
+                <span class="track-corner tc-tl"></span>
+                <span class="track-corner tc-tr"></span>
+                <span class="track-corner tc-bl"></span>
+                <span class="track-corner tc-br"></span>
+                <span class="track-tag">CAM · 0.99</span>
               </div>
-              <div class="track-box track-game" id="track-game">
-                <span class="track-tag">GAMEPLAY</span>
+              <!-- Kill-feed event flash -->
+              <div class="kill-feed" id="kill-feed">
+                <span class="kf-text">ELIMINATED · 1v4 CLUTCH</span>
               </div>
             </div>
 
@@ -136,7 +413,7 @@
             </div>
           </div>
 
-          <!-- Waveform + Peak Cluster (beam origin) -->
+          <!-- Waveform + Peak Cluster -->
           <div class="waveform-panel">
             <div class="wf-meta">
               <span>Audio energy + kill-feed spikes</span>
@@ -149,31 +426,31 @@
           </div>
         </div>
 
-        <!-- Right rail: 3 detected moments + real scoring.py breakdown -->
+        <!-- Right rail: 3 detected moments + scoring breakdown -->
         <aside class="monitor-rail" aria-label="Detected moments">
           <div class="rail-head">
             <span class="rail-title">Detected moments</span>
             <span class="rail-count">3 clips</span>
           </div>
           <button class="clip-pick on" type="button" data-clip="clutch">
-            <span class="cp-top"><span class="cp-score">94</span><span class="cp-time">00:42:18</span></span>
+            <span class="cp-top"><span class="cp-score">Score 94</span><span class="cp-time">00:42:18</span></span>
             <span class="cp-name">1v4 Overtime Clutch</span>
             <span class="cp-meta">Audio spike · Kill feed</span>
           </button>
           <button class="clip-pick" type="button" data-clip="reaction">
-            <span class="cp-top"><span class="cp-score">89</span><span class="cp-time">01:14:05</span></span>
+            <span class="cp-top"><span class="cp-score">Score 88</span><span class="cp-time">01:14:05</span></span>
             <span class="cp-name">Chat Explosion + Wipe</span>
             <span class="cp-meta">Reaction peak · Face lock</span>
           </button>
           <button class="clip-pick" type="button" data-clip="comeback">
-            <span class="cp-top"><span class="cp-score">86</span><span class="cp-time">02:03:51</span></span>
+            <span class="cp-top"><span class="cp-score">Score 82</span><span class="cp-time">02:03:51</span></span>
             <span class="cp-name">Final Circle Extract</span>
             <span class="cp-meta">Sustained tension · Zoom</span>
           </button>
 
           <div class="score-breakdown" id="score-breakdown" aria-label="Score breakdown">
             <div class="bd-head">
-              <span class="bd-title" id="bd-title">Why this scored 94</span>
+              <span class="bd-title" id="bd-title">Signal breakdown</span>
               <span class="bd-cat" id="bd-cat">Clutch</span>
             </div>
             <div class="bd-rows" id="bd-rows"></div>
@@ -183,118 +460,227 @@
     </div>
   </section>
 
-  <!-- ═══ 3.3 Pipeline Cards (Detect, Track, Caption, Export) ═══ -->
-  <section class="pipeline-section" id="pipeline" aria-labelledby="pipeline-title">
+  <!-- ═══ COMPLETE CREATOR WORKFLOW: 5 STAGES ═══ -->
+  <section class="pipeline-section" id="workflow" aria-labelledby="workflow-title">
     <div class="sec-head">
-      <span class="sec-kicker">Pipeline</span>
-      <h2 class="sec-title" id="pipeline-title">Four stages, all on your machine.</h2>
+      <span class="sec-kicker">End-to-End Pipeline</span>
+      <h2 class="sec-title" id="workflow-title">Five stages. One unified desktop pipeline.</h2>
+      <p class="sec-desc">
+        From multi-hour stream VODs or raw OBS recordings to ready-to-edit short-form reels.
+      </p>
     </div>
 
-    <div class="pipeline-grid" id="pipeline-grid">
-      <!-- 01 Detect -->
-      <article class="pipe-card is-active" data-stage="detect">
-        <div class="pipe-visual" aria-hidden="true">
-          <div class="pv-detect">
-            <div class="pv-threshold"></div>
-            <div class="pv-bars">
-              <span class="pb h22"></span><span class="pb h30"></span><span class="pb h26"></span>
-              <span class="pb h42"></span><span class="pb h78 peak"></span><span class="pb h96 peak"></span>
-              <span class="pb h88 peak"></span><span class="pb h64 peak"></span><span class="pb h38"></span>
-              <span class="pb h28"></span><span class="pb h34"></span><span class="pb h24"></span>
+    <div class="pipeline-layout">
+      <div class="pipeline-rail" aria-hidden="true">
+        <div class="pipeline-playhead-track">
+          <span class="pipeline-playhead-fill" id="pipeline-playhead-fill"></span>
+        </div>
+      </div>
+
+      <div class="pipeline-grid" id="pipeline-grid">
+        <!-- 01 Source Ingest -->
+        <article class="pipe-card is-active" data-stage="source">
+          <div class="pipe-visual" aria-hidden="true">
+            <div class="pv-source">
+              <div class="pv-source-list">
+                <span class="ps-badge">Twitch VOD</span>
+                <span class="ps-badge">YouTube Live</span>
+                <span class="ps-badge">Kick Stream</span>
+                <span class="ps-badge">Local OBS MP4</span>
+              </div>
+              <div class="pv-source-meta">yt-dlp + streamlink + local file read</div>
             </div>
           </div>
-        </div>
-        <div class="pipe-body">
-          <span class="pipe-pill">01 · Detect</span>
-          <h3 class="pipe-title">Finds the moment</h3>
-          <ul class="pipe-list">
-            <li>Scores audio spikes, laughter, and chat velocity</li>
-            <li>Reads local HUD events for kills and wins</li>
-          </ul>
-        </div>
-      </article>
+          <div class="pipe-body">
+            <span class="pipe-pill">01 · Source</span>
+            <h3 class="pipe-title">Stream Ingest</h3>
+            <ul class="pipe-list">
+              <li>Pulls full broadcasts or local recordings directly from disk</li>
+              <li>Optional real-time live ingest captures clips ~35s after events</li>
+            </ul>
+          </div>
+        </article>
 
-      <!-- 02 Track -->
-      <article class="pipe-card" data-stage="track">
-        <div class="pipe-visual" aria-hidden="true">
-          <div class="pv-track">
-            <div class="pv-game-canvas">
-              <span class="pv-hud-tag">16:9</span>
-              <div class="pv-face-frame">
-                <span class="pv-c tl"></span><span class="pv-c tr"></span>
-                <span class="pv-c bl"></span><span class="pv-c br"></span>
-                <div class="pv-head-ring"></div>
-                <span class="pv-lock-tag">CAM LOCK</span>
+        <!-- 02 Multi-Modal Detect -->
+        <article class="pipe-card" data-stage="detect">
+          <div class="pipe-visual" aria-hidden="true">
+            <div class="pv-detect">
+              <div class="pv-threshold"></div>
+              <div class="pv-bars">
+                <span class="pb h22"></span><span class="pb h30"></span><span class="pb h26"></span>
+                <span class="pb h42"></span><span class="pb h78 peak"></span><span class="pb h96 peak"></span>
+                <span class="pb h88 peak"></span><span class="pb h64 peak"></span><span class="pb h38"></span>
+                <span class="pb h28"></span><span class="pb h34"></span><span class="pb h24"></span>
               </div>
             </div>
           </div>
-        </div>
-        <div class="pipe-body">
-          <span class="pipe-pill">02 · Track</span>
-          <h3 class="pipe-title">Locks the face</h3>
-          <ul class="pipe-list">
-            <li>Isolates webcam and gameplay bounds into 9:16</li>
-            <li>Smooths pan keyframes so the speaker stays framed</li>
-          </ul>
-        </div>
-      </article>
+          <div class="pipe-body">
+            <span class="pipe-pill">02 · Detect</span>
+            <h3 class="pipe-title">Multi-Signal Scoring</h3>
+            <ul class="pipe-list">
+              <li>Correlates audio loudness, scream thresholds, and chat velocity</li>
+              <li>Filters out loading screens via motion-map frame analysis</li>
+            </ul>
+          </div>
+        </article>
 
-      <!-- 03 Caption -->
-      <article class="pipe-card" data-stage="caption">
-        <div class="pipe-visual" aria-hidden="true">
-          <div class="pv-caption">
-            <div class="pv-cap-row">
-              <span class="pc-chip">ONE</span>
-              <span class="pc-chip active">SHOT</span>
-              <span class="pc-chip">LEFT</span>
-            </div>
-            <div class="pv-cap-row">
-              <span class="pc-chip">IN</span>
-              <span class="pc-chip">THE</span>
-              <span class="pc-chip">MAG</span>
+        <!-- 03 Review & Studio -->
+        <article class="pipe-card" data-stage="review">
+          <div class="pipe-visual" aria-hidden="true">
+            <div class="pv-review-card">
+              <div class="prc-head">
+                <span class="prc-title">Candidate Clip_01</span>
+                <span class="prc-score">Score 94</span>
+              </div>
+              <div class="prc-bars">
+                <div class="prc-bar-row"><span>Hook</span><div class="prc-b"><div class="prc-f w96"></div></div></div>
+                <div class="prc-bar-row"><span>Story</span><div class="prc-b"><div class="prc-f w92"></div></div></div>
+                <div class="prc-bar-row"><span>HUD</span><div class="prc-b"><div class="prc-f w98"></div></div></div>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="pipe-body">
-          <span class="pipe-pill">03 · Caption</span>
-          <h3 class="pipe-title">Times every word</h3>
-          <ul class="pipe-list">
-            <li>Transcribes word-level timing locally via Whisper</li>
-            <li>Highlights active words across 12 caption styles</li>
-          </ul>
-        </div>
-      </article>
+          <div class="pipe-body">
+            <span class="pipe-pill">03 · Review</span>
+            <h3 class="pipe-title">Interactive Studio</h3>
+            <ul class="pipe-list">
+              <li>Inspect candidate clips on the local dashboard timeline</li>
+              <li>Audition word-level transcripts and adjust crop framing</li>
+            </ul>
+          </div>
+        </article>
 
-      <!-- 04 Export -->
-      <article class="pipe-card" data-stage="export">
-        <div class="pipe-visual" aria-hidden="true">
-          <div class="pv-export">
-            <div class="pv-ring-wrap">
-              <svg class="pv-ring" viewBox="0 0 88 88" width="88" height="88">
-                <circle class="pv-ring-bg" cx="44" cy="44" r="36"/>
-                <circle class="pv-ring-fg" cx="44" cy="44" r="36"/>
-              </svg>
-              <span class="pv-pct">84%</span>
-            </div>
-            <div class="pv-file-meta">
-              <span class="pv-fname">clip_01.mp4</span>
-              <span class="pv-fmt">1080×1920 · -14 LUFS</span>
+        <!-- 04 Reframe Engine -->
+        <article class="pipe-card" data-stage="reframe">
+          <div class="pipe-visual" aria-hidden="true">
+            <div class="pv-track">
+              <div class="pv-game-canvas">
+                <span class="pv-hud-tag">16:9</span>
+                <div class="pv-face-frame">
+                  <span class="pv-c tl"></span><span class="pv-c tr"></span>
+                  <span class="pv-c bl"></span><span class="pv-c br"></span>
+                  <div class="pv-head-ring"></div>
+                  <span class="pv-lock-tag">CAM LOCK</span>
+                </div>
+              </div>
             </div>
           </div>
+          <div class="pipe-body">
+            <span class="pipe-pill">04 · Reframe</span>
+            <h3 class="pipe-title">Facecam Geometry</h3>
+            <ul class="pipe-list">
+              <li>MediaPipe face tracking fused with border edge geometry</li>
+              <li>Smooth pan keyframes keep creator &amp; gameplay balanced</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 05 Export & Drafts -->
+        <article class="pipe-card" data-stage="export">
+          <div class="pipe-visual" aria-hidden="true">
+            <div class="pv-export">
+              <div class="pv-ring-wrap">
+                <svg class="pv-ring" viewBox="0 0 88 88" width="88" height="88">
+                  <circle class="pv-ring-bg" cx="44" cy="44" r="36"/>
+                  <circle class="pv-ring-fg" cx="44" cy="44" r="36"/>
+                </svg>
+                <span class="pv-pct">100%</span>
+              </div>
+              <div class="pv-file-meta">
+                <span class="pv-fname">clip_01.mp4 + CapCut.json</span>
+                <span class="pv-fmt">1080×1920 · -14 LUFS Loudness</span>
+              </div>
+            </div>
+          </div>
+          <div class="pipe-body">
+            <span class="pipe-pill">05 · Export</span>
+            <h3 class="pipe-title">Vertical Reels &amp; Drafts</h3>
+            <ul class="pipe-list">
+              <li>1080×1920 MP4s with 15 animated caption styles</li>
+              <li>Multi-track CapCut Desktop .json with isolated video/audio/SFX</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ GAME INTELLIGENCE: Verified Profiles ═══ -->
+  <section class="games-section" id="games" aria-labelledby="games-title">
+    <div class="sec-head">
+      <span class="sec-kicker">Game Intelligence</span>
+      <h2 class="sec-title" id="games-title">Game-aware computer vision.</h2>
+      <p class="sec-desc">
+        Clip Studio includes game-specific OCR and HUD template matching that understands in-game events rather than treating gameplay as raw pixels.
+      </p>
+    </div>
+
+    <div class="games-grid">
+      <!-- GTA V / GTA VI -->
+      <article class="game-card">
+        <div class="gc-head">
+          <span class="gc-tag">OCR &amp; TELEMETRY</span>
+          <h3 class="gc-title">Grand Theft Auto V &amp; VI</h3>
         </div>
-        <div class="pipe-body">
-          <span class="pipe-pill">04 · Export</span>
-          <h3 class="pipe-title">Renders vertical</h3>
-          <ul class="pipe-list">
-            <li>Outputs 9:16 MP4s with LUFS loudness balance</li>
-            <li>Exports CapCut drafts and scheduled publish packs</li>
-          </ul>
+        <div class="gc-hud-preview gta-hud">
+          <span class="hud-pill wasted">WASTED</span>
+          <span class="hud-pill wanted">★★★★★</span>
+          <span class="hud-pill mission">MISSION PASSED</span>
         </div>
+        <p class="gc-desc">
+          Detects wanted-level spikes, police chases, high-speed vehicle impact telemetry, and mission end banners.
+        </p>
+      </article>
+
+      <!-- Valorant -->
+      <article class="game-card">
+        <div class="gc-head">
+          <span class="gc-tag">HUD TEMPLATES</span>
+          <h3 class="gc-title">Valorant</h3>
+        </div>
+        <div class="gc-hud-preview val-hud">
+          <span class="hud-pill val-ace">ACE ALERT</span>
+          <span class="hud-pill val-clutch">1v3 CLUTCH</span>
+          <span class="hud-pill val-spike">DEFUSE :00.42</span>
+        </div>
+        <p class="gc-desc">
+          Evaluates round state, defuse countdown proximity, kill banners, and multi-frag round conclusions.
+        </p>
+      </article>
+
+      <!-- Counter-Strike 2 -->
+      <article class="game-card">
+        <div class="gc-head">
+          <span class="gc-tag">TACTICAL OCR</span>
+          <h3 class="gc-title">Counter-Strike 2</h3>
+        </div>
+        <div class="gc-hud-preview cs-hud">
+          <span class="hud-pill cs-kill">SNIPER COLLATERAL</span>
+          <span class="hud-pill cs-clutch">1v4 POST-PLANT</span>
+        </div>
+        <p class="gc-desc">
+          Monitors kill feed velocity, bomb plant timing, overtime rounds, and unexpected weapon eco clutches.
+        </p>
+      </article>
+
+      <!-- Fortnite & LoL -->
+      <article class="game-card">
+        <div class="gc-head">
+          <span class="gc-tag">EVENT DETECTION</span>
+          <h3 class="gc-title">Fortnite &amp; League of Legends</h3>
+        </div>
+        <div class="gc-hud-preview fn-hud">
+          <span class="hud-pill fn-vic">VICTORY ROYALE</span>
+          <span class="hud-pill lol-penta">PENTAKILL</span>
+          <span class="hud-pill lol-steal">BARON STEAL</span>
+        </div>
+        <p class="gc-desc">
+          Tracks final circle tension, rapid elimination sequences, objective steals, and teamfight audio clustering.
+        </p>
       </article>
     </div>
   </section>
 
-  <!-- ═══ 3.4 Capabilities Asymmetric Bento ═══ -->
+  <!-- ═══ CAPABILITIES BENTO: EDITING & BRANDING ═══ -->
   <section class="bento-section" id="capabilities" aria-labelledby="cap-title">
     <div class="sec-head">
       <span class="sec-kicker">Capabilities</span>
@@ -306,7 +692,7 @@
       <article class="bento-card bento-7">
         <div class="bento-head">
           <div>
-            <span class="bento-kicker">12 presets</span>
+            <span class="bento-kicker">15 Presets</span>
             <h3 class="bento-title">Beat-synced captions</h3>
           </div>
           <div class="style-pills" role="tablist" aria-label="Caption preset preview">
@@ -315,7 +701,7 @@
             <button class="style-pill" type="button" role="tab" aria-selected="false" data-cap-style="clean-mono">Clean Mono</button>
           </div>
         </div>
-        <p class="bento-desc">Word-level Whisper alignment with automatic filler-word cuts and per-beat highlight timing.</p>
+        <p class="bento-desc">Word-level Faster-Whisper alignment with automatic filler-word cuts and per-beat highlight timing.</p>
         <div class="bento-ui bento-cap-stage" id="bento-cap-stage" data-style="bold-pop">
           <span class="bc-word">LAST</span>
           <span class="bc-word on">BULLET</span>
@@ -332,16 +718,16 @@
             <h3 class="bento-title">Hybrid 9:16 reframe</h3>
           </div>
         </div>
-        <p class="bento-desc">Switches cleanly between Split facecam, Full screen, and Speaker framing with pan keyframes.</p>
+        <p class="bento-desc">Switches cleanly between Split facecam, Face focus, and Gameplay framing with pan keyframes.</p>
         <div class="bento-ui bento-reframe">
-          <div class="br-col">
+          <div class="br-col" id="bento-reframe-wire" data-mode="split">
             <span class="br-cam">CAM</span>
             <span class="br-game">GAME</span>
           </div>
-          <div class="br-chips">
-            <span class="br-chip on">Split</span>
-            <span class="br-chip">Full</span>
-            <span class="br-chip">Speaker</span>
+          <div class="br-chips" role="group" aria-label="Reframe mode">
+            <button class="br-chip on" type="button" data-reframe-mode="split">Split</button>
+            <button class="br-chip" type="button" data-reframe-mode="face">Face</button>
+            <button class="br-chip" type="button" data-reframe-mode="gameplay">Gameplay</button>
           </div>
         </div>
       </article>
@@ -350,15 +736,15 @@
       <article class="bento-card bento-4">
         <div class="bento-head">
           <div>
-            <span class="bento-kicker">Hardware</span>
-            <h3 class="bento-title">Local GPU/CPU pipeline</h3>
+            <span class="bento-kicker">Hardware Engine</span>
+            <h3 class="bento-title">Local GPU/CPU</h3>
           </div>
         </div>
         <p class="bento-desc">Runs faster-whisper, MediaPipe, and FFmpeg directly on your hardware.</p>
         <div class="bento-ui bento-kv-list">
           <div class="bkv"><span>ASR</span><strong>Whisper local</strong></div>
           <div class="bkv"><span>Audio</span><strong>-14 LUFS</strong></div>
-          <div class="bkv"><span>Export</span><strong>H.264 MP4</strong></div>
+          <div class="bkv"><span>Export</span><strong>H.264 MP4 + CapCut</strong></div>
         </div>
       </article>
 
@@ -366,7 +752,7 @@
       <article class="bento-card bento-4">
         <div class="bento-head">
           <div>
-            <span class="bento-kicker">Identity</span>
+            <span class="bento-kicker">Creator Profiles</span>
             <h3 class="bento-title">Brand kit</h3>
           </div>
         </div>
@@ -374,7 +760,7 @@
         <div class="bento-ui bento-brand">
           <span class="bb-swatch"></span>
           <div class="bb-meta">
-            <strong>@channel</strong>
+            <strong>@creator</strong>
             <span>Geist · Auto corner</span>
           </div>
         </div>
@@ -388,70 +774,83 @@
             <h3 class="bento-title">Publishing queue</h3>
           </div>
         </div>
-        <p class="bento-desc">Schedule YouTube Shorts, Instagram Reels, or export TikTok packs per creator profile.</p>
+        <p class="bento-desc">Direct YouTube Shorts OAuth + Instagram Reels Graph API + TikTok export packs.</p>
         <div class="bento-ui bento-queue">
-          <div class="bq-row"><span>Shorts</span><span class="bq-time">18:00</span></div>
-          <div class="bq-row"><span>Reels</span><span class="bq-time">20:30</span></div>
-          <div class="bq-row"><span>TikTok pack</span><span class="bq-status">Ready</span></div>
+          <div class="bq-row"><span>Shorts</span><span class="bq-time">Direct OAuth</span></div>
+          <div class="bq-row"><span>Reels</span><span class="bq-time">Graph API</span></div>
+          <div class="bq-row"><span>TikTok pack</span><span class="bq-status">Export Pack</span></div>
         </div>
       </article>
     </div>
   </section>
 
-  <!-- ═══ 3.5 Local-First Proof ═══ -->
-  <section class="local-section" id="local-first" aria-labelledby="local-title">
+  <!-- ═══ LOCAL-FIRST ARCHITECTURE: Privacy & Performance ═══ -->
+  <section class="local-section" id="architecture" aria-labelledby="local-title">
     <div class="local-card">
       <div class="local-head">
         <span class="sec-kicker">Privacy by architecture</span>
         <h2 class="sec-title" id="local-title">Your footage never leaves this machine.</h2>
+        <p class="sec-desc">
+          Cloud clippers require uploading 50 GB VOD files over residential internet. Clip Studio processes everything on your local GPU/CPU.
+        </p>
       </div>
 
       <div class="local-diagram" aria-label="Local processing pipeline diagram">
         <div class="ld-node">
           <svg class="ic" width="20" height="20" aria-hidden="true"><use href="/static/icons-sprite.svg#ic-film"/></svg>
-          <span>Source file</span>
+          <span>Source File</span>
         </div>
         <span class="ld-arrow" aria-hidden="true">→</span>
         <div class="ld-node ld-core">
           <svg class="ic" width="20" height="20" aria-hidden="true"><use href="/static/icons-sprite.svg#ic-cpu"/></svg>
-          <span>Local pipeline (GPU/CPU)</span>
+          <span>Local Engine (GPU/CPU)</span>
         </div>
         <span class="ld-arrow" aria-hidden="true">→</span>
         <div class="ld-node">
           <svg class="ic" width="20" height="20" aria-hidden="true"><use href="/static/icons-sprite.svg#ic-hard-drive"/></svg>
-          <span>9:16 MP4s</span>
+          <span>9:16 MP4s + CapCut Drafts</span>
         </div>
-        <div class="ld-blocked" aria-label="Cloud upload blocked">
+        <div class="ld-blocked" id="ld-io-badge" aria-label="Cloud upload blocked">
           <svg class="ic" width="18" height="18" aria-hidden="true"><use href="/static/icons-sprite.svg#ic-cloud-off"/></svg>
-          <span>Cloud skipped</span>
+          <span>0.0 KB/s External AI Upload</span>
         </div>
       </div>
 
       <div class="local-facts">
         <div class="lf-item">
-          <h3>No upload step</h3>
-          <p>Reads VODs or local recordings directly from your disk workspace.</p>
+          <h3>No Upload Waiting</h3>
+          <p>Reads VODs or raw OBS recordings directly from your local NVMe or SSD disk workspace.</p>
         </div>
         <div class="lf-item">
-          <h3>Works offline</h3>
-          <p>Transcription, face tracking, scoring, and FFmpeg run without internet.</p>
+          <h3>Local Machine Learning</h3>
+          <p>Faster-Whisper ASR, MediaPipe face tracking, and FFmpeg run natively with Metal / CUDA acceleration.</p>
         </div>
         <div class="lf-item">
-          <h3>Strict CSP: self-only</h3>
-          <p>Every script, font, and asset is served locally with zero external requests.</p>
+          <h3>Strict CSP Isolation</h3>
+          <p>Dashboard operates under a strict self-only Content Security Policy with zero third-party telemetry scripts.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ═══ 3.6 Final CTA (single light moment on the page) ═══ -->
-  <section class="cta-section" id="cta" aria-labelledby="cta-title">
+  <!-- ═══ TERMINAL / QUICK START HARDWARE CTA ═══ -->
+  <section class="cta-section" id="start" aria-labelledby="cta-title">
     <div class="cta-panel">
-      <div class="cta-bloom" aria-hidden="true"></div>
       <div class="cta-inner">
-        <span class="cta-kicker">Ready on localhost</span>
+        <span class="cta-kicker">Local Desktop Engine</span>
         <h2 class="cta-title" id="cta-title">Start clipping on your own hardware.</h2>
-        <p class="cta-sub">Launch the local dashboard, drop a recording or VOD link, and inspect every frame before you export.</p>
+        <p class="cta-sub">
+          Launch the local studio dashboard, drop a recording or paste a stream link, and inspect every frame before you export.
+        </p>
+
+        <div class="cta-terminal-box">
+          <div class="ct-header">
+            <span class="ct-dot"></span><span class="ct-dot"></span><span class="ct-dot"></span>
+            <span class="ct-title">Terminal · Quick Install</span>
+          </div>
+          <code class="ct-code">pip install -e &quot;.[asr,vision]&quot; &amp;&amp; streamclipper dashboard</code>
+        </div>
+
         <div class="cta-actions">
           <a class="cta-btn" href="/#/home" data-open-studio>
             <span>Open Studio</span>
@@ -459,12 +858,13 @@
           </a>
         </div>
       </div>
+
       <footer class="cta-footer">
-        <span>&copy; 2026 Shubh Mehrotra</span>
+        <span>&copy; 2026 Shubh Mehrotra · Clip Studio v5.3.0</span>
         <div class="cta-links">
           <a href="https://github.com/shubhProcoder/Clip-studio" target="_blank" rel="noopener">GitHub</a>
           <a href="https://github.com/shubhProcoder/Clip-studio/blob/main/docs/GUIDE.md" target="_blank" rel="noopener">Guide</a>
-          <a href="https://github.com/shubhProcoder/Clip-studio/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+          <a href="https://github.com/shubhProcoder/Clip-studio/blob/main/LICENSE" target="_blank" rel="noopener">License (AGPL-3.0)</a>
         </div>
       </footer>
     </div>
