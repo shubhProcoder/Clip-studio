@@ -1,0 +1,30 @@
+{
+  "name": "clip-studio-launch-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "30-second 1800f@60fps 1920x1080 Remotion launch film & 8s 240f@30fps web hero loop for Clip Studio",
+  "scripts": {
+    "studio": "remotion studio",
+    "verify:motion": "npx tsx src/runAssertMotion.ts",
+    "render:raw": "npx remotion render src/index.ts ClipStudioLaunch out/clip_studio_raw.mp4 --crf=14 --overwrite",
+    "render:web": "npx remotion render src/index.ts WebHeroLoop out/hero_preview_raw.mp4 --crf=16 --muted --overwrite",
+    "build": "npm run verify:motion && npm run render:raw && npm run render:web && bash scripts/postprocess.sh"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.234",
+    "@remotion/google-fonts": "4.0.234",
+    "@remotion/media-utils": "4.0.234",
+    "@remotion/motion-blur": "4.0.234",
+    "@remotion/transitions": "4.0.234",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "4.0.234"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.12",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
