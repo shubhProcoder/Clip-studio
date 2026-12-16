@@ -1,23 +1,19 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "true",
+  "buildCommand": "rm -rf vercel-public && mkdir -p vercel-public/static && cp src/streamclipper/dashboard/static/landing.html vercel-public/index.html && cp src/streamclipper/dashboard/static/tokens.css src/streamclipper/dashboard/static/landing.css src/streamclipper/dashboard/static/landing.js src/streamclipper/dashboard/static/icons-sprite.svg src/streamclipper/dashboard/static/logo.png vercel-public/static/ && cp -r src/streamclipper/dashboard/static/landing src/streamclipper/dashboard/static/fonts src/streamclipper/dashboard/static/vendor vercel-public/static/",
+  "outputDirectory": "vercel-public",
   "cleanUrls": false,
   "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/",
-      "destination": "/src/streamclipper/dashboard/static/landing.html"
-    },
-    {
       "source": "/welcome",
-      "destination": "/src/streamclipper/dashboard/static/landing.html"
+      "destination": "/index.html"
     },
     {
       "source": "/landing",
-      "destination": "/src/streamclipper/dashboard/static/landing.html"
-    },
-    {
-      "source": "/static/:path*",
-      "destination": "/src/streamclipper/dashboard/static/:path*"
+      "destination": "/index.html"
     }
   ],
   "headers": [

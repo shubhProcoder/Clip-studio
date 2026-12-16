@@ -70,61 +70,48 @@
   <main>
     <!-- ═══ Hero Section: Void Obsidian Broadcast Stage & Kinetic Aperture ═══ -->
     <section class="hero" id="hero" aria-labelledby="hero-title">
-      <!-- Perimeter Calibration Marks & Swiss Viewfinder Crosshairs -->
       <div class="hero-calibration" aria-hidden="true">
         <span class="vf-mark vf-tl">+</span>
         <span class="vf-mark vf-tr">+</span>
         <span class="vf-mark vf-bl">+</span>
         <span class="vf-mark vf-br">+</span>
 
-        <main>
-          <!-- ═══ Hero Section: Void Obsidian Broadcast Stage & Kinetic Aperture (Unchanged) ═══ -->
-          <section class="hero" id="hero" aria-labelledby="hero-title">
-            <div class="hero-calibration" aria-hidden="true">
-              <span class="vf-mark vf-tl">+</span>
-              <span class="vf-mark vf-tr">+</span>
-              <span class="vf-mark vf-bl">+</span>
-              <span class="vf-mark vf-br">+</span>
+        <span class="cal-tag cal-tl">01_DETECTION</span>
+        <span class="cal-tag cal-tr">LOCAL_COMPUTE // 60FPS</span>
+        <span class="cal-tag cal-ml">-14 LUFS</span>
+        <span class="cal-tag cal-mr">-14 LUFS</span>
+        <span class="cal-tag cal-bl">18vw_APERTURE</span>
+        <span class="cal-tag cal-br">18vw_APERTURE</span>
+      </div>
 
-              <!-- Restrained Kinetic Typography Aperture (CLIP STUDIO) -->
-              <div class="hero-aperture-stage" aria-hidden="true">
-                <svg class="hero-aperture-svg" viewBox="0 0 1440 470" preserveAspectRatio="xMidYMid meet">
-                  <defs>
-                    <mask id="clip-studio-mask">
-                      <rect x="0" y="0" width="1440" height="470" fill="black" />
-                      <text x="0" y="0" text-anchor="middle" transform="translate(720 452) scale(1.0 2.55)"
-                        class="aperture-mask-text" fill="white">CLIP STUDIO</text>
-                    </mask>
-                  </defs>
-                  <g mask="url(#clip-studio-mask)">
-                    <foreignObject x="0" y="0" width="1440" height="470">
-                      <canvas class="hero-portal-canvas" id="hero-portal-canvas" width="1440" height="470"></canvas>
-                    </foreignObject>
-                  </g>
-                </svg>
-              </div>
+      <!-- Restrained Kinetic Typography Aperture (CLIP STUDIO) -->
+      <div class="hero-aperture-stage" aria-hidden="true">
+        <svg class="hero-aperture-svg" viewBox="0 0 1440 470" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <mask id="clip-studio-mask">
+              <rect x="0" y="0" width="1440" height="470" fill="black" />
+              <text x="0" y="0" text-anchor="middle" transform="translate(720 452) scale(1.0 2.55)"
+                class="aperture-mask-text" fill="white">CLIP STUDIO</text>
+            </mask>
+          </defs>
+          <g mask="url(#clip-studio-mask)">
+            <foreignObject x="0" y="0" width="1440" height="470">
+              <canvas class="hero-portal-canvas" id="hero-portal-canvas" width="1440" height="470"></canvas>
+            </foreignObject>
+          </g>
+          <text x="0" y="0" text-anchor="middle" transform="translate(720 452) scale(1.0 2.55)" class="aperture-ghost-text">CLIP STUDIO</text>
+        </svg>
+      </div>
 
-              <div class="hero-aperture-stage" aria-hidden="true">
-                <svg class="hero-aperture-svg" viewBox="0 0 1440 470" preserveAspectRatio="xMidYMid meet">
-                  <defs>
-                    <mask id="clip-studio-mask">
-                      <rect x="0" y="0" width="1440" height="470" fill="black" />
-                      <text x="0" y="0" text-anchor="middle" transform="translate(720 452) scale(1.0 2.55)"
-                        class="aperture-mask-text" fill="white">CLIP STUDIO</text>
-                    </mask>
-                  </defs>
-                  <g mask="url(#clip-studio-mask)">
-                    <foreignObject x="0" y="0" width="1440" height="470">
-                      <canvas class="hero-portal-canvas" id="hero-portal-canvas" width="1440" height="470"></canvas>
-                    </foreignObject>
-                  </g>
-                </svg>
-              </div>
+      <!-- Layer B: Editorial Headline & Actions -->
+      <div class="hero-inner">
+        <h1 class="hero-title" id="hero-title">
+          Your best plays. Captured.<span class="rec-dot" aria-hidden="true"></span>
+        </h1>
 
-              <div class="hero-inner">
-                <h1 class="hero-title" id="hero-title">
-                  Your best plays. Captured.<span class="rec-dot" aria-hidden="true"></span>
-                </h1>
+        <p class="hero-sub">
+          Turn gameplay into share-ready highlights. Detect, crop and export clips locally, without hours of manual editing.
+        </p>
 
         <div class="hero-actions">
           <a class="btn-primary" href="/#/home" data-open-studio>
@@ -142,22 +129,23 @@
         </div>
       </div>
 
-    <div class="hero-monitor-peek" aria-hidden="true">
-      <div class="hmp-bezel">
-        <div class="hmp-topbar">
-          <div class="hmp-brand">
-            <span class="hmp-live-dot"></span>
-            <span class="hmp-title">Studio Monitor</span>
-            <span class="hmp-sep">·</span>
-            <span class="hmp-mode">Live Clipping Simulator</span>
+      <!-- Layer C: Fold Bridge into Obsidian Monitor Preview (Zero overlapping badges) -->
+      <div class="hero-monitor-peek" aria-hidden="true">
+        <div class="hmp-bezel">
+          <div class="hmp-topbar">
+            <div class="hmp-brand">
+              <span class="hmp-live-dot"></span>
+              <span class="hmp-title">Studio Monitor</span>
+              <span class="hmp-sep">·</span>
+              <span class="hmp-mode">Live Clipping Simulator</span>
+            </div>
+            <div class="hmp-metrics">
+              <span class="hmp-fps">60 FPS</span>
+              <span class="hmp-tc">00:42:19:54</span>
+            </div>
           </div>
-          <div class="hmp-metrics">
-            <span class="hmp-fps">60 FPS</span>
-            <span class="hmp-tc">00:42:19:54</span>
-          </div>
-        </div>
 
-        <div class="hmp-workspace">
+          <div class="hmp-workspace">
             <div class="hmp-pane hmp-source">
               <div class="hmp-pane-head">16:9 SOURCE</div>
               <div class="hmp-viewport-box">
@@ -168,73 +156,46 @@
                   <span class="hr-c hr-br"></span>
                   <span class="hmp-cam-tag">CAM · 0.99</span>
                 </div>
+                <div class="hmp-hud-pill">ELIMINATED · 1v4 CLUTCH</div>
               </div>
+            </div>
 
-              <div class="hero-monitor-peek" aria-hidden="true">
-                <div class="hmp-bezel">
-                  <div class="hmp-topbar">
-                    <div class="hmp-brand">
-                      <span class="hmp-live-dot"></span>
-                      <span class="hmp-title">Studio Monitor</span>
-                      <span class="hmp-sep">·</span>
-                      <span class="hmp-mode">Live Clipping Simulator</span>
-                    </div>
+            <div class="hmp-pane hmp-output">
+              <div class="hmp-pane-head">9:16 OUTPUT</div>
+              <div class="hmp-vert-box">
+                <div class="hmp-vert-cap">NO WAY THAT HIT</div>
+              </div>
+            </div>
 
-                    <div class="hmp-workspace">
-                      <div class="hmp-pane hmp-source">
-                        <div class="hmp-pane-head">16:9 SOURCE</div>
-                        <div class="hmp-viewport-box">
-                          <div class="hmp-reticle">
-                            <span class="hr-c hr-tl"></span>
-                            <span class="hr-c hr-tr"></span>
-                            <span class="hr-c hr-bl"></span>
-                            <span class="hr-c hr-br"></span>
-                            <span class="hmp-cam-tag">CAM · 0.99</span>
-                          </div>
-                          <div class="hmp-hud-pill">ELIMINATED · 1v4 CLUTCH</div>
-                        </div>
-                      </div>
+            <div class="hmp-pane hmp-log">
+              <div class="hmp-pane-head">DETECTION LOG</div>
+              <div class="hmp-log-card">
+                <span class="hlc-score">Score 94</span>
+                <span class="hlc-name">1v4 Overtime Clutch</span>
+              </div>
+              <div class="hmp-log-rows">
+                <div class="hlr-row"><span class="hlr-s">94</span><span>0:35–0:31</span><span class="hlr-m">1 ms</span></div>
+                <div class="hlr-row"><span class="hlr-s">93</span><span>0:33–0:32</span><span class="hlr-m">1 ms</span></div>
+              </div>
+            </div>
+          </div>
 
-                      <div class="hmp-pane hmp-output">
-                        <div class="hmp-pane-head">9:16 OUTPUT</div>
-                        <div class="hmp-vert-box">
-                          <div class="hmp-vert-cap">NO WAY THAT HIT</div>
-                        </div>
-                      </div>
+          <div class="hmp-footer-strip">
+            <span class="hfs-label">dB / Frame</span>
+            <div class="hfs-ruler">
+              <span class="hfs-playhead"></span>
+            </div>
+            <div class="hfs-meter">
+              <span class="hm-b on"></span><span class="hm-b on"></span><span class="hm-b on"></span>
+              <span class="hm-b peak"></span><span class="hm-b peak"></span><span class="hm-b"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-                      <div class="hmp-pane hmp-log">
-                        <div class="hmp-pane-head">DETECTION LOG</div>
-                        <div class="hmp-log-card">
-                          <span class="hlc-score">Score 94</span>
-                          <span class="hlc-name">1v4 Overtime Clutch</span>
-                        </div>
-                        <div class="hmp-log-rows">
-                          <div class="hlr-row"><span class="hlr-s">94</span><span>0:35–0:31</span><span class="hlr-m">1
-                              ms</span>
-                          </div>
-                          <div class="hlr-row"><span class="hlr-s">93</span><span>0:33–0:32</span><span class="hlr-m">1
-                              ms</span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div class="hmp-footer-strip">
-                      <span class="hfs-label">dB / Frame</span>
-                      <div class="hfs-ruler">
-                        <span class="hfs-playhead"></span>
-                      </div>
-                      <div class="hfs-meter">
-                        <span class="hm-b on"></span><span class="hm-b on"></span><span class="hm-b on"></span>
-                        <span class="hm-b peak"></span><span class="hm-b peak"></span><span class="hm-b"></span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-          </section>
-
-          <!-- ═══ REST OF WEBSITE: Continuous 6-Point Mixed Atmospheric Mesh Stage ═══ -->
-          <div class="mixed-mesh-bg">
+    <!-- ═══ REST OF WEBSITE: Continuous 6-Point Mixed Atmospheric Mesh Stage ═══ -->
+    <div class="mixed-mesh-bg">
             <!-- ═══ SIGNATURE VISUALIZATION: Multi-Signal Intelligence ═══ -->
             <section class="signals-section" id="signals" aria-labelledby="signals-title">
               <div class="sec-head">
@@ -427,7 +388,6 @@
                     <span class="mon-tc" id="mon-tc">00:42:18:12</span>
                   </div>
                 </div>
-            </section>
 
             <div class="monitor-grid">
               <div class="monitor-stage">
@@ -470,15 +430,6 @@
                     </div>
                   </div>
                 </div>
-                <div class="pipe-body">
-                  <span class="pipe-pill">03 · Review</span>
-                  <h3 class="pipe-title">Interactive Studio</h3>
-                  <ul class="pipe-list">
-                    <li>Inspect candidate clips on the local dashboard timeline</li>
-                    <li>Audition word-level transcripts and adjust crop framing</li>
-                  </ul>
-                </div>
-                </article>
 
                 <!-- Waveform + Peak Cluster -->
                 <div class="waveform-panel">
@@ -491,17 +442,9 @@
                     <div class="wf-bars" id="wf-bars" aria-hidden="true"></div>
                   </div>
                 </div>
-                <div class="pipe-body">
-                  <span class="pipe-pill">04 · Reframe</span>
-                  <h3 class="pipe-title">Facecam Geometry</h3>
-                  <ul class="pipe-list">
-                    <li>MediaPipe face tracking fused with border edge geometry</li>
-                    <li>Smooth pan keyframes keep creator &amp; gameplay balanced</li>
-                  </ul>
-                </div>
-                </article>
+              </div>
 
-                <!-- Right rail: 3 detected moments + scoring breakdown -->
+              <!-- Right rail: 3 detected moments + scoring breakdown -->
                 <aside class="monitor-rail" aria-label="Detected moments">
                   <div class="rail-head">
                     <span class="rail-title">DETECTED MOMENTS</span>
@@ -635,31 +578,22 @@
               </ul>
             </div>
           </article>
-    </section>
 
-    <article class="pipe-card" data-stage="reframe">
-      <div class="pipe-visual" aria-hidden="true">
-        <div class="pv-track">
-          <div class="pv-game-canvas">
-            <span class="pv-hud-tag">16:9</span>
-            <div class="pv-face-frame">
-              <span class="pv-c tl"></span><span class="pv-c tr"></span>
-              <span class="pv-c bl"></span><span class="pv-c br"></span>
-              <div class="pv-head-ring"></div>
-              <span class="pv-lock-tag">CAM LOCK</span>
+          <article class="pipe-card" data-stage="reframe">
+            <div class="pipe-visual" aria-hidden="true">
+              <div class="pv-track">
+                <div class="pv-game-canvas">
+                  <span class="pv-hud-tag">16:9</span>
+                  <div class="pv-face-frame">
+                    <span class="pv-c tl"></span><span class="pv-c tr"></span>
+                    <span class="pv-c bl"></span><span class="pv-c br"></span>
+                    <div class="pv-head-ring"></div>
+                    <span class="pv-lock-tag">CAM LOCK</span>
+                  </div>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-      </div>
-      <div class="style-pills" role="tablist" aria-label="Caption preset preview">
-        <button class="style-pill on" type="button" role="tab" aria-selected="true" data-cap-style="bold-pop">Bold
-          Pop</button>
-        <button class="style-pill" type="button" role="tab" aria-selected="false" data-cap-style="comic-burst">Comic
-          Burst</button>
-        <button class="style-pill" type="button" role="tab" aria-selected="false" data-cap-style="clean-mono">Clean
-          Mono</button>
-      </div>
-      <div class="pipe-body">
+            <div class="pipe-body">
         <span class="pipe-pill">04 · Reframe</span>
         <h3 class="pipe-title">Facecam Geometry</h3>
         <ul class="pipe-list">
@@ -945,61 +879,40 @@
         </div>
       </div>
     </section>
+    </div><!-- /.mixed-mesh-bg -->
 
-    <!-- ═══ TERMINAL / QUICK START HARDWARE CTA ═══ -->
-    <section class="cta-section" id="start" aria-labelledby="cta-title">
-      <div class="cta-panel glass-window">
-        <div class="mw-topbar">
-          <div class="mw-dots" aria-hidden="true">
-            <span></span><span></span><span></span>
-          </div>
-          <span class="mw-url">clip.studio/install</span>
-          <span class="mw-status">v5.3.0 · AGPL-3.0</span>
+    <!-- ═══ FOOTER CTA: Warm Alabaster & Bottom Peach Dome Glow ═══ -->
+    <footer class="footer-cta-section" id="start" aria-labelledby="cta-title">
+      <div class="cta-content">
+        <span class="cta-kicker">LOCAL DESKTOP ENGINE · V5.3.0</span>
+        <h2 class="cta-title" id="cta-title">Start clipping on your own hardware.</h2>
+        <p class="cta-sub">Launch the local dashboard, drop a recording, and inspect every frame.</p>
+
+        <div class="cta-rail-log">
+          <div class="cta-rail-label">QUICK INSTALL · TERMINAL</div>
+          <code class="ct-code">$ pip install -e &quot;.[asr,vision]&quot; &amp;&amp; streamclipper dashboard</code>
         </div>
 
-        <div class="cta-inner">
-          <span class="cta-kicker">LOCAL DESKTOP ENGINE</span>
-          <h2 class="cta-title" id="cta-title">Start clipping on your own hardware.</h2>
-          <p class="cta-sub">
-            Launch the local studio dashboard, drop a recording or paste a stream link, and inspect every frame before
-            you export.
-          </p>
-
-          <div class="cta-rail-log">
-            <div class="cta-rail-label">QUICK INSTALL · TERMINAL</div>
-            <code class="ct-code">$ pip install -e &quot;.[asr,vision]&quot; &amp;&amp; streamclipper dashboard</code>
-          </div>
-
-          <div class="floating-dock cta-dock">
-            <div class="fd-icons" aria-hidden="true">
-              <span class="fd-chip"><svg class="ic" width="13" height="13">
-                  <use href="/static/icons-sprite.svg#ic-cpu" />
-                </svg></span>
-              <span class="fd-chip">#</span>
-              <span class="fd-chip">MP4</span>
-            </div>
-            <a class="cta-btn" href="/#/home" data-open-studio>
-              <span>Open Studio</span>
-              <svg class="ic" width="15" height="15" aria-hidden="true">
-                <use href="/static/icons-sprite.svg#ic-arrow-right" />
-              </svg>
-            </a>
-          </div>
-        </div>
-
-        <footer class="cta-footer">
-          <span>&copy; 2026 Shubh Mehrotra · Clip Studio v5.3.0</span>
-          <div class="cta-links">
-            <a href="https://github.com/shubhProcoder/Clip-studio" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="https://github.com/shubhProcoder/Clip-studio/blob/main/docs/GUIDE.md" target="_blank" rel="noopener noreferrer">Guide</a>
-            <a href="https://github.com/shubhProcoder/Clip-studio/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License (AGPL-3.0)</a>
-          </div>
-        </footer>
+        <a class="btn-dark" href="/#/home" data-open-studio>
+          <span>Open Studio</span>
+          <svg class="ic" width="15" height="15" aria-hidden="true">
+            <use href="/static/icons-sprite.svg#ic-arrow-right" />
+          </svg>
+        </a>
       </div>
-    </section>
+
+      <hr class="footer-divider" />
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Shubh Mehrotra &middot; Clip Studio v5.3.0</span>
+        <nav aria-label="Footer navigation">
+          <a href="https://github.com/shubhProcoder/Clip-studio" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/shubhProcoder/Clip-studio/blob/main/docs/GUIDE.md" target="_blank" rel="noopener noreferrer">Guide</a>
+          <a href="https://github.com/shubhProcoder/Clip-studio/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License (AGPL-3.0)</a>
+        </nav>
+      </div>
+    </footer>
   </main>
-  </section>
-  </div>
-  </main>
+</body>
 
 </html>

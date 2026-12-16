@@ -50,7 +50,7 @@ button {
 .games-section,
 .bento-section,
 .local-section,
-.cta-section {
+.footer-cta-section {
   scroll-margin-top: 96px;
 }
 
@@ -2881,35 +2881,40 @@ button {
   color: var(--ink-2);
 }
 
-/* ── TERMINAL / QUICK START HARDWARE CTA (Glass Window) ──────────── */
-.cta-section {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 16px 24px 80px;
+/* ── FOOTER CTA: Warm Alabaster + Elliptical Peach/Apricot Bottom Glow ─ */
+.footer-cta-section {
+  background-color: var(--footer-bg);
+  color: var(--footer-ink);
+  background-image: radial-gradient(
+    ellipse 55% 45% at 50% 100%,
+    var(--footer-glow-core) 0%,
+    var(--footer-glow-mid) 45%,
+    rgba(245, 240, 235, 0) 80%
+  );
+  padding: 6rem 2rem 2.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgba(18, 18, 18, 0.06);
 }
 
-.cta-panel {
-  display: flex;
-  flex-direction: column;
-}
-
-.cta-inner {
+.cta-content {
   max-width: 720px;
   width: 100%;
   margin: 0 auto;
-  padding: 48px 32px 38px;
-  text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 18px;
+  position: relative;
+  z-index: 1;
 }
 
 .cta-kicker {
   font: 600 11px/1 var(--font-mono);
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--ink-3);
+  color: var(--footer-ink-2);
 }
 
 .cta-title {
@@ -2917,26 +2922,28 @@ button {
   font-weight: 600;
   line-height: 1.06;
   letter-spacing: -0.03em;
-  color: var(--ink);
+  color: var(--footer-ink);
 }
 
 .cta-sub {
-  font-size: 16px;
+  font-size: 16.5px;
   line-height: 1.55;
-  color: var(--ink-2);
+  color: var(--footer-ink-2);
   max-width: 520px;
 }
 
 .cta-rail-log {
   width: 100%;
   max-width: 600px;
-  margin: 8px 0;
+  margin: 6px 0;
   padding: 14px 18px;
-  border-left: 2.5px solid var(--accent-coral);
-  background: var(--white);
-  border-top: 1px solid var(--border-subtle);
-  border-right: 1px solid var(--border-subtle);
-  border-bottom: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--footer-divider);
+  border-right: 1px solid var(--footer-divider);
+  border-bottom: 1px solid var(--footer-divider);
+  border-left: 2.5px solid #F3A683;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border-radius: 0 12px 12px 0;
   text-align: left;
   display: flex;
@@ -2946,76 +2953,84 @@ button {
 }
 
 .cta-rail-log.is-highlighted {
-  border-color: var(--cobalt);
-  box-shadow: 0 0 0 4px rgba(43, 74, 232, 0.16);
+  border-color: var(--footer-ink);
+  box-shadow: 0 0 0 4px rgba(243, 166, 131, 0.32);
 }
 
 .cta-rail-label {
   font: 600 10.5px/1 var(--font-mono);
   letter-spacing: 0.08em;
-  color: var(--ink-3);
+  color: var(--footer-ink-2);
 }
 
 .ct-code {
   display: block;
   font: 500 13px/1.45 var(--font-mono);
-  color: var(--ink);
+  color: var(--footer-ink);
   overflow-x: auto;
 }
 
-.cta-dock {
-  margin-top: 6px;
-}
-
-.cta-btn {
+.btn-dark {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  height: 38px;
-  padding: 0 20px;
-  border-radius: 10px;
-  background: var(--accent-amber);
-  color: var(--ink);
-  font: 600 14px/1 var(--font-sans);
-  transition: background 160ms var(--ease-out), transform 160ms var(--ease-out);
+  min-height: 46px;
+  padding: 0 24px;
+  margin-top: 4px;
+  border-radius: var(--r-pill);
+  background: var(--footer-ink);
+  color: var(--footer-bg);
+  font: 600 14.5px/1 var(--font-sans);
+  box-shadow: 0 10px 26px rgba(18, 18, 18, 0.14);
+  transition: background 160ms var(--ease-out), transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
 }
 
-.cta-btn:hover {
-  background: var(--accent-amber-hover);
+.btn-dark:hover {
+  background: #262523;
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px rgba(18, 18, 18, 0.18);
 }
 
-.cta-btn:active {
+.btn-dark:active {
   transform: scale(0.97);
 }
 
-.cta-btn:active {
-  transform: scale(0.97);
+.footer-divider {
+  border: none;
+  border-top: 1px solid rgba(18, 18, 18, 0.12);
+  margin: 4rem auto 1.5rem;
+  max-width: 1200px;
+  position: relative;
+  z-index: 1;
 }
 
-.cta-footer {
-  padding: 18px 28px;
-  border-top: 1px solid var(--border-subtle);
-  background: rgba(255, 255, 255, 0.56);
+.footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 16px;
   font: 400 12.5px/1 var(--font-mono);
-  color: var(--ink-3);
+  color: var(--footer-ink-2);
+  position: relative;
+  z-index: 1;
 }
 
-.cta-links {
+.footer-bottom nav {
   display: flex;
-  gap: 20px;
+  align-items: center;
+  gap: 22px;
 }
 
-.cta-links a {
-  color: var(--ink);
+.footer-bottom nav a {
+  color: var(--footer-ink);
   font-weight: 500;
 }
 
-.cta-links a:hover {
+.footer-bottom nav a:hover {
   text-decoration: underline;
 }
 
@@ -3189,9 +3204,12 @@ button {
   .pipeline-section,
   .games-section,
   .bento-section,
-  .local-section,
-  .cta-section {
+  .local-section {
     padding: 32px 16px 48px;
+  }
+
+  .footer-cta-section {
+    padding: 4.25rem 1rem 2rem;
   }
 
   .telemetry-bar {
@@ -3241,12 +3259,14 @@ button {
     margin-left: 0;
   }
 
-  .cta-inner {
-    padding: 32px 18px 28px;
+  .footer-divider {
+    margin: 3rem auto 1.25rem;
   }
 
-  .cta-footer {
-    padding: 16px 18px;
+  .footer-bottom {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
   }
 }
 

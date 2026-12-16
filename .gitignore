@@ -33,6 +33,7 @@ venv/
 !src/streamclipper/data/templates/sfx_generated/*.wav
 work/
 renders/
+vercel-public/
 capcut_studio_work/
 /clips*.json
 capcut_drafts.zip
