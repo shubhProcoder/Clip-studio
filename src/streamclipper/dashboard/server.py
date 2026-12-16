@@ -68,7 +68,6 @@ STATIC_TYPES = {
     "share.css": "text/css; charset=utf-8",
     "tokens.css": "text/css; charset=utf-8",
     "landing.css": "text/css; charset=utf-8",
-    "landing.html": "text/html; charset=utf-8",
     "icons-sprite.svg": "image/svg+xml",
     "fonts/geist-sans-300.woff2": "font/woff2",
     "fonts/geist-sans-400.woff2": "font/woff2",
@@ -235,8 +234,11 @@ def source_kind(source: str) -> str:
 
 
 def _scrub(text: str) -> str:
+    from streamclipper.publish.store import redact
+
+    s = redact(str(text))
     key = os.environ.get("GEMINI_API_KEY", "")
-    return str(text).replace(key, "***") if key else str(text)
+    return s.replace(key, "***") if key else s
 
 
 def _tail(path: Path, lines: int = 40) -> str:
@@ -467,9 +469,10 @@ class Handler(BaseHTTPRequestHandler):
         given = (query.get("token") or [""])[0]
         if given:
             if hmac.compare_digest(given.encode(), access.encode()):
+                safe_loc = "/" + (raw_path or "/").replace("\r", "").replace("\n", "").lstrip("/")
                 self.send_response(302)
                 self.send_header("Set-Cookie", f"{COOKIE}={access}; HttpOnly; SameSite=Strict; Path=/; Max-Age=2592000")
-                self.send_header("Location", raw_path or "/")
+                self.send_header("Location", safe_loc)
                 self.send_header("Content-Length", "0")
                 self.send_header("Cache-Control", "no-store")
                 self.end_headers()
@@ -730,7 +733,7 @@ class Handler(BaseHTTPRequestHandler):
             if (media_dir / name).is_file()
         ]
         page = (STATIC_DIR / "landing.html").read_text(encoding="utf-8")
-        page = page.replace("{{MEDIA}}", ",".join(avail) if avail else "none")
+        page = page.replace("{{MEDIA}}", ",".join(avail) if avail else "none").replace("{{STUDIO}}", "local")
         self._send(200, page.encode("utf-8"), "text/html; charset=utf-8", {"Cache-Control": "no-store"})
 
     def _static(self, name: str):
@@ -1042,11 +1045,11 @@ class Handler(BaseHTTPRequestHandler):
 
         srv = self.server
         return {
-            "workspace": str(srv.ws),
-            "workspace_default": str(default_workspace()),
+            "workspace": "Host workspace (--lan)" if srv.lan else str(srv.ws),
+            "workspace_default": "Host workspace (--lan)" if srv.lan else str(default_workspace()),
             "defaults": srv.settings(),
-            "draft_root": srv.draft_root or str(find_draft_root()),
-            "draft_root_custom": bool(srv.draft_root),
+            "draft_root": "" if srv.lan else (srv.draft_root or str(find_draft_root())),
+            "draft_root_custom": False if srv.lan else bool(srv.draft_root),
             "gemini": "set" if os.environ.get("GEMINI_API_KEY") else "not set",
             "mode": "lan" if srv.lan else "local",
             "capcut": "open" if srv.capcut_open.get() else "closed",

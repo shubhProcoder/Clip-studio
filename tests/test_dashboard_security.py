@@ -187,3 +187,21 @@ def test_no_secret_in_responses_or_logs(dash, monkeypatch):
         st, _h, body = dash.req("GET", path)
         assert st == 200 and b"sk-test-SECRET" not in body, path
     assert dash.json("GET", "/api/settings")[1]["gemini"] == "set"
+
+
+def test_open_redirect_lan_paths_and_raw_template_blocked(dash, lan):
+    st, hdrs, _ = lan.req("GET", f"////evil.example/path?token={lan.access}", cookie=None)
+    assert st == 302
+    assert hdrs["Location"] == "/evil.example/path"
+    assert not hdrs["Location"].startswith("//")
+
+    st_s, lan_settings = lan.json("GET", "/api/settings")
+    assert st_s == 200
+    assert str(dash.srv.ws) not in lan_settings["workspace"]
+    assert lan_settings["draft_root"] == ""
+
+    assert dash.req("GET", "/static/landing.html")[0] == 404
+    st_w, _, body_w = dash.req("GET", "/welcome")
+    assert st_w == 200 and b'data-studio="local"' in body_w
+
+    assert "oauth-secret-xyz" not in server._scrub("Authorization: Bearer oauth-secret-xyz")

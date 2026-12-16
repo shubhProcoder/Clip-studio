@@ -1,36 +1,51 @@
-/* StreamClipper "Heat on Ink" landing script.
+/* StreamClipper "Tactile Editorial Studio" landing script.
  * Vendored libraries (pinned versions, exact gzipped sizes):
  *   - gsap@3.13.0 (gsap.min.js):              28,227 B gzipped (72,435 B raw)
  *   - gsap@3.13.0 (ScrollTrigger.min.js):     17,848 B gzipped (44,157 B raw)
  *   - gsap@3.13.0 (SplitText.min.js):          3,451 B gzipped ( 7,247 B raw)
  *   - lenis@1.1.20 (lenis.min.js):             3,988 B gzipped (14,242 B raw)
- *   - landing.js (this file):                   ~900 B gzipped
+ *   - landing.js (this file):                   ~1.2 KB gzipped
  */
 "use strict";
 
-document.addEventListener("DOMContentLoaded", () => {
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.addEventListener("DOMContentLoaded", function () {
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Mobile nav drawer
-  const burger = document.getElementById("nav-burger");
-  const drawer = document.getElementById("nav-drawer");
+  /* ── Mobile nav drawer ────────────────────────────────────────────── */
+  var burger = document.getElementById("nav-burger");
+  var drawer = document.getElementById("nav-drawer");
   if (burger && drawer) {
-    burger.addEventListener("click", () => {
-      const open = drawer.hidden;
+    burger.addEventListener("click", function () {
+      var open = drawer.hidden;
       drawer.hidden = !open;
       burger.setAttribute("aria-expanded", String(open));
     });
-    drawer.querySelectorAll("a").forEach((a) => {
-      a.addEventListener("click", () => {
+    drawer.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", function () {
         drawer.hidden = true;
         burger.setAttribute("aria-expanded", "false");
       });
     });
   }
 
-  // Mark portal entered when clicking Open Studio
-  document.querySelectorAll("[data-open-studio]").forEach((el) => {
-    el.addEventListener("click", () => {
+  var isLocalStudio = document.body.dataset.studio === "local";
+
+  /* Mark portal entered when clicking Open Studio; on static/Vercel host route cleanly to #start */
+  document.querySelectorAll("[data-open-studio]").forEach(function (el) {
+    el.addEventListener("click", function (ev) {
+      if (!isLocalStudio) {
+        ev.preventDefault();
+        var startEl = document.getElementById("start");
+        if (startEl) {
+          startEl.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+          var rail = startEl.querySelector(".cta-rail-log");
+          if (rail) {
+            rail.classList.add("is-highlighted");
+            setTimeout(function () { rail.classList.remove("is-highlighted"); }, 1400);
+          }
+        }
+        return;
+      }
       try {
         sessionStorage.setItem("sc_entered", "1");
       } catch (e) {
@@ -39,31 +54,41 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  const hasGsap = typeof window.gsap !== "undefined";
-  const gsap = window.gsap;
+  if (!isLocalStudio) {
+    document.querySelectorAll(".nav-brand").forEach(function (brand) {
+      brand.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+      });
+    });
+  }
 
+  var hasGsap = typeof window.gsap !== "undefined";
+  var gsap = window.gsap;
+
+  /* ── GSAP + Lenis setup ───────────────────────────────────────────── */
   if (!reduced && hasGsap) {
     if (window.ScrollTrigger) gsap.registerPlugin(window.ScrollTrigger);
     if (window.SplitText) gsap.registerPlugin(window.SplitText);
 
-    // Lenis smooth scroll synced to GSAP ticker (desktop / motion-enabled only)
+    /* Lenis smooth scroll synced to GSAP ticker (desktop / motion-enabled) */
     if (typeof window.Lenis !== "undefined") {
-      const lenis = new window.Lenis({ duration: 1.05, smoothWheel: true });
+      var lenis = new window.Lenis({ duration: 1.05, smoothWheel: true });
       if (window.ScrollTrigger) lenis.on("scroll", window.ScrollTrigger.update);
-      gsap.ticker.add((time) => lenis.raf(time * 1000));
+      gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
       gsap.ticker.lagSmoothing(0);
     }
 
-    // Immediate masked rise on #hero-title (never opacity: 0 on LCP element -> keeps LCP fast)
-    const runHeroReveal = () => {
-      const title = document.getElementById("hero-title");
+    /* Immediate masked rise on #hero-title */
+    var runHeroReveal = function () {
+      var title = document.getElementById("hero-title");
       if (title && window.SplitText) {
-        const split = new window.SplitText(title, {
+        var split = new window.SplitText(title, {
           type: "lines",
           linesClass: "line-inner",
           mask: "lines",
         });
-        title.querySelectorAll(".line-inner-mask, [data-split-mask], .split-mask").forEach((m) => {
+        title.querySelectorAll(".line-inner-mask, [data-split-mask], .split-mask").forEach(function (m) {
           m.classList.add("line-mask");
         });
         gsap.from(split.lines, {
@@ -83,16 +108,22 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     };
 
-    const fontsReady = Promise.race([
+    var fontsReady = Promise.race([
       document.fonts ? document.fonts.ready : Promise.resolve(),
-      new Promise((resolve) => setTimeout(resolve, 1000)),
+      new Promise(function (resolve) { setTimeout(resolve, 1000); }),
     ]);
     fontsReady.then(runHeroReveal);
   }
 
-  // ── 3.2 Studio Monitor logic ────────────────────────────────────────
-  // Breakdown fields map directly to src/streamclipper/scoring.py (hook, emotion, pacing, engagement, story, hud).
-  const MON_CLIPS = [
+  /* ── Initialize modular interactive engines ───────────────────────── */
+  if (typeof initHeroAcousticCanvas === "function") initHeroAcousticCanvas();
+  if (typeof initStudioMonitor === "function") initStudioMonitor();
+  if (typeof initPipelineScrub === "function") initPipelineScrub();
+  if (typeof initCapabilitiesBento === "function") initCapabilitiesBento();
+  if (typeof initLocalArchitecture === "function") initLocalArchitecture();
+
+  /* ── Studio Monitor: clip data, switching, breakdown, and beam ──── */
+  var MON_CLIPS = [
     {
       id: "clutch",
       score: 94,
@@ -102,86 +133,87 @@ document.addEventListener("DOMContentLoaded", () => {
       words: ["NO", "WAY", "THAT", "HIT"],
       cam: { x: 0, y: 0 },
       game: { x: 0, y: 0 },
-      beamX: "41%",
       peakRange: [0.33, 0.50],
       breakdown: { hook: 96, emotion: 95, pacing: 91, engagement: 94, story: 92, hud: 98 },
       bars: [22, 30, 26, 38, 45, 34, 52, 74, 88, 96, 100, 91, 82, 64, 48, 35, 28, 40, 32, 24, 29, 36, 42, 30],
       peaks: [8, 9, 10, 11],
+      killFeed: "ELIMINATED · 1v4 CLUTCH",
     },
     {
       id: "reaction",
-      score: 89,
+      score: 88,
       category: "Reaction",
       time: "01:14:05",
       profile: "FPS profile",
       words: ["WAIT", "DID", "YOU", "SEE"],
       cam: { x: 14, y: -8 },
       game: { x: -12, y: 6 },
-      beamX: "60%",
       peakRange: [0.52, 0.68],
       breakdown: { hook: 88, emotion: 94, pacing: 84, engagement: 95, story: 85, hud: 82 },
       bars: [18, 22, 25, 28, 60, 84, 92, 78, 55, 42, 38, 44, 68, 90, 95, 86, 62, 40, 30, 25, 22, 26, 20, 18],
       peaks: [13, 14, 15],
+      killFeed: "HEADSHOT · TRIPLE KILL",
     },
     {
       id: "comeback",
-      score: 86,
+      score: 82,
       category: "Clutch",
       time: "02:03:51",
       profile: "FPS profile",
       words: ["ONE", "SHOT", "LEFT", "NOW"],
       cam: { x: 6, y: -4 },
       game: { x: -6, y: -8 },
-      beamX: "76%",
       peakRange: [0.68, 0.84],
       breakdown: { hook: 85, emotion: 84, pacing: 88, engagement: 82, story: 91, hud: 86 },
       bars: [24, 28, 32, 36, 40, 48, 42, 38, 44, 50, 58, 66, 72, 85, 92, 88, 76, 80, 94, 82, 54, 36, 28, 22],
       peaks: [16, 17, 18, 19],
+      killFeed: "ELIMINATED · FINAL CIRCLE",
     },
   ];
 
-  const wfBars = document.getElementById("wf-bars");
-  const wfTrack = document.getElementById("wf-track");
-  const wfPlayhead = document.getElementById("wf-playhead");
-  const monSection = document.getElementById("monitor");
-  const monFrame = document.querySelector(".monitor-frame");
-  const monScore = document.getElementById("mon-score");
-  const monTc = document.getElementById("mon-tc");
-  const monProfile = document.getElementById("mon-profile");
-  const monPeakLabel = document.getElementById("wf-peak-label");
-  const monCap = document.getElementById("mon-cap");
-  const trackCam = document.getElementById("track-cam");
-  const trackGame = document.getElementById("track-game");
-  const monVideo = document.getElementById("mon-video");
-  const vertVideo = document.getElementById("vert-video");
-  const bdTitle = document.getElementById("bd-title");
-  const bdCat = document.getElementById("bd-cat");
-  const bdRows = document.getElementById("bd-rows");
-  const picks = [...document.querySelectorAll(".clip-pick")];
+  var wfBars = document.getElementById("wf-bars");
+  var wfTrack = document.getElementById("wf-track");
+  var wfPlayhead = document.getElementById("wf-playhead");
+  var monSection = document.getElementById("monitor");
+  var monFrame = document.querySelector(".monitor-frame");
+  var monScore = document.getElementById("mon-score");
+  var monTc = document.getElementById("mon-tc");
+  var monProfile = document.getElementById("mon-profile");
+  var monPeakLabel = document.getElementById("wf-peak-label");
+  var monCap = document.getElementById("mon-cap");
+  var trackCam = document.getElementById("track-cam");
+  var killFeed = document.getElementById("kill-feed");
+  var killFeedText = killFeed ? killFeed.querySelector(".kf-text") : null;
+  var monVideo = document.getElementById("mon-video");
+  var vertVideo = document.getElementById("vert-video");
+  var bdTitle = document.getElementById("bd-title");
+  var bdCat = document.getElementById("bd-cat");
+  var bdRows = document.getElementById("bd-rows");
+  var picks = [].slice.call(document.querySelectorAll(".clip-pick"));
 
-  let activeClip = MON_CLIPS[0];
-  let wordIdx = 0;
+  var activeClip = MON_CLIPS[0];
+  var wordIdx = 0;
 
   function renderBreakdown(clip) {
-    if (bdTitle) bdTitle.textContent = `Why this scored ${clip.score}`;
+    if (bdTitle) bdTitle.textContent = "Signal breakdown";
     if (bdCat) bdCat.textContent = clip.category;
     if (!bdRows) return;
-    bdRows.replaceChildren(
-      ...Object.entries(clip.breakdown).map(([k, val]) => {
-        const row = document.createElement("div");
+    bdRows.replaceChildren.apply(bdRows,
+      Object.keys(clip.breakdown).map(function (k) {
+        var val = clip.breakdown[k];
+        var row = document.createElement("div");
         row.className = "bd-row";
-        const lbl = document.createElement("span");
+        var lbl = document.createElement("span");
         lbl.className = "bd-label";
         lbl.textContent = k === "hud" ? "HUD event" : k;
-        const bar = document.createElement("div");
+        var bar = document.createElement("div");
         bar.className = "bd-bar";
-        const fill = document.createElement("span");
+        var fill = document.createElement("span");
         fill.className = "bd-fill";
-        // Rescale 80-100 scoring band so clip differences remain clear
-        const norm = Math.max(0.08, Math.min(1, (val - 80) / 20));
-        fill.style.transform = `scaleX(${norm})`;
+        var norm = Math.max(0.08, Math.min(1, (val - 80) / 20));
+        fill.style.transform = "scaleX(" + norm + ")";
         bar.appendChild(fill);
-        const num = document.createElement("span");
+        var num = document.createElement("span");
         num.className = "bd-val";
         num.textContent = String(val);
         row.append(lbl, bar, num);
@@ -192,9 +224,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function renderWords() {
     if (!monCap) return;
-    monCap.replaceChildren(
-      ...activeClip.words.map((w, i) => {
-        const s = document.createElement("span");
+    monCap.replaceChildren.apply(monCap,
+      activeClip.words.map(function (w, i) {
+        var s = document.createElement("span");
         s.className = "cap-w" + (i === wordIdx % activeClip.words.length ? " active" : "");
         s.textContent = w;
         return s;
@@ -202,73 +234,53 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   }
 
-  function positionBeamFromPeakBars() {
-    if (!wfBars || !monFrame || !monSection) return;
-    const peakEls = [...wfBars.querySelectorAll(".wf-bar.peak")];
-    if (!peakEls.length) return;
-    const fRect = monFrame.getBoundingClientRect();
-    const sRect = monSection.getBoundingClientRect();
-    const first = peakEls[0].getBoundingClientRect();
-    const last = peakEls[peakEls.length - 1].getBoundingClientRect();
-    const peakCenterX = (first.left + last.right) / 2;
-    const xFrame = Math.round(peakCenterX - fRect.left);
-    const xSection = Math.round(peakCenterX - sRect.left);
-    const bottomFrame = Math.max(16, Math.round(fRect.bottom - first.bottom));
-    monFrame.style.setProperty("--beam-x", `${xFrame}px`);
-    monFrame.style.setProperty("--beam-bottom", `${bottomFrame}px`);
-    monSection.style.setProperty("--beam-x", `${xSection}px`);
-  }
-
   function selectClip(clip) {
     activeClip = clip;
     wordIdx = 0;
-    picks.forEach((b) => b.classList.toggle("on", b.dataset.clip === clip.id));
-    if (monScore) monScore.textContent = `Score ${clip.score}`;
-    if (monTc) monTc.textContent = `${clip.time}.12`;
+    picks.forEach(function (b) { b.classList.toggle("on", b.dataset.clip === clip.id); });
+    if (monScore) monScore.textContent = "Score " + clip.score;
+    if (monTc) monTc.textContent = clip.time + ":12";
     if (monProfile) monProfile.textContent = clip.profile;
-    if (monPeakLabel) monPeakLabel.textContent = `Peak cluster · ${clip.time}`;
+    if (monPeakLabel) monPeakLabel.textContent = "Peak cluster \u00B7 " + clip.time;
+    if (killFeedText) killFeedText.textContent = clip.killFeed;
     renderWords();
     renderBreakdown(clip);
 
     if (wfBars) {
-      wfBars.replaceChildren(
-        ...clip.bars.map((v, idx) => {
-          const bar = document.createElement("span");
-          bar.className = "wf-bar" + (clip.peaks.includes(idx) ? " peak" : "");
-          bar.style.height = `${v}%`;
+      wfBars.replaceChildren.apply(wfBars,
+        clip.bars.map(function (v, idx) {
+          var bar = document.createElement("span");
+          bar.className = "wf-bar" + (clip.peaks.indexOf(idx) >= 0 ? " peak" : "");
+          bar.style.height = v + "%";
           return bar;
         })
       );
-      requestAnimationFrame(positionBeamFromPeakBars);
     }
 
-    if (trackCam && trackGame && !reduced && hasGsap) {
+    if (trackCam && !reduced && hasGsap) {
       gsap.to(trackCam, { x: clip.cam.x, y: clip.cam.y, duration: 0.45, ease: "power3.out" });
-      gsap.to(trackGame, { x: clip.game.x, y: clip.game.y, duration: 0.45, ease: "power3.out" });
     }
   }
 
-  window.addEventListener("resize", positionBeamFromPeakBars);
-
-  picks.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const found = MON_CLIPS.find((c) => c.id === btn.dataset.clip);
+  picks.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var found = MON_CLIPS.filter(function (c) { return c.id === btn.dataset.clip; })[0];
       if (found) selectClip(found);
     });
   });
   if (picks.length) selectClip(MON_CLIPS[0]);
 
-  // Zero-404 media activation: attach poster/source only when server confirms file presence in static/media/
-  const availMedia = new Set((document.body.dataset.media || "").split(",").filter(Boolean));
+  /* Zero-404 media activation */
+  var availMedia = new Set((document.body.dataset.media || "").split(",").filter(Boolean));
   function wireVideo(vid, allowVideo) {
     if (!vid) return false;
     if (availMedia.has("monitor-poster.jpg") && vid.dataset.poster) {
       vid.poster = vid.dataset.poster;
     }
     if (!allowVideo) return false;
-    let wired = false;
-    vid.querySelectorAll("source[data-src]").forEach((s) => {
-      const fname = (s.dataset.src || "").split("/").pop();
+    var wired = false;
+    vid.querySelectorAll("source[data-src]").forEach(function (s) {
+      var fname = (s.dataset.src || "").split("/").pop();
       if (availMedia.has(fname)) {
         s.src = s.dataset.src;
         wired = true;
@@ -277,30 +289,30 @@ document.addEventListener("DOMContentLoaded", () => {
     return wired;
   }
 
-  const hasMainVideo = wireVideo(monVideo, true);
-  const hasVertVideo = wireVideo(vertVideo, true);
+  var hasMainVideo = wireVideo(monVideo, true);
+  var hasVertVideo = wireVideo(vertVideo, true);
 
-  // Video lifecycle: IntersectionObserver load/play on entry, pause off-screen, static poster under reduced-motion
-  let videoLoaded = false;
+  /* Video lifecycle */
+  var videoLoaded = false;
   if (monVideo && hasMainVideo) {
-    monVideo.addEventListener("loadedmetadata", () => {
+    monVideo.addEventListener("loadedmetadata", function () {
       if (window.ScrollTrigger) window.ScrollTrigger.refresh();
     });
     if (reduced) {
       monVideo.pause();
       if (vertVideo) vertVideo.pause();
     } else if ("IntersectionObserver" in window) {
-      const vio = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((e) => {
+      var vio = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (e) {
             if (e.isIntersecting) {
               if (!videoLoaded) {
                 videoLoaded = true;
                 monVideo.load();
                 if (vertVideo && hasVertVideo) vertVideo.load();
               }
-              monVideo.play().catch(() => {});
-              if (vertVideo && hasVertVideo) vertVideo.play().catch(() => {});
+              monVideo.play().catch(function () {});
+              if (vertVideo && hasVertVideo) vertVideo.play().catch(function () {});
             } else {
               monVideo.pause();
               if (vertVideo && hasVertVideo) vertVideo.pause();
@@ -313,54 +325,63 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Refresh ScrollTrigger once fonts finish loading
+  /* Refresh ScrollTrigger once fonts finish loading */
   if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(() => {
+    document.fonts.ready.then(function () {
       if (window.ScrollTrigger) window.ScrollTrigger.refresh();
     });
   }
 
   if (reduced || !hasGsap) return;
 
-  // Beat-synced caption cycle
-  setInterval(() => {
+  /* Beat-synced caption cycle */
+  setInterval(function () {
     wordIdx = (wordIdx + 1) % activeClip.words.length;
     if (monCap) {
-      [...monCap.children].forEach((el, i) => el.classList.toggle("active", i === wordIdx));
+      [].slice.call(monCap.children).forEach(function (el, i) {
+        el.classList.toggle("active", i === wordIdx);
+      });
     }
   }, 540);
 
-  // Waveform playhead synced to video.currentTime when media is present (fallback sweep while unpopulated)
-  if (wfPlayhead && wfTrack && monSection && monFrame) {
-    const phState = { p: 0.05 };
-    const fallbackTween = gsap.to(phState, {
+  /* SMPTE timecode counter (60fps) */
+  if (monTc) {
+    var tcBase = { h: 0, m: 42, s: 18, f: 0 };
+    gsap.ticker.add(function () {
+      tcBase.f++;
+      if (tcBase.f >= 60) { tcBase.f = 0; tcBase.s++; }
+      if (tcBase.s >= 60) { tcBase.s = 0; tcBase.m++; }
+      if (tcBase.m >= 60) { tcBase.m = 0; tcBase.h++; }
+      var pad = function (n) { return n < 10 ? "0" + n : String(n); };
+      monTc.textContent = pad(tcBase.h) + ":" + pad(tcBase.m) + ":" + pad(tcBase.s) + ":" + pad(tcBase.f);
+    });
+  }
+
+  /* Waveform playhead sweep */
+  if (wfPlayhead && wfTrack) {
+    var phState = { p: 0.05 };
+    var fallbackTween = gsap.to(phState, {
       p: 0.95,
       duration: 6,
       repeat: -1,
       ease: "none",
     });
-    // Expose deterministic seek hook for automated frame verification if needed
     window.__scPlayhead = phState;
 
-    gsap.ticker.add(() => {
-      let progress = phState.p;
+    gsap.ticker.add(function () {
+      var progress = phState.p;
       if (monVideo && monVideo.readyState >= 2 && monVideo.duration > 0) {
         if (!fallbackTween.paused()) fallbackTween.pause();
         progress = (monVideo.currentTime % monVideo.duration) / monVideo.duration;
       }
-      const w = wfTrack.clientWidth || 1;
-      wfPlayhead.style.transform = `translateX(${progress * w}px)`;
-      const [lo, hi] = activeClip.peakRange;
-      const inPeak = progress >= lo && progress <= hi;
-      const op = inPeak ? "1" : "0.14";
-      monFrame.style.setProperty("--beam-opacity", op);
-      monSection.style.setProperty("--beam-opacity", op);
+      var w = wfTrack.clientWidth || 1;
+      wfPlayhead.style.transform = "translateX(" + (progress * w) + "px)";
     });
   }
 
-  // Desktop-only ScrollTrigger pin set piece (scrubbing transforms only)
+  /* Desktop-only ScrollTrigger pin set piece */
   if (window.ScrollTrigger && window.innerWidth >= 768) {
-    const tlPin = gsap.timeline({
+    var tlPin = gsap.timeline({
       scrollTrigger: {
         trigger: "#monitor",
         start: "top 96px",
@@ -374,47 +395,21 @@ document.addEventListener("DOMContentLoaded", () => {
       .to("#frame-vertical", { scale: 1.12, duration: 1, ease: "none" }, 0);
   }
 
-  // ── 3.3 Pipeline cards active highlight on hover & scroll ───────────
-  const pipeCards = [...document.querySelectorAll(".pipe-card")];
-  pipeCards.forEach((card) => {
-    card.addEventListener("mouseenter", () => {
-      pipeCards.forEach((c) => c.classList.toggle("is-active", c === card));
+  /* Pipeline cards active highlight on hover */
+  var pipeCards = [].slice.call(document.querySelectorAll(".pipe-card"));
+  pipeCards.forEach(function (card) {
+    card.addEventListener("mouseenter", function () {
+      pipeCards.forEach(function (c) { c.classList.toggle("is-active", c === card); });
     });
   });
 
-  if (window.ScrollTrigger && pipeCards.length && window.innerWidth < 1080) {
-    pipeCards.forEach((card) => {
-      window.ScrollTrigger.create({
-        trigger: card,
-        start: "top 68%",
-        end: "bottom 35%",
-        onEnter: () => pipeCards.forEach((c) => c.classList.toggle("is-active", c === card)),
-        onEnterBack: () => pipeCards.forEach((c) => c.classList.toggle("is-active", c === card)),
-      });
-    });
-  }
-
-  // Subtle step animation on 3.3 Caption visual chips
-  const pvChips = [...document.querySelectorAll(".pv-caption .pc-chip")];
+  /* Caption visual chips step animation */
+  var pvChips = [].slice.call(document.querySelectorAll(".pv-caption .pc-chip"));
   if (pvChips.length) {
-    let chipStep = 1;
-    setInterval(() => {
+    var chipStep = 1;
+    setInterval(function () {
       chipStep = (chipStep + 1) % pvChips.length;
-      pvChips.forEach((el, idx) => el.classList.toggle("active", idx === chipStep));
+      pvChips.forEach(function (el, idx) { el.classList.toggle("active", idx === chipStep); });
     }, 520);
   }
-
-  // 3.4 Capabilities bento mini caption style switcher
-  const capStage = document.getElementById("bento-cap-stage");
-  const styleBtns = [...document.querySelectorAll(".style-pill[data-cap-style]")];
-  styleBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      styleBtns.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle("on", active);
-        b.setAttribute("aria-selected", String(active));
-      });
-      if (capStage) capStage.dataset.style = btn.dataset.capStyle;
-    });
-  });
 });

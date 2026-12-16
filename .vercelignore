@@ -1,0 +1,27 @@
+# Allowlist-only ignore: upload ONLY vercel.json + public landing page assets.
+# Excludes Python backend, studio app internals, workspaces, logs, and build artifacts.
+*
+
+!vercel.json
+!src/
+src/*
+!src/streamclipper/
+src/streamclipper/*
+!src/streamclipper/dashboard/
+src/streamclipper/dashboard/*
+!src/streamclipper/dashboard/static/
+src/streamclipper/dashboard/static/*
+
+!src/streamclipper/dashboard/static/landing.html
+!src/streamclipper/dashboard/static/tokens.css
+!src/streamclipper/dashboard/static/landing.css
+!src/streamclipper/dashboard/static/landing.js
+!src/streamclipper/dashboard/static/icons-sprite.svg
+!src/streamclipper/dashboard/static/logo.png
+
+!src/streamclipper/dashboard/static/landing/
+!src/streamclipper/dashboard/static/landing/**
+!src/streamclipper/dashboard/static/fonts/
+!src/streamclipper/dashboard/static/fonts/**
+!src/streamclipper/dashboard/static/vendor/
+!src/streamclipper/dashboard/static/vendor/**
