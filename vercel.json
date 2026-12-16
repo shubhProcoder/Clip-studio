@@ -1,64 +1,43 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
-  "installCommand": "true",
-  "buildCommand": "rm -rf vercel-public && mkdir -p vercel-public/static && cp src/streamclipper/dashboard/static/landing.html vercel-public/index.html && cp src/streamclipper/dashboard/static/tokens.css src/streamclipper/dashboard/static/landing.css src/streamclipper/dashboard/static/landing.js src/streamclipper/dashboard/static/icons-sprite.svg src/streamclipper/dashboard/static/logo.png vercel-public/static/ && cp -r src/streamclipper/dashboard/static/landing src/streamclipper/dashboard/static/fonts src/streamclipper/dashboard/static/vendor vercel-public/static/",
-  "outputDirectory": "vercel-public",
-  "cleanUrls": false,
-  "trailingSlash": false,
-  "rewrites": [
-    {
-      "source": "/welcome",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/landing",
-      "destination": "/index.html"
-    }
+  "version": 2,
+  "builds": [
+    { "src": "src/streamclipper/dashboard/static/landing.html", "use": "@vercel/static" },
+    { "src": "src/streamclipper/dashboard/static/tokens.css", "use": "@vercel/static" },
+    { "src": "src/streamclipper/dashboard/static/landing.css", "use": "@vercel/static" },
+    { "src": "src/streamclipper/dashboard/static/landing.js", "use": "@vercel/static" },
+    { "src": "src/streamclipper/dashboard/static/icons-sprite.svg", "use": "@vercel/static" },
+    { "src": "src/streamclipper/dashboard/static/logo.png", "use": "@vercel/static" },
+    { "src": "src/streamclipper/dashboard/static/landing/*.js", "use": "@vercel/static" },
+    { "src": "src/streamclipper/dashboard/static/fonts/*.woff2", "use": "@vercel/static" },
+    { "src": "src/streamclipper/dashboard/static/vendor/*", "use": "@vercel/static" }
   ],
-  "headers": [
+  "routes": [
     {
-      "source": "/(.*)",
-      "headers": [
-        {
-          "key": "Content-Security-Policy",
-          "value": "default-src 'self'; font-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; media-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'"
-        },
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "DENY"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "no-referrer"
-        },
-        {
-          "key": "Permissions-Policy",
-          "value": "camera=(), microphone=(), geolocation=()"
-        }
-      ]
+      "src": "^/(.*)$",
+      "headers": {
+        "Content-Security-Policy": "default-src 'self'; font-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; media-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Referrer-Policy": "no-referrer",
+        "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
+      },
+      "continue": true
     },
     {
-      "source": "/static/fonts/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
+      "src": "^/static/(fonts|vendor)/(.*)$",
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable"
+      },
+      "dest": "/src/streamclipper/dashboard/static/$1/$2"
     },
     {
-      "source": "/static/vendor/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
+      "src": "^/static/(.*)$",
+      "dest": "/src/streamclipper/dashboard/static/$1"
+    },
+    {
+      "src": "^/(|welcome|landing)$",
+      "dest": "/src/streamclipper/dashboard/static/landing.html"
     }
   ]
 }

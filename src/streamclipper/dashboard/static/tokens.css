@@ -78,17 +78,17 @@
   --chrome-dot: rgba(15, 23, 42, 0.18);
 
   /* ── Obsidian Hardware Viewport & Void Hero Stage (Preserved) ── */
-  --hero-void:       #050507;
-  --hero-crosshair:  #39404F;
-  --hero-telemetry:  #7C879E;
-  --hero-outline:    #2A3040;
-  --hero-nav-bg:     rgba(12, 13, 18, 0.82);
+  --hero-void: #050507;
+  --hero-crosshair: #39404F;
+  --hero-telemetry: #7C879E;
+  --hero-outline: #2A3040;
+  --hero-nav-bg: rgba(12, 13, 18, 0.82);
   --hero-nav-border: rgba(255, 255, 255, 0.12);
   --hero-sub: rgba(255, 255, 255, 0.74);
   --hero-btn-sec: rgba(255, 255, 255, 0.05);
   --hero-btn-sec-bd: rgba(255, 255, 255, 0.16);
-  --rec-red:         #FF3E1E;
-  --grad-cta:        linear-gradient(135deg, #1A3DF5 0%, #8B30FF 100%);
+  --rec-red: #FF3E1E;
+  --grad-cta: linear-gradient(135deg, #1A3DF5 0%, #8B30FF 100%);
 
   --portal-cobalt: #1A3DF5;
   --portal-violet: #8B30FF;
