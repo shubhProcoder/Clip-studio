@@ -8,6 +8,7 @@
     { "src": "src/streamclipper/dashboard/static/landing.js", "use": "@vercel/static" },
     { "src": "src/streamclipper/dashboard/static/icons-sprite.svg", "use": "@vercel/static" },
     { "src": "src/streamclipper/dashboard/static/logo.png", "use": "@vercel/static" },
+    { "src": "src/streamclipper/dashboard/static/robots.txt", "use": "@vercel/static" },
     { "src": "src/streamclipper/dashboard/static/landing/*.js", "use": "@vercel/static" },
     { "src": "src/streamclipper/dashboard/static/fonts/*.woff2", "use": "@vercel/static" },
     { "src": "src/streamclipper/dashboard/static/vendor/*", "use": "@vercel/static" }
@@ -34,6 +35,14 @@
     {
       "src": "^/static/(.*)$",
       "dest": "/src/streamclipper/dashboard/static/$1"
+    },
+    {
+      "src": "^/robots\\.txt$",
+      "headers": {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "public, max-age=3600"
+      },
+      "dest": "/src/streamclipper/dashboard/static/robots.txt"
     },
     {
       "src": "^/(|welcome|landing)$",

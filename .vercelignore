@@ -18,6 +18,7 @@ src/streamclipper/dashboard/static/*
 !src/streamclipper/dashboard/static/landing.js
 !src/streamclipper/dashboard/static/icons-sprite.svg
 !src/streamclipper/dashboard/static/logo.png
+!src/streamclipper/dashboard/static/robots.txt
 
 !src/streamclipper/dashboard/static/landing/
 !src/streamclipper/dashboard/static/landing/**
