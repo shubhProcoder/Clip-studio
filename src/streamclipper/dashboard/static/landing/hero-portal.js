@@ -28,10 +28,10 @@ function initHeroHeader() {
   }
 
   var ctx = canvas ? canvas.getContext("2d", { alpha: true }) : null;
-  var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  var dpr = Math.min(window.devicePixelRatio || 1, 1.75);
   var W = 1440;
-  var H = 540;
-  var t = 0.8;
+  var H = 600;
+  var t = 1.1;
   var heroVisible = true;
   var running = false;
   var rafId = 0;
@@ -56,82 +56,92 @@ function initHeroHeader() {
     ctx.clearRect(0, 0, W, H);
 
     ctx.save();
-    /* 1. Rich cobalt-to-orchid base fill inside the letterforms */
-    var base = ctx.createLinearGradient(0, 0, W, H);
-    base.addColorStop(0.0, "rgba(28, 52, 168, 0.88)");
-    base.addColorStop(0.32, "rgba(56, 78, 224, 0.86)");
-    base.addColorStop(0.68, "rgba(110, 66, 236, 0.86)");
-    base.addColorStop(1.0, "rgba(154, 92, 248, 0.84)");
+    /* 1. Deep sapphire-cobalt to luminous royal-violet base fill */
+    var base = ctx.createLinearGradient(0, 0, W, H * 0.85);
+    base.addColorStop(0.0, "rgba(26, 46, 152, 0.90)");
+    base.addColorStop(0.28, "rgba(44, 68, 224, 0.88)");
+    base.addColorStop(0.55, "rgba(92, 62, 232, 0.86)");
+    base.addColorStop(0.82, "rgba(136, 78, 244, 0.84)");
+    base.addColorStop(1.0, "rgba(164, 108, 250, 0.82)");
     ctx.fillStyle = base;
     ctx.fillRect(0, 0, W, H);
 
-    /* 2. Luminous flowing silk wave ribbons with bright specular crests */
-    var waves = [
-      { y: H * 0.28, amp: 54, freq: 0.0038, sp: 0.85, c0: "rgba(92, 166, 255, 0.56)", c1: "rgba(152, 108, 255, 0.52)", crest: "rgba(218, 236, 255, 0.72)" },
-      { y: H * 0.48, amp: 66, freq: 0.0048, sp: -1.05, c0: "rgba(68, 118, 255, 0.62)", c1: "rgba(182, 120, 255, 0.60)", crest: "rgba(255, 255, 255, 0.78)" },
-      { y: H * 0.66, amp: 50, freq: 0.0062, sp: 0.75, c0: "rgba(38, 76, 238, 0.68)", c1: "rgba(132, 74, 246, 0.64)", crest: "rgba(196, 180, 255, 0.55)" },
+    /* 2. Diagonal billowing silk aurora ribbons (exact mockup feel!) */
+    var ribbons = [
+      { y: H * 0.34, tilt: 0.10, amp: 58, freq: 0.0034, sp: 0.65, thick: 170, c0: "rgba(32, 74, 242, 0.64)", c1: "rgba(146, 94, 252, 0.56)", rim: "rgba(176, 210, 255, 0.66)" },
+      { y: H * 0.48, tilt: -0.08, amp: 68, freq: 0.0040, sp: -0.80, thick: 145, c0: "rgba(96, 148, 255, 0.58)", c1: "rgba(196, 130, 255, 0.66)", rim: "rgba(255, 255, 255, 0.72)" },
+      { y: H * 0.62, tilt: 0.06, amp: 46, freq: 0.0049, sp: 0.55, thick: 130, c0: "rgba(54, 72, 238, 0.62)", c1: "rgba(154, 88, 248, 0.58)", rim: "rgba(220, 198, 255, 0.62)" },
     ];
-    for (var wi = 0; wi < waves.length; wi++) {
-      var wv = waves[wi];
-      var wg = ctx.createLinearGradient(0, 0, W, 0);
-      wg.addColorStop(0, wv.c0);
-      wg.addColorStop(1, wv.c1);
-      ctx.fillStyle = wg;
+    for (var wi = 0; wi < ribbons.length; wi++) {
+      var rb = ribbons[wi];
+      var rg = ctx.createLinearGradient(0, 0, W, H * 0.6);
+      rg.addColorStop(0.0, rb.c0);
+      rg.addColorStop(0.55, rb.c1);
+      rg.addColorStop(1.0, rb.c0);
+      ctx.fillStyle = rg;
       ctx.beginPath();
-      ctx.moveTo(0, H);
       for (var x = 0; x <= W; x += 16) {
         var nx = x / W;
-        var lift = Math.max(0, 1 - Math.abs(nx - pointerX) * 2.8) * pointerVel * 28;
-        var dy =
-          Math.sin(x * wv.freq + phase * wv.sp + wi * 1.9) * wv.amp +
-          Math.cos(x * (wv.freq * 1.55) - phase * wv.sp * 0.65) * (wv.amp * 0.42);
-        ctx.lineTo(x, wv.y + dy - lift);
+        var lift = Math.max(0, 1 - Math.abs(nx - pointerX) * 2.8) * pointerVel * 26;
+        var wy =
+          rb.y + (nx - 0.5) * H * rb.tilt +
+          Math.sin(x * rb.freq + phase * rb.sp + wi * 2.1) * rb.amp +
+          Math.cos(x * (rb.freq * 1.45) - phase * rb.sp * 0.6) * (rb.amp * 0.36) - lift;
+        if (x === 0) ctx.moveTo(x, wy);
+        else ctx.lineTo(x, wy);
       }
-      ctx.lineTo(W, H);
+      for (var bx = W; bx >= 0; bx -= 16) {
+        var bnx = bx / W;
+        var blift = Math.max(0, 1 - Math.abs(bnx - pointerX) * 2.8) * pointerVel * 26;
+        var bwy =
+          rb.y + rb.thick + (bnx - 0.5) * H * rb.tilt +
+          Math.sin(bx * rb.freq + phase * rb.sp + wi * 2.1 + 0.9) * (rb.amp * 0.85) - blift;
+        ctx.lineTo(bx, bwy);
+      }
       ctx.closePath();
       ctx.fill();
 
-      /* Soft luminous crest ribbon tracing each silk wave */
-      ctx.strokeStyle = wv.crest;
-      ctx.lineWidth = wi === 1 ? 2.6 : 1.8;
+      /* Soft luminous crest line */
+      ctx.strokeStyle = rb.rim;
+      ctx.lineWidth = wi === 1 ? 3.2 : 2.0;
       ctx.beginPath();
       for (var cx = 0; cx <= W; cx += 16) {
         var cnx = cx / W;
-        var clift = Math.max(0, 1 - Math.abs(cnx - pointerX) * 2.8) * pointerVel * 28;
-        var cdy =
-          Math.sin(cx * wv.freq + phase * wv.sp + wi * 1.9) * wv.amp +
-          Math.cos(cx * (wv.freq * 1.55) - phase * wv.sp * 0.65) * (wv.amp * 0.42);
-        if (cx === 0) ctx.moveTo(cx, wv.y + cdy - clift);
-        else ctx.lineTo(cx, wv.y + cdy - clift);
+        var clift = Math.max(0, 1 - Math.abs(cnx - pointerX) * 2.8) * pointerVel * 26;
+        var cwy =
+          rb.y + (cnx - 0.5) * H * rb.tilt +
+          Math.sin(cx * rb.freq + phase * rb.sp + wi * 2.1) * rb.amp +
+          Math.cos(cx * (rb.freq * 1.45) - phase * rb.sp * 0.6) * (rb.amp * 0.36) - clift;
+        if (cx === 0) ctx.moveTo(cx, cwy);
+        else ctx.lineTo(cx, cwy);
       }
       ctx.stroke();
     }
 
-    /* 3. Center-mirrored acoustic spectrum bursts across the full wordmark */
-    var axisY = H * 0.50 + Math.sin(phase * 0.55) * 4;
-    var step = 6;
+    /* 3. Center-mirrored equalizer bursts on Left (CL) & Right (DIO) */
+    var axisY = H * 0.56 + Math.sin(phase * 0.5) * 4;
+    var step = 7;
     var count = Math.floor(W / step);
     for (var i = 0; i < count; i++) {
       var u = i / count;
-      var burstL = Math.exp(-Math.pow((u - 0.22) / 0.10, 2));
-      var burstC = Math.exp(-Math.pow((u - 0.50) / 0.14, 2));
-      var burstR = Math.exp(-Math.pow((u - 0.78) / 0.10, 2));
-      var env = 0.22 + 0.78 * Math.min(1, burstL * 0.95 + burstC * 0.8 + burstR * 0.95 + 0.18);
-      var n1 = Math.sin(i * 0.46 + phase * 2.6) * 0.5 + 0.5;
-      var n2 = hash(i * 0.71 + Math.floor(phase * 1.3) * 0.09);
+      var g1 = Math.exp(-Math.pow((u - 0.19) / 0.085, 2));
+      var g2 = Math.exp(-Math.pow((u - 0.80) / 0.085, 2));
+      var g3 = Math.exp(-Math.pow((u - 0.09) / 0.06, 2));
+      var g4 = Math.exp(-Math.pow((u - 0.90) / 0.06, 2));
+      var env = 0.08 + 0.92 * Math.min(1, g1 + g2 + g3 * 0.65 + g4 * 0.65);
+      var n1 = Math.abs(Math.sin(i * 0.55 + phase * 2.2));
+      var n2 = 0.45 + 0.55 * hash(i * 0.71 + Math.floor(phase * 1.2) * 0.09);
       var prox = Math.max(0, 1 - Math.abs(u - pointerX) * 3.4);
-      var amp = (24 + 215 * n1 * (0.42 + 0.58 * n2)) * env + prox * (28 + pointerVel * 42);
-      var alpha = 0.26 + 0.54 * env;
-      ctx.fillStyle = i % 2 === 0
-        ? "rgba(232, 242, 255, " + alpha.toFixed(2) + ")"
-        : "rgba(214, 198, 255, " + (alpha * 0.82).toFixed(2) + ")";
-      ctx.fillRect(i * step, axisY - amp * 0.5, 2.4, amp);
+      var amp = (18 + 205 * n1 * n2) * env + prox * (22 + pointerVel * 36);
+      var alpha = 0.22 + 0.56 * env;
+      ctx.fillStyle = "rgba(232, 240, 255, " + alpha.toFixed(2) + ")";
+      ctx.fillRect(i * step, axisY - amp * 0.5, 2.8, amp);
     }
 
-    /* 4. Crisp dual oscilloscope traces */
+    /* 4. Fine horizontal sine oscilloscope traces */
     var traces = [
-      { col: "rgba(255, 255, 255, 0.84)", amp: 34, freq: 0.012, sp: 1.85, lw: 2.2 },
-      { col: "rgba(182, 218, 255, 0.62)", amp: 20, freq: 0.020, sp: -1.45, lw: 1.5 },
+      { y: H * 0.22, col: "rgba(220, 232, 255, 0.48)", amp: 24, freq: 0.014, sp: 1.5, lw: 1.4 },
+      { y: H * 0.74, col: "rgba(240, 224, 255, 0.52)", amp: 30, freq: 0.016, sp: -1.3, lw: 1.6 },
     ];
     for (var ti = 0; ti < traces.length; ti++) {
       var tr = traces[ti];
@@ -140,19 +150,19 @@ function initHeroHeader() {
       ctx.beginPath();
       for (var tx = 0; tx <= W; tx += 12) {
         var tu = tx / W;
-        var mod = 0.38 + 0.62 * Math.sin(tu * Math.PI);
-        var ty = axisY + Math.sin(tx * tr.freq + phase * tr.sp) * tr.amp * mod;
+        var mod = 0.45 + 0.55 * Math.sin(tu * Math.PI * 1.2);
+        var ty = tr.y + Math.sin(tx * tr.freq + phase * tr.sp) * tr.amp * mod;
         if (tx === 0) ctx.moveTo(tx, ty);
         else ctx.lineTo(tx, ty);
       }
       ctx.stroke();
     }
 
-    /* 5. Mask cleanly to edge-to-edge tall "CLIP STUDIO" letterforms */
+    /* 5. Mask cleanly to edge-to-edge tall condensed "CLIP STUDIO" letterforms */
     ctx.globalCompositeOperation = "destination-in";
     ctx.save();
     ctx.translate(W * 0.5, H * 0.5);
-    ctx.scale(1.06, 2.08);
+    ctx.scale(1.06, 2.38);
     ctx.font = '600 198px "Geist", -apple-system, BlinkMacSystemFont, sans-serif';
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
@@ -160,15 +170,15 @@ function initHeroHeader() {
     ctx.fillText("CLIP STUDIO", 0, 0);
     ctx.restore();
 
-    /* 6. Razor-thin luminous rim stroke on top */
+    /* 6. Crisp translucent glass rim outline */
     ctx.globalCompositeOperation = "source-over";
     ctx.save();
     ctx.translate(W * 0.5, H * 0.5);
-    ctx.scale(1.06, 2.08);
+    ctx.scale(1.06, 2.38);
     ctx.font = '600 198px "Geist", -apple-system, BlinkMacSystemFont, sans-serif';
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.24)";
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.30)";
     ctx.lineWidth = 1.2;
     ctx.strokeText("CLIP STUDIO", 0, 0);
     ctx.restore();

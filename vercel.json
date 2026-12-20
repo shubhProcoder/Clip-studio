@@ -10,6 +10,8 @@
     { "src": "src/streamclipper/dashboard/static/logo.svg", "use": "@vercel/static" },
     { "src": "src/streamclipper/dashboard/static/logo.png", "use": "@vercel/static" },
     { "src": "src/streamclipper/dashboard/static/og_card.png", "use": "@vercel/static" },
+    { "src": "src/streamclipper/dashboard/static/hero_cam.jpg", "use": "@vercel/static" },
+    { "src": "src/streamclipper/dashboard/static/hero_game.jpg", "use": "@vercel/static" },
     { "src": "src/streamclipper/dashboard/static/studio_preview.png", "use": "@vercel/static" },
     { "src": "src/streamclipper/dashboard/static/styles_gallery.jpg", "use": "@vercel/static" },
     { "src": "src/streamclipper/dashboard/static/robots.txt", "use": "@vercel/static" },

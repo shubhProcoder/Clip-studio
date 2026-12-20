@@ -42,9 +42,8 @@
   <header class="nav-wrap" id="site-header">
     <nav class="nav-pill" id="nav-pill" aria-label="Primary">
       <a class="brand-link" href="#top" data-brand-home>
-        <img src="/static/logo.svg" alt="" width="24" height="24">
+        <img src="/static/logo.svg" alt="" width="28" height="28">
         <span class="brand-title">Clip Studio</span>
-        <span class="brand-rec" aria-hidden="true"></span>
       </a>
 
       <ul class="primary-nav">
@@ -81,11 +80,11 @@
   </header>
 
   <main id="main">
-    <!-- ═══ 1. Hero: Nano Banana Luminous Sky-to-Coral Stage + Live Kinetic Waveform ═══ -->
+    <!-- ═══ 1. Hero: Exact Mockup Stage (Luminous Glass Pill + Kinetic CLIP STUDIO + Compact Studio Window) ═══ -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <!-- Live 60fps Canvas 2D acoustic waveform & cobalt-violet silk masked inside CLIP STUDIO -->
       <div class="hero-aperture" aria-hidden="true">
-        <canvas class="hero-portal-canvas" id="hero-portal-canvas" width="1440" height="540"></canvas>
+        <canvas class="hero-portal-canvas" id="hero-portal-canvas" width="1440" height="600"></canvas>
       </div>
 
       <div class="container hero-copy">
@@ -94,7 +93,7 @@
         </h1>
 
         <p class="hero-sub">
-          Local-first stream clipper for vertical highlights, facecam framing, and studio captions.
+          Local-first AI stream clipper for vertical highlights,<br class="sub-br"> facecam framing, and studio captions.
         </p>
 
         <div class="hero-actions">
@@ -110,44 +109,100 @@
         </div>
       </div>
 
-      <!-- Dark Obsidian Dashboard / Output Frame bridging Hero → 6-Point Mixed Mesh -->
-      <div class="container hero-frame-wrap">
-        <div class="hero-frame">
-          <div class="frame-bar">
-            <div class="frame-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-            <span class="frame-url">http://127.0.0.1:8765 — Local Dashboard + 9:16 Output Geometry</span>
-            <span class="frame-pill">LOCAL ENGINE</span>
+      <!-- Compact Centered macOS Studio Preview Window (flush bottom of hero fold) -->
+      <div class="container hero-mock-wrap">
+        <div class="hero-mock" role="region" aria-label="Clip Studio timeline and vertical clip preview">
+          <div class="mock-chrome" aria-hidden="true">
+            <span class="mac-dot mac-red"></span>
+            <span class="mac-dot mac-yellow"></span>
+            <span class="mac-dot mac-green"></span>
           </div>
 
-          <div class="hero-stage-grid">
-            <figure class="stage-shot">
-              <img src="/static/studio_preview.png" alt="Clip Studio local web dashboard running at 127.0.0.1:8765 with stream input, Choose file button, Get clips CTA, and live FFmpeg setup check." width="1280" height="800" fetchpriority="high">
-              <figcaption>Actual local dashboard served by <code>streamclipper dashboard</code></figcaption>
-            </figure>
+          <div class="mock-body">
+            <!-- Left: Crisp White Clip List + Multi-Track Timeline -->
+            <div class="mock-editor">
+              <div class="mock-ed-head">
+                <div class="mock-ed-brand">
+                  <img src="/static/logo.svg" alt="" width="20" height="20">
+                  <strong>Clip Studio</strong>
+                  <span class="mock-chev" aria-hidden="true">⌄</span>
+                </div>
+                <div class="mock-ed-icons" aria-hidden="true">
+                  <span>⊞</span><span>◫</span><span>⋯</span>
+                </div>
+              </div>
 
-            <aside class="stage-output" aria-label="Actual 9:16 split output dimensions">
-              <div class="so-head">
-                <span>9:16 OUTPUT SPEC</span>
-                <span>1080×1920</span>
-              </div>
-              <div class="so-phone">
-                <div class="so-cam">
-                  <span class="so-tag">TOP · FACECAM</span>
-                  <span class="so-dim">1080×672</span>
+              <div class="mock-clips">
+                <div class="mock-clip-row is-active">
+                  <span>Clip #01 — Triple Kill</span>
+                  <span class="mono">0:24</span>
                 </div>
-                <div class="so-game">
-                  <span class="so-tag">BOTTOM · GAMEPLAY</span>
-                  <span class="so-dim">1080×1248</span>
-                  <span class="so-cap">NO <mark>WAY</mark></span>
+                <div class="mock-clip-row">
+                  <span>Clip #02 — Clutch Reaction</span>
+                  <span class="mono">0:18</span>
+                </div>
+                <div class="mock-clip-row">
+                  <span>Clip #03 — Boss Defeat</span>
+                  <span class="mono">0:35</span>
                 </div>
               </div>
-              <div class="so-meta">
-                <div><span>Codec</span><strong>H.264 + AAC</strong></div>
-                <div><span>Loudness</span><strong>-11.0 LUFS</strong></div>
-                <div><span>True peak</span><strong>&lt; -1.2 dBTP</strong></div>
-                <div><span>Frame rate</span><strong>30 fps</strong></div>
+
+              <div class="mock-transport" aria-hidden="true">
+                <div class="mt-left">
+                  <span class="mt-btn">+</span>
+                  <span class="mt-btn">−</span>
+                  <span class="mt-btn">⌕</span>
+                  <span class="mt-btn">⌄</span>
+                </div>
+                <div class="mt-mid">
+                  <span>⏮</span><span class="mt-play">▶</span><span>⏭</span>
+                </div>
+                <span class="mt-tc mono">00:14:22 / 02:45:00</span>
               </div>
-            </aside>
+
+              <div class="mock-timeline" aria-hidden="true">
+                <div class="tl-ruler mono">
+                  <span></span>
+                  <div class="tl-ticks">
+                    <span>00:00</span><span>00:18</span><span>00:20</span><span>03:30</span><span>08:40</span>
+                  </div>
+                </div>
+                <div class="tl-lane">
+                  <span class="tl-label">FACECAM</span>
+                  <div class="tl-wave">
+                    <svg viewBox="0 0 360 30" preserveAspectRatio="none">
+                      <path d="M0 15 L6 12 L10 19 L16 8 L22 22 L28 11 L34 19 L40 6 L46 24 L52 13 L58 17 L64 4 L70 26 L76 11 L82 20 L88 9 L94 21 L100 13 L106 18 L112 7 L118 23 L124 10 L130 20 L136 14 L142 16 L148 5 L154 25 L160 11 L166 19 L172 8 L178 22 L184 12 L190 18 L196 9 L202 21 L208 13 L214 17 L220 7 L226 23 L232 12 L238 19 L244 10 L250 20 L256 14 L262 17 L268 8 L274 22 L280 11 L286 19 L292 6 L298 24 L304 12 L310 18 L316 9 L322 21 L328 13 L334 17 L340 10 L346 20 L352 13 L360 15" fill="none" stroke="#9AA3B2" stroke-width="1.35" />
+                    </svg>
+                  </div>
+                </div>
+                <div class="tl-lane">
+                  <span class="tl-label">GAME AUDIO</span>
+                  <div class="tl-wave">
+                    <svg viewBox="0 0 360 30" preserveAspectRatio="none">
+                      <path d="M0 15 L5 13 L11 17 L17 9 L23 21 L29 14 L35 16 L41 3 L47 27 L53 10 L59 20 L65 7 L71 23 L77 12 L83 18 L89 6 L95 24 L101 11 L107 19 L113 13 L119 17 L125 4 L131 26 L137 9 L143 21 L149 2 L155 28 L161 8 L167 22 L173 11 L179 19 L185 5 L191 25 L197 10 L203 20 L209 13 L215 17 L221 7 L227 23 L233 11 L239 19 L245 8 L251 22 L257 12 L263 18 L269 6 L275 24 L281 10 L287 20 L293 12 L299 18 L305 5 L311 25 L317 11 L323 19 L329 9 L335 21 L341 13 L347 17 L353 11 L360 15" fill="none" stroke="#8C95A6" stroke-width="1.45" />
+                    </svg>
+                  </div>
+                </div>
+                <div class="tl-lane">
+                  <span class="tl-label">AI TRANSCRIPT</span>
+                  <div class="tl-wave">
+                    <svg viewBox="0 0 360 30" preserveAspectRatio="none">
+                      <path d="M0 15 L8 14 L14 10 L20 20 L26 14 L42 15 L48 9 L54 21 L60 14 L76 15 L82 11 L88 19 L94 13 L110 15 L116 8 L122 22 L128 14 L142 15 L148 10 L154 20 L160 12 L166 18 L172 15 L190 15 L196 10 L202 20 L208 14 L224 15 L230 9 L236 21 L242 14 L264 15 L270 11 L276 19 L282 14 L302 15 L308 8 L314 22 L320 14 L340 15 L346 11 L352 19 L360 15" fill="none" stroke="#A6AEBC" stroke-width="1.3" />
+                    </svg>
+                  </div>
+                </div>
+                <span class="tl-playhead"></span>
+              </div>
+            </div>
+
+            <!-- Right: Deep Obsidian 9:16 Split-Screen Output Preview -->
+            <div class="mock-preview">
+              <div class="mock-phone">
+                <img class="mp-cam" src="/static/hero_cam.jpg" alt="Top facecam split output preview" width="480" height="288">
+                <img class="mp-game" src="/static/hero_game.jpg" alt="Bottom gameplay split output preview" width="480" height="480">
+                <span class="mp-cap">NO <mark>WAY</mark></span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
