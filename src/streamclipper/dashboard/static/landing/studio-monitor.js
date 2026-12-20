@@ -1,49 +1,13 @@
-/* studio-monitor.js — Interactive Studio Monitor & Multi-Signal Intelligence Engine.
-   Coordinates:
-   1. Multi-signal 5-lane synchronized timeline with interactive scrubber playhead
-   2. Real-time telemetry HUD readout (Loudness, Chat velocity, HUD OCR, Motion Quality)
-   3. Scenario switches (1v4 Clutch, Reaction Scream, False Alarm Rejected)
-   4. Caustic monitor reflection angle drift.
-   DOM-safe: all updates use textContent, classList, and setAttribute. */
+/* studio-monitor.js — Interactive 5-Lane Multi-Signal Walkthrough (illustrative sample data).
+ * Demonstrates how Clip Studio combines audio, chat velocity, shipped HUD checks,
+ * FFmpeg static-screen filtering (YAVG < 0.4), and renormalized scoring.
+ * Strictly DOM-safe: textContent, classList, and setAttribute only. */
 "use strict";
 
 function initStudioMonitor() {
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var wrapper = document.getElementById("lanes-wrapper");
+  if (!wrapper) return;
 
-  /* ── 1. Caustic refraction on monitor frame ──────────────────────── */
-  var monFrame = document.querySelector(".monitor-frame");
-  if (monFrame && !reduced) {
-    var angle = 0;
-    var rafId = 0;
-    var visible = true;
-
-    var animateCaustic = function () {
-      if (!visible) return;
-      angle = (angle + 0.08) % 360;
-      monFrame.style.setProperty("--caustic-angle", angle + "deg");
-      rafId = requestAnimationFrame(animateCaustic);
-    };
-
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            visible = true;
-            animateCaustic();
-          } else {
-            visible = false;
-            cancelAnimationFrame(rafId);
-          }
-        });
-      }, { threshold: 0.05 });
-      io.observe(monFrame);
-    } else {
-      animateCaustic();
-    }
-  }
-
-  /* ── 2. Multi-Signal Intelligence Timeline Engine ───────────────── */
-  var timelineWrapper = document.getElementById("lanes-wrapper");
   var playhead = document.getElementById("timeline-playhead");
   var playheadBadge = document.getElementById("playhead-badge");
   var telTc = document.getElementById("tel-tc");
@@ -66,255 +30,204 @@ function initStudioMonitor() {
   var hudPill = document.getElementById("hud-pill-active");
   var hudPillName = document.getElementById("hud-pill-name");
   var crScoreBadge = document.getElementById("cr-score-badge");
-  var candidateRangeBox = document.getElementById("candidate-range-box");
+  var candidateBox = document.getElementById("candidate-range-box");
 
-  if (!timelineWrapper) return;
-
-  /* Scenario telemetry dataset */
   var SCENARIOS = {
     clutch: {
       timeBase: "00:42:18",
-      audioData: [18, 22, 20, 26, 32, 28, 45, 68, 88, 98, 92, 74, 55, 38, 26, 22, 25, 20],
-      chatData:  [12, 14, 16, 20, 35, 48, 72, 94, 98, 86, 64, 42, 28, 22, 18, 16, 14, 12],
-      qualityData: [84, 86, 88, 85, 90, 88, 92, 94, 90, 92, 88, 85, 84, 86, 88, 90, 85, 84],
-      audioPeakText: "PAYOFF PEAK: +18.4 dB",
-      chatPeakText: "VELOCITY: 84 MSGS/S (92% UNIQUE)",
-      qualityText: "HIGH DYNAMICS: PASS (Δ 0.82)",
-      hudEvent: "ELIMINATED · 1v4 CLUTCH",
-      score: "SCORE 94",
-      decisionText: "CANDIDATE ACCEPTED · 94",
-      decisionClass: "tb-accept",
-      rangeLeft: "28%",
+      audioData: [18, 22, 20, 26, 32, 28, 45, 68, 88, 96, 90, 72, 54, 38, 26, 22, 24, 20],
+      chatData: [12, 14, 16, 20, 35, 48, 70, 92, 95, 82, 60, 40, 28, 22, 18, 16, 14, 12],
+      qualityData: [80, 82, 84, 81, 86, 84, 88, 90, 86, 88, 84, 82, 80, 82, 84, 86, 82, 80],
+      audioPeakText: "PEAK: +18 dB",
+      chatPeakText: "UNIQUE SPIKE",
+      qualityText: "DYNAMIC · PASS",
+      hudEvent: "WASTED on screen (gta5)",
+      reject: false,
+      score: "SAMPLE 84",
+      rangeLeft: "26%",
       rangeWidth: "56%",
       telemetryAt: function (p) {
-        if (p < 0.25) {
+        if (p < 0.28) {
           return {
-            audio: "-18.2 dB (Voice Setup)",
-            chat: "18 msgs/s · Normal Activity",
-            hud: "GAMEPLAY · IN_COMBAT",
-            quality: "PASS · High Dynamics (Δ 0.84)",
-            decision: "ANALYZING STREAM",
+            audio: "-16 dB (setup talk)",
+            chat: "Baseline chat rate",
+            hud: "No event triggered",
+            quality: "PASS · Above 0.4 YAVG",
+            decision: "SCANNING WINDOW",
             decClass: "tb-neutral"
           };
-        } else if (p < 0.75) {
+        }
+        if (p < 0.74) {
           return {
-            audio: "+18.4 dB (CLUTCH PAYOFF PEAK)",
-            chat: "84 msgs/s · 92% Unique Viewers",
-            hud: "ELIMINATED · 1v4 CLUTCH (Conf 0.98)",
-            quality: "PASS · High Dynamics (Δ 0.92)",
-            decision: "CANDIDATE ACCEPTED · 94",
-            decClass: "tb-accept"
-          };
-        } else {
-          return {
-            audio: "-12.0 dB (Voice Reaction)",
-            chat: "54 msgs/s · Hype Words Active",
-            hud: "ROUND_WON · DEFUSE_COMPLETE",
-            quality: "PASS · High Dynamics (Δ 0.85)",
-            decision: "REACTION ARCHIVED",
+            audio: "+18 dB above baseline",
+            chat: "Active unique-viewer spike",
+            hud: "WASTED on screen (gta5)",
+            quality: "PASS · Above 0.4 YAVG",
+            decision: "CANDIDATE · SAMPLE 84",
             decClass: "tb-accept"
           };
         }
+        return {
+          audio: "+6 dB (reaction tail)",
+          chat: "Hype words elevated",
+          hud: "Cooldown active (15 s)",
+          quality: "PASS · Above 0.4 YAVG",
+          decision: "REACTION KEPT",
+          decClass: "tb-accept"
+        };
       }
     },
     reaction: {
       timeBase: "01:14:05",
-      audioData: [14, 18, 22, 20, 24, 30, 60, 96, 100, 90, 68, 44, 30, 24, 20, 18, 16, 14],
-      chatData:  [10, 12, 14, 18, 24, 40, 65, 88, 92, 80, 58, 36, 24, 18, 16, 14, 12, 10],
-      qualityData: [75, 78, 80, 76, 82, 80, 84, 86, 82, 84, 80, 78, 76, 78, 80, 82, 78, 76],
-      audioPeakText: "SCREAM TRIGGER: +24.8 dB",
-      chatPeakText: "VELOCITY: 68 MSGS/S (HYPE EXPLOSION)",
-      qualityText: "MOTION DYNAMICS: PASS (Δ 0.76)",
-      hudEvent: "HEADSHOT · TRIPLE KILL",
-      score: "SCORE 88",
-      decisionText: "CANDIDATE ACCEPTED · 88",
-      decisionClass: "tb-accept",
-      rangeLeft: "35%",
-      rangeWidth: "50%",
+      audioData: [14, 18, 22, 20, 24, 30, 58, 94, 100, 88, 66, 42, 28, 24, 20, 18, 16, 14],
+      chatData: [10, 12, 14, 18, 24, 42, 68, 86, 90, 78, 56, 36, 24, 18, 16, 14, 12, 10],
+      qualityData: [72, 74, 78, 74, 79, 77, 82, 84, 79, 81, 78, 75, 74, 76, 78, 79, 76, 74],
+      audioPeakText: "SCREAM: +25 dB",
+      chatPeakText: "CHAT SURGE",
+      qualityText: "DYNAMIC · PASS",
+      hudEvent: "Big text burst (generic)",
+      reject: false,
+      score: "SAMPLE 79",
+      rangeLeft: "32%",
+      rangeWidth: "52%",
       telemetryAt: function (p) {
-        if (p < 0.35) {
+        if (p < 0.32) {
           return {
-            audio: "-20.4 dB (Tension Setup)",
-            chat: "14 msgs/s · Ambient Chat",
-            hud: "GAMEPLAY · IN_SIGHT",
-            quality: "PASS · Dynamic (Δ 0.78)",
-            decision: "ANALYZING STREAM",
+            audio: "-18 dB (quiet build)",
+            chat: "Baseline chat rate",
+            hud: "No event triggered",
+            quality: "PASS · Above 0.4 YAVG",
+            decision: "SCANNING WINDOW",
             decClass: "tb-neutral"
           };
-        } else if (p < 0.70) {
-          return {
-            audio: "+24.8 dB (SCREAM PAYOFF PEAK)",
-            chat: "68 msgs/s · 'lmfao', 'dead', 'no way'",
-            hud: "HEADSHOT · TRIPLE KILL",
-            quality: "PASS · Face Movement Shift (Δ 0.84)",
-            decision: "CANDIDATE ACCEPTED · 88",
-            decClass: "tb-accept"
-          };
-        } else {
-          return {
-            audio: "-14.6 dB (Laugh Reaction)",
-            chat: "42 msgs/s · Emote Spam",
-            hud: "REACTION_WINDOW",
-            quality: "PASS · Dynamic (Δ 0.76)",
-            decision: "CANDIDATE ARCHIVED",
-            decClass: "tb-accept"
-          };
         }
+        return {
+          audio: "+25 dB (scream cue)",
+          chat: "Elevated unique users",
+          hud: "Big text burst (generic)",
+          quality: "PASS · Above 0.4 YAVG",
+          decision: "CANDIDATE · SAMPLE 79",
+          decClass: "tb-accept"
+        };
       }
     },
     false_alarm: {
       timeBase: "01:58:30",
-      audioData: [70, 72, 74, 70, 72, 74, 76, 78, 76, 74, 72, 70, 72, 74, 76, 74, 72, 70],
-      chatData:  [8, 10, 8, 10, 12, 10, 8, 10, 8, 10, 8, 10, 12, 10, 8, 10, 8, 10],
-      qualityData: [12, 10, 14, 8, 10, 12, 10, 8, 10, 12, 8, 10, 12, 10, 8, 10, 12, 10],
-      audioPeakText: "LOUD LOBBY MUSIC: +14.2 dB",
-      chatPeakText: "VELOCITY: 10 MSGS/S (IDLE CHAT)",
-      qualityText: "STATIC SCREEN DETECTED: FAIL (Δ 0.08)",
-      hudEvent: "MENU_INVENTORY_LOBBY",
-      score: "SCORE 24 (REJECTED)",
-      decisionText: "REJECTED BY QUALITY FILTER · 24",
-      decisionClass: "tb-reject",
+      audioData: [70, 72, 74, 70, 72, 74, 75, 77, 75, 73, 71, 70, 72, 74, 75, 73, 72, 70],
+      chatData: [8, 10, 8, 10, 11, 10, 8, 10, 8, 9, 8, 10, 11, 10, 8, 9, 8, 10],
+      qualityData: [10, 9, 12, 8, 10, 11, 9, 8, 10, 11, 8, 9, 10, 9, 8, 10, 9, 8],
+      audioPeakText: "MUSIC: +14 dB",
+      chatPeakText: "FLAT CHAT",
+      qualityText: "STATIC · REJECT",
+      hudEvent: "No HUD event detected",
+      reject: true,
+      score: "REJECTED",
       rangeLeft: "20%",
       rangeWidth: "60%",
       telemetryAt: function () {
         return {
-          audio: "+14.2 dB (Lobby Soundtrack)",
-          chat: "10 msgs/s · Flat Activity",
-          hud: "STATIC_MENU · NO IN-GAME EVENT",
-          quality: "FAIL · 86% Static Screen (Δ 0.08 < 0.40)",
-          decision: "REJECTED BY QUALITY FILTER · 24",
+          audio: "+14 dB (lobby music)",
+          chat: "Flat unique activity",
+          hud: "No event triggered",
+          quality: "FAIL · >= 75% static (< 0.4)",
+          decision: "REJECTED BY FILTER",
           decClass: "tb-reject"
         };
       }
     }
   };
 
-  var activeScenarioKey = "clutch";
   var activeScenario = SCENARIOS.clutch;
 
-  function generateSvgPath(data, w, h, isArea) {
+  function buildPath(data, w, h, isArea) {
     var step = w / (data.length - 1);
-    var points = data.map(function (val, idx) {
-      var x = idx * step;
-      var y = h - (val / 100) * (h * 0.88);
-      return { x: x, y: y };
+    var pts = data.map(function (val, idx) {
+      return { x: idx * step, y: h - (val / 100) * (h * 0.86) };
     });
-
-    var d = "M " + points[0].x + " " + points[0].y;
-    for (var i = 1; i < points.length; i++) {
-      var prev = points[i - 1];
-      var curr = points[i];
-      var cp1x = prev.x + (curr.x - prev.x) * 0.4;
-      var cp1y = prev.y;
-      var cp2x = prev.x + (curr.x - prev.x) * 0.6;
-      var cp2y = curr.y;
-      d += " C " + cp1x + " " + cp1y + ", " + cp2x + " " + cp2y + ", " + curr.x + " " + curr.y;
+    var d = "M " + pts[0].x + " " + pts[0].y;
+    for (var i = 1; i < pts.length; i++) {
+      var prev = pts[i - 1];
+      var curr = pts[i];
+      var cx1 = prev.x + (curr.x - prev.x) * 0.4;
+      var cx2 = prev.x + (curr.x - prev.x) * 0.6;
+      d += " C " + cx1 + " " + prev.y + ", " + cx2 + " " + curr.y + ", " + curr.x + " " + curr.y;
     }
-
-    if (isArea) {
-      d += " L " + w + " " + h + " L 0 " + h + " Z";
-    }
+    if (isArea) d += " L " + w + " " + h + " L 0 " + h + " Z";
     return d;
   }
 
-  function renderScenario(key) {
+  function updateAt(p) {
+    var clamped = Math.max(0.02, Math.min(0.98, p));
+    var pct = (clamped * 100).toFixed(2) + "%";
+    if (playhead) playhead.style.left = pct;
+
+    var secFrac = Math.round(clamped * 99);
+    var fracStr = secFrac < 10 ? "0" + secFrac : String(secFrac);
+    if (telTc) telTc.textContent = activeScenario.timeBase + "." + fracStr;
+    if (playheadBadge) playheadBadge.textContent = activeScenario.timeBase;
+
+    var snap = activeScenario.telemetryAt(clamped);
+    if (telAudio) telAudio.textContent = snap.audio;
+    if (telChat) telChat.textContent = snap.chat;
+    if (telHud) telHud.textContent = snap.hud;
+    if (telQuality) telQuality.textContent = snap.quality;
+    if (telDecision) {
+      telDecision.textContent = snap.decision;
+      telDecision.className = "tb-val " + snap.decClass;
+    }
+  }
+
+  function selectScenario(key) {
     var sc = SCENARIOS[key];
     if (!sc) return;
-    activeScenarioKey = key;
     activeScenario = sc;
 
-    var w = 1000;
-    var h = 70;
-
-    if (svgAudioArea) svgAudioArea.setAttribute("d", generateSvgPath(sc.audioData, w, h, true));
-    if (svgAudioStroke) svgAudioStroke.setAttribute("d", generateSvgPath(sc.audioData, w, h, false));
-
-    if (svgChatArea) svgChatArea.setAttribute("d", generateSvgPath(sc.chatData, w, h, true));
-    if (svgChatStroke) svgChatStroke.setAttribute("d", generateSvgPath(sc.chatData, w, h, false));
-
-    if (svgQualityArea) svgQualityArea.setAttribute("d", generateSvgPath(sc.qualityData, w, h, true));
-    if (svgQualityStroke) svgQualityStroke.setAttribute("d", generateSvgPath(sc.qualityData, w, h, false));
+    if (svgAudioArea) svgAudioArea.setAttribute("d", buildPath(sc.audioData, 1000, 70, true));
+    if (svgAudioStroke) svgAudioStroke.setAttribute("d", buildPath(sc.audioData, 1000, 70, false));
+    if (svgChatArea) svgChatArea.setAttribute("d", buildPath(sc.chatData, 1000, 70, true));
+    if (svgChatStroke) svgChatStroke.setAttribute("d", buildPath(sc.chatData, 1000, 70, false));
+    if (svgQualityArea) svgQualityArea.setAttribute("d", buildPath(sc.qualityData, 1000, 70, true));
+    if (svgQualityStroke) svgQualityStroke.setAttribute("d", buildPath(sc.qualityData, 1000, 70, false));
 
     if (audioMarker) audioMarker.textContent = sc.audioPeakText;
     if (chatMarker) chatMarker.textContent = sc.chatPeakText;
     if (qualityMarker) qualityMarker.textContent = sc.qualityText;
     if (hudPillName) hudPillName.textContent = sc.hudEvent;
+    if (hudPill) hudPill.classList.toggle("is-reject", sc.reject);
     if (crScoreBadge) crScoreBadge.textContent = sc.score;
-
-    if (candidateRangeBox) {
-      candidateRangeBox.style.left = sc.rangeLeft;
-      candidateRangeBox.style.width = sc.rangeWidth;
+    if (candidateBox) {
+      candidateBox.style.left = sc.rangeLeft;
+      candidateBox.style.width = sc.rangeWidth;
+      candidateBox.classList.toggle("is-reject", sc.reject);
     }
 
-    updateTelemetry(0.55);
+    updateAt(0.55);
   }
 
-  function updateTelemetry(progress) {
-    var p = Math.max(0, Math.min(1, progress));
-    var telem = activeScenario.telemetryAt(p);
-
-    var seconds = Math.floor(p * 20);
-    var subSec = Math.floor((p * 20 - seconds) * 60);
-    var pad = function (n) { return n < 10 ? "0" + n : String(n); };
-
-    if (telTc) telTc.textContent = activeScenario.timeBase + "." + pad(seconds);
-    if (playheadBadge) playheadBadge.textContent = activeScenario.timeBase + "." + pad(seconds);
-    if (telAudio) telAudio.textContent = telem.audio;
-    if (telChat) telChat.textContent = telem.chat;
-    if (telHud) telHud.textContent = telem.hud;
-    if (telQuality) telQuality.textContent = telem.quality;
-
-    if (telDecision) {
-      telDecision.textContent = telem.decision;
-      telDecision.className = "tb-val " + (telem.decClass || "tb-accept");
-    }
-
-    if (playhead) {
-      playhead.style.left = (p * 100) + "%";
-    }
-  }
-
-  /* Scrubber mouse / touch events */
-  function onPointerMove(e) {
-    var rect = timelineWrapper.getBoundingClientRect();
-    var clientX = e.clientX;
-    if (e.touches && e.touches.length) {
-      clientX = e.touches[0].clientX;
-    }
-    var p = (clientX - rect.left) / rect.width;
-    updateTelemetry(p);
-  }
-
-  timelineWrapper.addEventListener("mousemove", onPointerMove);
-  timelineWrapper.addEventListener("touchmove", onPointerMove);
-
-  /* Scenario switch buttons */
-  var scenarioBtns = document.querySelectorAll(".sc-btn[data-scenario]");
-  scenarioBtns.forEach(function (btn) {
+  var buttons = [].slice.call(document.querySelectorAll(".sc-btn[data-scenario]"));
+  buttons.forEach(function (btn) {
     btn.addEventListener("click", function () {
-      scenarioBtns.forEach(function (b) { b.classList.toggle("on", b === btn); });
-      renderScenario(btn.dataset.scenario);
+      buttons.forEach(function (b) { b.classList.toggle("on", b === btn); });
+      selectScenario(btn.dataset.scenario);
     });
   });
 
-  /* Initial render */
-  renderScenario("clutch");
-
-  /* ── 3. CLI Command Pill Click to Copy ───────────────────────────── */
-  var cliPill = document.getElementById("hero-cli-pill");
-  var copiedBadge = document.getElementById("cli-copied-badge");
-  if (cliPill) {
-    cliPill.addEventListener("click", function () {
-      var cmd = "streamclipper clip-stream --url <stream>";
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(cmd).catch(function () {});
-      }
-      if (copiedBadge) {
-        copiedBadge.classList.add("show");
-        setTimeout(function () {
-          copiedBadge.classList.remove("show");
-        }, 2000);
-      }
-    });
+  var dragging = false;
+  function scrub(ev) {
+    var rect = wrapper.getBoundingClientRect();
+    if (!rect.width) return;
+    var clientX = ev.touches && ev.touches[0] ? ev.touches[0].clientX : ev.clientX;
+    updateAt((clientX - rect.left) / rect.width);
   }
+
+  wrapper.addEventListener("pointerdown", function (ev) {
+    dragging = true;
+    scrub(ev);
+  });
+  window.addEventListener("pointermove", function (ev) {
+    if (dragging) scrub(ev);
+  }, { passive: true });
+  window.addEventListener("pointerup", function () { dragging = false; });
+
+  selectScenario("clutch");
 }

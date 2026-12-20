@@ -4,17 +4,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Clip Studio — Gaming moments, found and framed automatically.</title>
-  <link rel="icon" href="/static/logo.png">
-  <link rel="preload" href="/static/fonts/geist-sans-300.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Clip Studio — Long streams in. Editable vertical clips out.</title>
+  <meta name="description" content="Open-source, local-first stream clipping tool. Analyzes Twitch, YouTube, Kick, or local OBS recordings to output 1080×1920 MP4s (-11 LUFS, 30 fps), editable CapCut Desktop drafts, clips.json, and publish packs.">
+  <link rel="canonical" href="https://clipstudios.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Clip Studio">
+  <meta property="og:title" content="Clip Studio — Long streams in. Editable vertical clips out.">
+  <meta property="og:description" content="Local-first clipping engine (CLI: streamclipper). Outputs 30 fps -11 LUFS MP4s, editable CapCut Desktop drafts, ranked clips.json, and review galleries.">
+  <meta property="og:url" content="https://clipstudios.vercel.app/">
+  <meta property="og:image" content="https://clipstudios.vercel.app/static/og_card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Clip Studio — Long streams in. Editable vertical clips out.">
+  <meta name="twitter:description" content="Local-first gaming stream clipper outputting 9:16 &amp; 1:1 MP4s, editable CapCut drafts, and ranked clips.json.">
+  <meta name="twitter:image" content="https://clipstudios.vercel.app/static/og_card.png">
+
+  <link rel="icon" type="image/svg+xml" href="/static/logo.svg">
+  <link rel="alternate icon" href="/static/logo.png">
   <link rel="preload" href="/static/fonts/geist-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/geist-sans-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/geist-sans-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/static/fonts/geist-mono-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/static/tokens.css">
   <link rel="stylesheet" href="/static/landing.css">
-  <script src="/static/vendor/gsap.min.js" defer></script>
-  <script src="/static/vendor/ScrollTrigger.min.js" defer></script>
-  <script src="/static/vendor/SplitText.min.js" defer></script>
-  <script src="/static/vendor/lenis.min.js" defer></script>
+
   <script src="/static/landing/hero-portal.js" defer></script>
   <script src="/static/landing/studio-monitor.js" defer></script>
   <script src="/static/landing/pipeline-scrub.js" defer></script>
@@ -23,35 +35,34 @@
   <script src="/static/landing.js" defer></script>
 </head>
 
-<body data-media="{{MEDIA}}" data-studio="{{STUDIO}}">
+<body data-media="none" data-studio="static">
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ═══ Adaptive Floating Pill Navbar ═══ -->
-  <header class="nav-wrap" id="nav-wrap">
+  <header class="nav-wrap" id="site-header">
     <nav class="nav-pill" id="nav-pill" aria-label="Primary">
-      <a class="nav-brand" href="/welcome">
-        <img src="/static/logo.png" alt="" width="22" height="22">
-        <span class="brand-name">Clip Studio</span>
-        <span class="brand-dot" aria-hidden="true"></span>
+      <a class="brand-link" href="#top" data-brand-home>
+        <img src="/static/logo.svg" alt="" width="24" height="24">
+        <span class="brand-title">Clip Studio</span>
+        <span class="brand-rec" aria-hidden="true"></span>
       </a>
 
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#signals">Multi-Signal</a></li>
-        <li><a href="#monitor">Simulator</a></li>
-        <li><a href="#workflow">Workflow</a></li>
-        <li><a href="#architecture">Architecture</a></li>
-        <li><a href="https://github.com/shubhProcoder/Clip-studio" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </li>
+      <ul class="primary-nav">
+        <li><a href="#outputs">Outputs</a></li>
+        <li><a href="#signals">How it works</a></li>
+        <li><a href="#games">Games</a></li>
+        <li><a href="#captions">Captions</a></li>
+        <li><a href="https://github.com/shubhProcoder/Clip-studio" target="_blank" rel="noopener noreferrer">GitHub</a></li>
       </ul>
 
-      <div class="nav-right">
-        <a class="nav-cta" href="/#/home" data-open-studio>
-          <span>Open Studio</span>
+      <div class="header-actions">
+        <a class="nav-cta" href="#start" data-primary-cta>
+          <span data-cta-label>Install locally</span>
           <svg class="ic" width="14" height="14" aria-hidden="true">
             <use href="/static/icons-sprite.svg#ic-arrow-right" />
           </svg>
         </a>
-        <button class="nav-burger" id="nav-burger" type="button" aria-label="Toggle menu" aria-expanded="false"
-          aria-controls="nav-drawer">
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-nav">
           <svg class="ic" width="18" height="18" aria-hidden="true">
             <use href="/static/icons-sprite.svg#ic-menu" />
           </svg>
@@ -59,858 +70,657 @@
       </div>
     </nav>
 
-    <div class="nav-drawer" id="nav-drawer" hidden>
-      <a href="#signals">Multi-Signal</a>
-      <a href="#monitor">Simulator</a>
-      <a href="#workflow">Workflow</a>
-      <a href="#architecture">Architecture</a>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
+      <a href="#outputs">Outputs</a>
+      <a href="#signals">How it works</a>
+      <a href="#games">Games</a>
+      <a href="#captions">Captions</a>
+      <a href="#privacy">Privacy</a>
       <a href="https://github.com/shubhProcoder/Clip-studio" target="_blank" rel="noopener noreferrer">GitHub</a>
-    </div>
+    </nav>
   </header>
 
-  <main>
-    <!-- ═══ Hero Section: Void Obsidian Broadcast Stage & Kinetic Aperture ═══ -->
-    <section class="hero" id="hero" aria-labelledby="hero-title">
-      <div class="hero-calibration" aria-hidden="true">
-        <span class="vf-mark vf-tl">+</span>
-        <span class="vf-mark vf-tr">+</span>
-        <span class="vf-mark vf-bl">+</span>
-        <span class="vf-mark vf-br">+</span>
-
-        <span class="cal-tag cal-tl">01_DETECTION</span>
-        <span class="cal-tag cal-tr">LOCAL_COMPUTE // 60FPS</span>
-        <span class="cal-tag cal-ml">-14 LUFS</span>
-        <span class="cal-tag cal-mr">-14 LUFS</span>
-        <span class="cal-tag cal-bl">18vw_APERTURE</span>
-        <span class="cal-tag cal-br">18vw_APERTURE</span>
+  <main id="main">
+    <!-- ═══ 1. Hero: Nano Banana Luminous Sky-to-Coral Stage + Live Kinetic Waveform ═══ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <!-- Live 60fps Canvas 2D acoustic waveform & cobalt-violet silk masked inside CLIP STUDIO -->
+      <div class="hero-aperture" aria-hidden="true">
+        <canvas class="hero-portal-canvas" id="hero-portal-canvas" width="1440" height="540"></canvas>
       </div>
 
-      <!-- Restrained Kinetic Typography Aperture (CLIP STUDIO) -->
-      <div class="hero-aperture-stage" aria-hidden="true">
-        <svg class="hero-aperture-svg" viewBox="0 0 1440 470" preserveAspectRatio="xMidYMid meet">
-          <defs>
-            <mask id="clip-studio-mask">
-              <rect x="0" y="0" width="1440" height="470" fill="black" />
-              <text x="0" y="0" text-anchor="middle" transform="translate(720 452) scale(1.0 2.55)"
-                class="aperture-mask-text" fill="white">CLIP STUDIO</text>
-            </mask>
-          </defs>
-          <g mask="url(#clip-studio-mask)">
-            <foreignObject x="0" y="0" width="1440" height="470">
-              <canvas class="hero-portal-canvas" id="hero-portal-canvas" width="1440" height="470"></canvas>
-            </foreignObject>
-          </g>
-          <text x="0" y="0" text-anchor="middle" transform="translate(720 452) scale(1.0 2.55)" class="aperture-ghost-text">CLIP STUDIO</text>
-        </svg>
-      </div>
-
-      <!-- Layer B: Editorial Headline & Actions -->
-      <div class="hero-inner">
+      <div class="container hero-copy">
         <h1 class="hero-title" id="hero-title">
-          Your best plays. Captured.<span class="rec-dot" aria-hidden="true"></span>
+          Long streams in.<br>Editable clips <span class="rec-pair">out.<span class="rec-dot" aria-hidden="true"></span></span>
         </h1>
 
         <p class="hero-sub">
-          Turn gameplay into share-ready highlights. Detect, crop and export clips locally, without hours of manual editing.
+          Local-first stream clipper for vertical highlights, facecam framing, and studio captions.
         </p>
 
         <div class="hero-actions">
-          <a class="btn-primary" href="/#/home" data-open-studio>
-            <span>Open Studio</span>
-            <svg class="ic" width="16" height="16" aria-hidden="true">
+          <a class="btn btn-cta-grad" href="#start" data-primary-cta>
+            <span data-cta-label>Install locally</span>
+            <svg class="ic" width="15" height="15" aria-hidden="true">
               <use href="/static/icons-sprite.svg#ic-arrow-right" />
             </svg>
           </a>
-          <a class="btn-secondary" href="https://github.com/shubhProcoder/Clip-studio" target="_blank" rel="noopener noreferrer">
-            <svg class="ic" width="15" height="15" aria-hidden="true">
-              <use href="/static/icons-sprite.svg#ic-crosshair" />
-            </svg>
-            <span>View source</span>
+          <a class="btn btn-hero-sec" href="https://colab.research.google.com/github/shubhProcoder/Clip-studio/blob/main/notebooks/StreamClipper_Colab.ipynb" target="_blank" rel="noopener noreferrer">
+            <span>Run in Colab</span>
           </a>
         </div>
       </div>
 
-      <!-- Layer C: Fold Bridge into Obsidian Monitor Preview (Zero overlapping badges) -->
-      <div class="hero-monitor-peek" aria-hidden="true">
-        <div class="hmp-bezel">
-          <div class="hmp-topbar">
-            <div class="hmp-brand">
-              <span class="hmp-live-dot"></span>
-              <span class="hmp-title">Studio Monitor</span>
-              <span class="hmp-sep">·</span>
-              <span class="hmp-mode">Live Clipping Simulator</span>
-            </div>
-            <div class="hmp-metrics">
-              <span class="hmp-fps">60 FPS</span>
-              <span class="hmp-tc">00:42:19:54</span>
-            </div>
+      <!-- Dark Obsidian Dashboard / Output Frame bridging Hero → 6-Point Mixed Mesh -->
+      <div class="container hero-frame-wrap">
+        <div class="hero-frame">
+          <div class="frame-bar">
+            <div class="frame-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="frame-url">http://127.0.0.1:8765 — Local Dashboard + 9:16 Output Geometry</span>
+            <span class="frame-pill">LOCAL ENGINE</span>
           </div>
 
-          <div class="hmp-workspace">
-            <div class="hmp-pane hmp-source">
-              <div class="hmp-pane-head">16:9 SOURCE</div>
-              <div class="hmp-viewport-box">
-                <div class="hmp-reticle">
-                  <span class="hr-c hr-tl"></span>
-                  <span class="hr-c hr-tr"></span>
-                  <span class="hr-c hr-bl"></span>
-                  <span class="hr-c hr-br"></span>
-                  <span class="hmp-cam-tag">CAM · 0.99</span>
+          <div class="hero-stage-grid">
+            <figure class="stage-shot">
+              <img src="/static/studio_preview.png" alt="Clip Studio local web dashboard running at 127.0.0.1:8765 with stream input, Choose file button, Get clips CTA, and live FFmpeg setup check." width="1280" height="800" fetchpriority="high">
+              <figcaption>Actual local dashboard served by <code>streamclipper dashboard</code></figcaption>
+            </figure>
+
+            <aside class="stage-output" aria-label="Actual 9:16 split output dimensions">
+              <div class="so-head">
+                <span>9:16 OUTPUT SPEC</span>
+                <span>1080×1920</span>
+              </div>
+              <div class="so-phone">
+                <div class="so-cam">
+                  <span class="so-tag">TOP · FACECAM</span>
+                  <span class="so-dim">1080×672</span>
                 </div>
-                <div class="hmp-hud-pill">ELIMINATED · 1v4 CLUTCH</div>
+                <div class="so-game">
+                  <span class="so-tag">BOTTOM · GAMEPLAY</span>
+                  <span class="so-dim">1080×1248</span>
+                  <span class="so-cap">NO <mark>WAY</mark></span>
+                </div>
               </div>
-            </div>
-
-            <div class="hmp-pane hmp-output">
-              <div class="hmp-pane-head">9:16 OUTPUT</div>
-              <div class="hmp-vert-box">
-                <div class="hmp-vert-cap">NO WAY THAT HIT</div>
+              <div class="so-meta">
+                <div><span>Codec</span><strong>H.264 + AAC</strong></div>
+                <div><span>Loudness</span><strong>-11.0 LUFS</strong></div>
+                <div><span>True peak</span><strong>&lt; -1.2 dBTP</strong></div>
+                <div><span>Frame rate</span><strong>30 fps</strong></div>
               </div>
-            </div>
-
-            <div class="hmp-pane hmp-log">
-              <div class="hmp-pane-head">DETECTION LOG</div>
-              <div class="hmp-log-card">
-                <span class="hlc-score">Score 94</span>
-                <span class="hlc-name">1v4 Overtime Clutch</span>
-              </div>
-              <div class="hmp-log-rows">
-                <div class="hlr-row"><span class="hlr-s">94</span><span>0:35–0:31</span><span class="hlr-m">1 ms</span></div>
-                <div class="hlr-row"><span class="hlr-s">93</span><span>0:33–0:32</span><span class="hlr-m">1 ms</span></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="hmp-footer-strip">
-            <span class="hfs-label">dB / Frame</span>
-            <div class="hfs-ruler">
-              <span class="hfs-playhead"></span>
-            </div>
-            <div class="hfs-meter">
-              <span class="hm-b on"></span><span class="hm-b on"></span><span class="hm-b on"></span>
-              <span class="hm-b peak"></span><span class="hm-b peak"></span><span class="hm-b"></span>
-            </div>
+            </aside>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ═══ REST OF WEBSITE: Continuous 6-Point Mixed Atmospheric Mesh Stage ═══ -->
+    <!-- ═══ 6-Point Mixed Atmospheric Mesh Stage (Cerulean → Sky → Sand → Coral → Amber) ═══ -->
     <div class="mixed-mesh-bg">
-            <!-- ═══ SIGNATURE VISUALIZATION: Multi-Signal Intelligence ═══ -->
-            <section class="signals-section" id="signals" aria-labelledby="signals-title">
-              <div class="sec-head">
-                <div class="sec-kicker-row">
-                  <span class="sec-kicker">Signature Visualization</span>
-                  <span class="kicker-pill">Multi-Signal Intelligence</span>
-                </div>
-                <h2 class="sec-title" id="signals-title">How Clip Studio discovers candidate moments.</h2>
-                <p class="sec-desc">
-                  Candidate clips are never triggered by simple volume thresholds. Clip Studio correlates five distinct
-                  telemetry layers simultaneously—isolating complete narrative arcs while eliminating false alarms.
-                </p>
-              </div>
-
-              <div class="timeline-container glass-window" id="timeline-container">
-                <div class="mw-topbar">
-                  <div class="mw-dots" aria-hidden="true">
-                    <span></span><span></span><span></span>
-                  </div>
-                  <span class="mw-url">clip.studio/signals</span>
-                  <span class="mw-status">5-SIGNAL ENGINE</span>
-                </div>
-
-                <!-- Top Scrubber Control & Scenarios -->
-                <div class="timeline-toolbar">
-                  <div class="scenario-switches" role="group" aria-label="Candidate scenarios">
-                    <button class="sc-btn on" type="button" data-scenario="clutch">
-                      <span class="sc-dot emerald"></span>
-                      <span>00:42:18 · 1v4 Overtime Clutch (Score 94)</span>
-                    </button>
-                    <button class="sc-btn" type="button" data-scenario="reaction">
-                      <span class="sc-dot cobalt"></span>
-                      <span>01:14:05 · Chat Explosion + Facecam Scream (Score 88)</span>
-                    </button>
-                    <button class="sc-btn" type="button" data-scenario="false_alarm">
-                      <span class="sc-dot amber"></span>
-                      <span>01:58:30 · Lobby False Alarm (Score 24 · REJECTED)</span>
-                    </button>
-                  </div>
-                  <div class="timeline-hint">
-                    <svg class="ic" width="13" height="13" aria-hidden="true">
-                      <use href="/static/icons-sprite.svg#ic-crosshair" />
-                    </svg>
-                    <span>Hover or drag across timecode to inspect telemetry</span>
-                  </div>
-                </div>
-
-                <!-- Real-time HUD Telemetry Readout Bar -->
-                <div class="telemetry-bar">
-                  <div class="tb-item">
-                    <span class="tb-label">TIMECODE</span>
-                    <span class="tb-val mon-tc" id="tel-tc">00:42:18.40</span>
-                  </div>
-                  <div class="tb-item">
-                    <span class="tb-label">AUDIO LOUDNESS</span>
-                    <span class="tb-val" id="tel-audio">+18.4 dB (PEAK)</span>
-                  </div>
-                  <div class="tb-item">
-                    <span class="tb-label">CHAT VELOCITY</span>
-                    <span class="tb-val" id="tel-chat">84 msgs/s · 92% Unique</span>
-                  </div>
-                  <div class="tb-item">
-                    <span class="tb-label">GAME / HUD OCR</span>
-                    <span class="tb-val" id="tel-hud">ELIMINATED · 1v4 CLUTCH</span>
-                  </div>
-                  <div class="tb-item">
-                    <span class="tb-label">MOTION QUALITY</span>
-                    <span class="tb-val" id="tel-quality">PASS · High Dynamics (Δ 0.82)</span>
-                  </div>
-                  <div class="tb-item tb-decision">
-                    <span class="tb-label">DECISION</span>
-                    <span class="tb-val tb-accept" id="tel-decision">CANDIDATE ACCEPTED · 94</span>
-                  </div>
-                </div>
-
-                <!-- 5-Lane Synchronized Signal Visualization Track -->
-                <div class="lanes-wrapper" id="lanes-wrapper">
-                  <div class="playhead-line" id="timeline-playhead">
-                    <div class="playhead-badge" id="playhead-badge">00:42:18</div>
-                  </div>
-
-                  <div class="signal-lane" data-lane="audio">
-                    <div class="lane-header">
-                      <span class="lane-tag">01 · AUDIO</span>
-                      <span class="lane-name">Acoustic Loudness &amp; Screams</span>
-                      <span class="lane-meta" id="lane-audio-meta">Baseline -24 dB · Scream Threshold +24 dB</span>
-                    </div>
-                    <div class="lane-graph">
-                      <div class="lane-ruler-grid"></div>
-                      <div class="lane-threshold-line audio-thresh"></div>
-                      <svg class="lane-svg" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true">
-                        <path class="svg-area audio-area" d="" id="svg-audio-area"></path>
-                        <path class="svg-stroke audio-stroke" d="" id="svg-audio-stroke"></path>
-                      </svg>
-                      <div class="lane-marker-tag" id="audio-marker-tag">PAYOFF PEAK: +18.4 dB</div>
-                    </div>
-                  </div>
-
-                  <div class="signal-lane" data-lane="chat">
-                    <div class="lane-header">
-                      <span class="lane-tag">02 · CHAT</span>
-                      <span class="lane-name">Unique-Viewer Velocity &amp; Hype Spikes</span>
-                      <span class="lane-meta" id="lane-chat-meta">Anti-spam filtered · Hype tokens: "kekw", "poggers",
-                        "clip"</span>
-                    </div>
-                    <div class="lane-graph">
-                      <div class="lane-ruler-grid"></div>
-                      <svg class="lane-svg" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true">
-                        <path class="svg-area chat-area" d="" id="svg-chat-area"></path>
-                        <path class="svg-stroke chat-stroke" d="" id="svg-chat-stroke"></path>
-                      </svg>
-                      <div class="lane-marker-tag chat-marker" id="chat-marker-tag">VELOCITY: 84 MSGS/S (92% UNIQUE)
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="signal-lane" data-lane="hud">
-                    <div class="lane-header">
-                      <span class="lane-tag">03 · GAME HUD</span>
-                      <span class="lane-name">In-Game Events &amp; Computer Vision</span>
-                      <span class="lane-meta">GTA V/VI, Valorant, CS2, Fortnite, LoL HUD templates</span>
-                    </div>
-                    <div class="lane-graph hud-track" id="hud-events-track">
-                      <div class="lane-ruler-grid"></div>
-                      <div class="hud-event-pill" id="hud-pill-active">
-                        <span class="hep-type">EVENT</span>
-                        <span class="hep-name" id="hud-pill-name">ELIMINATED · 1v4 CLUTCH</span>
-                        <span class="hep-conf">CONF 0.98</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="signal-lane" data-lane="quality">
-                    <div class="lane-header">
-                      <span class="lane-tag">04 · QUALITY</span>
-                      <span class="lane-name">Static Range &amp; Loading Screen Rejection</span>
-                      <span class="lane-meta">FFmpeg tblend/signalstats mean luma difference</span>
-                    </div>
-                    <div class="lane-graph">
-                      <div class="lane-ruler-grid"></div>
-                      <div class="lane-threshold-line static-thresh"></div>
-                      <svg class="lane-svg" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true">
-                        <path class="svg-area quality-area" d="" id="svg-quality-area"></path>
-                        <path class="svg-stroke quality-stroke" d="" id="svg-quality-stroke"></path>
-                      </svg>
-                      <div class="lane-marker-tag quality-marker" id="quality-marker-tag">HIGH DYNAMICS: PASS</div>
-                    </div>
-                  </div>
-
-                  <div class="signal-lane" data-lane="candidate">
-                    <div class="lane-header">
-                      <span class="lane-tag">05 · SCORING</span>
-                      <span class="lane-name">Candidate Window &amp; Narrative Arc</span>
-                      <span class="lane-meta">Hook (20%) + Story (25%) + Emotion (25%) + Pacing (10%) + HUD (15%)</span>
-                    </div>
-                    <div class="lane-graph candidate-track">
-                      <div class="candidate-range" id="candidate-range-box">
-                        <span class="cr-label cr-hook">2s HOOK</span>
-                        <span class="cr-label cr-setup">SETUP</span>
-                        <span class="cr-label cr-payoff">PAYOFF</span>
-                        <span class="cr-label cr-reaction">REACTION</span>
-                        <span class="cr-score" id="cr-score-badge">SCORE 94</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <!-- ═══ Interactive Studio Monitor Simulator ═══ -->
-            <section class="monitor-section" id="monitor" aria-label="Studio Monitor Simulator">
-              <div class="sec-head">
-                <span class="sec-kicker">Interactive Inspector</span>
-                <h2 class="sec-title">Dual-Viewport Reframe Simulator</h2>
-                <p class="sec-desc">
-                  Inspect live gameplay tracking alongside vertical 9:16 reels. Clip Studio synthesizes facecam
-                  positioning with dynamic pan keyframes.
-                </p>
-              </div>
-
-              <div class="monitor-frame glass-window">
-                <div class="mw-topbar">
-                  <div class="mw-dots" aria-hidden="true">
-                    <span></span><span></span><span></span>
-                  </div>
-                  <span class="mw-url">clip.studio/simulator</span>
-                  <div class="monitor-bar-right">
-                    <span class="mon-badge">60 FPS</span>
-                    <span class="mon-badge" id="mon-profile">FPS profile</span>
-                    <span class="mon-tc" id="mon-tc">00:42:18:12</span>
-                  </div>
-                </div>
-
-            <div class="monitor-grid">
-              <div class="monitor-stage">
-                <div class="stage-frames">
-                  <!-- 16:9 Source Frame (High-contrast obsidian viewport) -->
-                  <div class="frame-source" id="frame-source">
-                    <video class="mon-video" id="mon-video" muted playsinline loop preload="none"
-                      data-poster="/static/media/monitor-poster.jpg" aria-label="Source gameplay feed">
-                      <source data-src="/static/media/monitor.webm" type="video/webm">
-                      <source data-src="/static/media/monitor.mp4" type="video/mp4">
-                    </video>
-                    <div class="vf-hud">
-                      <span class="vf-badge">16:9 Source</span>
-                      <span class="vf-badge vf-score" id="mon-score">Score 94</span>
-                    </div>
-                    <div class="track-box track-cam" id="track-cam">
-                      <span class="track-corner tc-tl"></span>
-                      <span class="track-corner tc-tr"></span>
-                      <span class="track-corner tc-bl"></span>
-                      <span class="track-corner tc-br"></span>
-                      <span class="track-tag">CAM · 0.99</span>
-                    </div>
-                    <div class="kill-feed" id="kill-feed">
-                      <span class="kf-text">ELIMINATED · 1v4 CLUTCH</span>
-                    </div>
-                  </div>
-
-                  <!-- 9:16 Vertical Output Frame (High-contrast obsidian viewport) -->
-                  <div class="frame-vertical" id="frame-vertical" aria-label="9:16 vertical export preview">
-                    <video class="vert-video" id="vert-video" muted playsinline loop preload="none"
-                      data-poster="/static/media/monitor-poster.jpg" aria-hidden="true">
-                      <source data-src="/static/media/monitor-vertical.mp4" type="video/mp4">
-                    </video>
-                    <div class="vert-label">9:16 Output</div>
-                    <div class="vert-cap" id="mon-cap" aria-live="off">
-                      <span class="cap-w">NO</span>
-                      <span class="cap-w">WAY</span>
-                      <span class="cap-w active">THAT</span>
-                      <span class="cap-w">HIT</span>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Waveform + Peak Cluster -->
-                <div class="waveform-panel">
-                  <div class="wf-meta">
-                    <span>AUDIO ENERGY + KILL-FEED SPIKES</span>
-                    <span class="wf-peak-label" id="wf-peak-label">Peak cluster · 00:42:18</span>
-                  </div>
-                  <div class="wf-track" id="wf-track">
-                    <div class="wf-playhead" id="wf-playhead" aria-hidden="true"></div>
-                    <div class="wf-bars" id="wf-bars" aria-hidden="true"></div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Right rail: 3 detected moments + scoring breakdown -->
-                <aside class="monitor-rail" aria-label="Detected moments">
-                  <div class="rail-head">
-                    <span class="rail-title">DETECTED MOMENTS</span>
-                    <span class="rail-count">3 clips</span>
-                  </div>
-                  <button class="clip-pick on" type="button" data-clip="clutch">
-                    <span class="cp-top"><span class="cp-score">Score 94</span><span
-                        class="cp-time">00:42:18</span></span>
-                    <span class="cp-name">1v4 Overtime Clutch</span>
-                    <span class="cp-meta">Audio spike · Kill feed</span>
-                  </button>
-                  <button class="clip-pick" type="button" data-clip="reaction">
-                    <span class="cp-top"><span class="cp-score">Score 88</span><span
-                        class="cp-time">01:14:05</span></span>
-                    <span class="cp-name">Chat Explosion + Wipe</span>
-                    <span class="cp-meta">Reaction peak · Face lock</span>
-                  </button>
-                  <button class="clip-pick" type="button" data-clip="comeback">
-                    <span class="cp-top"><span class="cp-score">Score 82</span><span
-                        class="cp-time">02:03:51</span></span>
-                    <span class="cp-name">Final Circle Extract</span>
-                    <span class="cp-meta">Sustained tension · Zoom</span>
-                  </button>
-
-                  <div class="score-breakdown" id="score-breakdown" aria-label="Score breakdown">
-                    <div class="bd-head">
-                      <span class="bd-title" id="bd-title">SIGNAL BREAKDOWN</span>
-                      <span class="bd-cat" id="bd-cat">Clutch</span>
-                    </div>
-                    <div class="bd-rows" id="bd-rows"></div>
-                  </div>
-                </aside>
-              </div>
-            </div>
-    </section>
-
-    <!-- ═══ COMPLETE CREATOR WORKFLOW: 5 STAGES ═══ -->
-    <section class="pipeline-section" id="workflow" aria-labelledby="workflow-title">
-      <div class="sec-head">
-        <span class="sec-kicker">End-to-End Pipeline</span>
-        <h2 class="sec-title" id="workflow-title">Five stages. One unified desktop pipeline.</h2>
-        <p class="sec-desc">
-          From multi-hour stream VODs or raw OBS recordings to ready-to-edit short-form reels.
-        </p>
-      </div>
-
-      <div class="pipeline-layout">
-        <div class="pipeline-rail" aria-hidden="true">
-          <div class="pipeline-playhead-track">
-            <span class="pipeline-playhead-fill" id="pipeline-playhead-fill"></span>
-          </div>
-        </div>
-
-        <div class="pipeline-grid" id="pipeline-grid">
-          <article class="pipe-card is-active" data-stage="source">
-            <div class="pipe-visual" aria-hidden="true">
-              <div class="pv-source">
-                <div class="pv-source-list">
-                  <span class="ps-badge">Twitch VOD</span>
-                  <span class="ps-badge">YouTube Live</span>
-                  <span class="ps-badge">Kick Stream</span>
-                  <span class="ps-badge">Local OBS MP4</span>
-                </div>
-                <div class="pv-source-meta">yt-dlp + streamlink + local file read</div>
-              </div>
-            </div>
-            <div class="pipe-body">
-              <span class="pipe-pill">01 · Source</span>
-              <h3 class="pipe-title">Stream Ingest</h3>
-              <ul class="pipe-list">
-                <li>Pulls full broadcasts or local recordings directly from disk</li>
-                <li>Optional real-time live ingest captures clips ~35s after events</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="pipe-card" data-stage="detect">
-            <div class="pipe-visual" aria-hidden="true">
-              <div class="pv-detect">
-                <div class="pv-threshold"></div>
-                <div class="pv-bars">
-                  <span class="pb h22"></span><span class="pb h30"></span><span class="pb h26"></span>
-                  <span class="pb h42"></span><span class="pb h78 peak"></span><span class="pb h96 peak"></span>
-                  <span class="pb h88 peak"></span><span class="pb h64 peak"></span><span class="pb h38"></span>
-                  <span class="pb h28"></span><span class="pb h34"></span><span class="pb h24"></span>
-                </div>
-              </div>
-            </div>
-            <div class="pipe-body">
-              <span class="pipe-pill">02 · Detect</span>
-              <h3 class="pipe-title">Multi-Signal Scoring</h3>
-              <ul class="pipe-list">
-                <li>Correlates audio loudness, scream thresholds, and chat velocity</li>
-                <li>Filters out loading screens via motion-map frame analysis</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="pipe-card" data-stage="review">
-            <div class="pipe-visual" aria-hidden="true">
-              <div class="pv-review-card">
-                <div class="prc-head">
-                  <span class="prc-title">Candidate Clip_01</span>
-                  <span class="prc-score">Score 94</span>
-                </div>
-                <div class="prc-bars">
-                  <div class="prc-bar-row"><span>Hook</span>
-                    <div class="prc-b">
-                      <div class="prc-f w96"></div>
-                    </div>
-                  </div>
-                  <div class="prc-bar-row"><span>Story</span>
-                    <div class="prc-b">
-                      <div class="prc-f w92"></div>
-                    </div>
-                  </div>
-                  <div class="prc-bar-row"><span>HUD</span>
-                    <div class="prc-b">
-                      <div class="prc-f w98"></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="pipe-body">
-              <span class="pipe-pill">03 · Review</span>
-              <h3 class="pipe-title">Interactive Studio</h3>
-              <ul class="pipe-list">
-                <li>Inspect candidate clips on the local dashboard timeline</li>
-                <li>Audition word-level transcripts and adjust crop framing</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="pipe-card" data-stage="reframe">
-            <div class="pipe-visual" aria-hidden="true">
-              <div class="pv-track">
-                <div class="pv-game-canvas">
-                  <span class="pv-hud-tag">16:9</span>
-                  <div class="pv-face-frame">
-                    <span class="pv-c tl"></span><span class="pv-c tr"></span>
-                    <span class="pv-c bl"></span><span class="pv-c br"></span>
-                    <div class="pv-head-ring"></div>
-                    <span class="pv-lock-tag">CAM LOCK</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="pipe-body">
-        <span class="pipe-pill">04 · Reframe</span>
-        <h3 class="pipe-title">Facecam Geometry</h3>
-        <ul class="pipe-list">
-          <li>MediaPipe face tracking fused with border edge geometry</li>
-          <li>Smooth pan keyframes keep creator &amp; gameplay balanced</li>
-        </ul>
-      </div>
-    </article>
-
-    <article class="pipe-card" data-stage="export">
-      <div class="pipe-visual" aria-hidden="true">
-        <div class="pv-export">
-          <div class="pv-ring-wrap">
-            <svg class="pv-ring" viewBox="0 0 88 88" width="88" height="88">
-              <circle class="pv-ring-bg" cx="44" cy="44" r="36" />
-              <circle class="pv-ring-fg" cx="44" cy="44" r="36" />
-            </svg>
-            <span class="pv-pct">100%</span>
-          </div>
-          <div class="pv-file-meta">
-            <span class="pv-fname">clip_01.mp4 + CapCut.json</span>
-            <span class="pv-fmt">1080×1920 · -14 LUFS Loudness</span>
-          </div>
-        </div>
-      </div>
-      <div class="pipe-body">
-        <span class="pipe-pill">05 · Export</span>
-        <h3 class="pipe-title">Vertical Reels &amp; Drafts</h3>
-        <ul class="pipe-list">
-          <li>1080×1920 MP4s with 15 animated caption styles</li>
-          <li>Multi-track CapCut Desktop .json with isolated video/audio/SFX</li>
-        </ul>
-      </div>
-    </article>
-    </div>
-    </div>
-    </section>
-
-    <!-- ═══ GAME INTELLIGENCE: Verified Profiles ═══ -->
-    <section class="games-section" id="games" aria-labelledby="games-title">
-      <div class="sec-head">
-        <span class="sec-kicker">Game Intelligence</span>
-        <h2 class="sec-title" id="games-title">Game-aware computer vision.</h2>
-        <p class="sec-desc">
-          Clip Studio includes game-specific OCR and HUD template matching that understands in-game events rather than
-          treating gameplay as raw pixels.
-        </p>
-      </div>
-
-      <div class="games-grid">
-        <article class="game-card">
-          <div class="gc-head">
-            <span class="gc-tag">OCR &amp; TELEMETRY</span>
-            <h3 class="gc-title">Grand Theft Auto V &amp; VI</h3>
-          </div>
-          <div class="gc-hud-preview gta-hud">
-            <span class="hud-pill wasted">WASTED</span>
-            <span class="hud-pill wanted">★★★★★</span>
-            <span class="hud-pill mission">MISSION PASSED</span>
-          </div>
-          <p class="gc-desc">
-            Detects wanted-level spikes, police chases, high-speed vehicle impact telemetry, and mission end banners.
-          </p>
-        </article>
-
-        <article class="game-card">
-          <div class="gc-head">
-            <span class="gc-tag">HUD TEMPLATES</span>
-            <h3 class="gc-title">Valorant</h3>
-          </div>
-          <div class="gc-hud-preview val-hud">
-            <span class="hud-pill val-ace">ACE ALERT</span>
-            <span class="hud-pill val-clutch">1v3 CLUTCH</span>
-            <span class="hud-pill val-spike">DEFUSE :00.42</span>
-          </div>
-          <p class="gc-desc">
-            Evaluates round state, defuse countdown proximity, kill banners, and multi-frag round conclusions.
-          </p>
-        </article>
-
-        <article class="game-card">
-          <div class="gc-head">
-            <span class="gc-tag">TACTICAL OCR</span>
-            <h3 class="gc-title">Counter-Strike 2</h3>
-          </div>
-          <div class="gc-hud-preview cs-hud">
-            <span class="hud-pill cs-kill">SNIPER COLLATERAL</span>
-            <span class="hud-pill cs-clutch">1v4 POST-PLANT</span>
-          </div>
-          <p class="gc-desc">
-            Monitors kill feed velocity, bomb plant timing, overtime rounds, and unexpected weapon eco clutches.
-          </p>
-        </article>
-
-        <article class="game-card">
-          <div class="gc-head">
-            <span class="gc-tag">EVENT DETECTION</span>
-            <h3 class="gc-title">Fortnite &amp; League of Legends</h3>
-          </div>
-          <div class="gc-hud-preview fn-hud">
-            <span class="hud-pill fn-vic">VICTORY ROYALE</span>
-            <span class="hud-pill lol-penta">PENTAKILL</span>
-            <span class="hud-pill lol-steal">BARON STEAL</span>
-          </div>
-          <p class="gc-desc">
-            Tracks final circle tension, rapid elimination sequences, objective steals, and teamfight audio clustering.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <!-- ═══ CAPABILITIES BENTO: EDITING & BRANDING ═══ -->
-    <section class="bento-section" id="capabilities" aria-labelledby="cap-title">
-      <div class="sec-head">
-        <span class="sec-kicker">Capabilities</span>
-        <h2 class="sec-title" id="cap-title">Built for clippers who edit.</h2>
-      </div>
-
-      <div class="bento-grid">
-        <article class="bento-card bento-7">
-          <div class="bento-head">
-            <div>
-              <span class="bento-kicker">15 Presets</span>
-              <h3 class="bento-title">Beat-synced captions</h3>
-            </div>
-            <div class="style-pills" role="tablist" aria-label="Caption preset preview">
-              <button class="style-pill on" type="button" role="tab" aria-selected="true" data-cap-style="bold-pop">Bold
-                Pop</button>
-              <button class="style-pill" type="button" role="tab" aria-selected="false"
-                data-cap-style="comic-burst">Comic Burst</button>
-              <button class="style-pill" type="button" role="tab" aria-selected="false"
-                data-cap-style="clean-mono">Clean Mono</button>
-            </div>
-          </div>
-          <p class="bento-desc">Word-level Faster-Whisper alignment with automatic filler-word cuts and per-beat
-            highlight timing.</p>
-          <div class="bento-ui bento-cap-stage" id="bento-cap-stage" data-style="bold-pop">
-            <span class="bc-word">LAST</span>
-            <span class="bc-word on">BULLET</span>
-            <span class="bc-word">WINS</span>
-            <span class="bc-word">IT</span>
-          </div>
-        </article>
-
-        <article class="bento-card bento-5">
-          <div class="bento-head">
-            <div>
-              <span class="bento-kicker">Layout engine</span>
-              <h3 class="bento-title">Hybrid 9:16 reframe</h3>
-            </div>
-          </div>
-          <p class="bento-desc">Switches cleanly between Split facecam, Face focus, and Gameplay framing with pan
-            keyframes.</p>
-          <div class="bento-ui bento-reframe">
-            <div class="br-col" id="bento-reframe-wire" data-mode="split">
-              <span class="br-cam">CAM</span>
-              <span class="br-game">GAME</span>
-            </div>
-            <div class="br-chips" role="group" aria-label="Reframe mode">
-              <button class="br-chip on" type="button" data-reframe-mode="split">Split</button>
-              <button class="br-chip" type="button" data-reframe-mode="face">Face</button>
-              <button class="br-chip" type="button" data-reframe-mode="gameplay">Gameplay</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="bento-card bento-4">
-          <div class="bento-head">
-            <div>
-              <span class="bento-kicker">Hardware Engine</span>
-              <h3 class="bento-title">Local GPU/CPU</h3>
-            </div>
-          </div>
-          <p class="bento-desc">Runs faster-whisper, MediaPipe, and FFmpeg directly on your hardware.</p>
-          <div class="bento-ui bento-kv-list">
-            <div class="bkv"><span>ASR</span><strong>Whisper local</strong></div>
-            <div class="bkv"><span>Audio</span><strong>-14 LUFS</strong></div>
-            <div class="bkv"><span>Export</span><strong>H.264 MP4 + CapCut</strong></div>
-          </div>
-        </article>
-
-        <article class="bento-card bento-4">
-          <div class="bento-head">
-            <div>
-              <span class="bento-kicker">Creator Profiles</span>
-              <h3 class="bento-title">Brand kit</h3>
-            </div>
-          </div>
-          <p class="bento-desc">Apply channel watermark, custom fonts, handle, and short intro/outro cards
-            automatically.</p>
-          <div class="bento-ui bento-brand">
-            <span class="bb-swatch"></span>
-            <div class="bb-meta">
-              <strong>@creator</strong>
-              <span>Geist · Auto corner</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="bento-card bento-4">
-          <div class="bento-head">
-            <div>
-              <span class="bento-kicker">Distribution</span>
-              <h3 class="bento-title">Publishing queue</h3>
-            </div>
-          </div>
-          <p class="bento-desc">Direct YouTube Shorts OAuth + Instagram Reels Graph API + TikTok export packs.</p>
-          <div class="bento-ui bento-queue">
-            <div class="bq-row"><span>Shorts</span><span class="bq-time">Direct OAuth</span></div>
-            <div class="bq-row"><span>Reels</span><span class="bq-time">Graph API</span></div>
-            <div class="bq-row"><span>TikTok pack</span><span class="bq-status">Export Pack</span></div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ═══ LOCAL-FIRST ARCHITECTURE: Privacy & Performance ═══ -->
-    <section class="local-section" id="architecture" aria-labelledby="local-title">
-      <div class="local-card glass-window">
-        <div class="mw-topbar">
-          <div class="mw-dots" aria-hidden="true">
-            <span></span><span></span><span></span>
-          </div>
-          <span class="mw-url">clip.studio/architecture</span>
-          <span class="mw-status">AIR-GAPPED COMPUTE</span>
-        </div>
-
-        <div class="local-body">
-          <div class="local-head">
-            <span class="sec-kicker">Privacy by architecture</span>
-            <h2 class="sec-title" id="local-title">Your footage never leaves this machine.</h2>
+      <!-- ═══ 2. Outputs Explorer ═══ -->
+      <section class="section section-first" id="outputs" aria-labelledby="outputs-title">
+        <div class="container">
+          <div class="sec-head">
+            <span class="sec-kicker">Outputs</span>
+            <h2 class="sec-title" id="outputs-title">Exactly what gets written to disk.</h2>
             <p class="sec-desc">
-              Cloud clippers require uploading 50 GB VOD files over residential internet. Clip Studio processes
-              everything on your local GPU/CPU.
+              No hidden cloud library or locked export format. Every run writes plain media, JSON metadata, a static review
+              gallery, and an optional editable CapCut Desktop project directly into your folder.
             </p>
           </div>
 
-          <div class="local-diagram" aria-label="Local processing pipeline diagram">
-            <div class="ld-node">
-              <svg class="ic" width="18" height="18" aria-hidden="true">
-                <use href="/static/icons-sprite.svg#ic-film" />
-              </svg>
-              <span>Source File</span>
-            </div>
-            <span class="ld-arrow" aria-hidden="true">→</span>
-            <div class="ld-node ld-core">
-              <svg class="ic" width="18" height="18" aria-hidden="true">
-                <use href="/static/icons-sprite.svg#ic-cpu" />
-              </svg>
-              <span>Local Engine (GPU/CPU)</span>
-            </div>
-            <span class="ld-arrow" aria-hidden="true">→</span>
-            <div class="ld-node">
-              <svg class="ic" width="18" height="18" aria-hidden="true">
-                <use href="/static/icons-sprite.svg#ic-hard-drive" />
-              </svg>
-              <span>9:16 MP4s + CapCut Drafts</span>
-            </div>
-            <div class="ld-blocked" id="ld-io-badge" aria-label="Cloud upload blocked">
-              <svg class="ic" width="16" height="16" aria-hidden="true">
-                <use href="/static/icons-sprite.svg#ic-cloud-off" />
-              </svg>
-              <span>0.0 KB/s External AI Upload</span>
-            </div>
-          </div>
+          <div class="outputs-shell">
+            <aside class="outputs-tabs" role="tablist" aria-label="Output artifacts" aria-orientation="vertical">
+              <button class="out-tab is-active" type="button" role="tab" id="tab-mp4" aria-selected="true" aria-controls="panel-mp4" data-out-tab="mp4">
+                <svg class="ic" width="16" height="16" aria-hidden="true"><use href="/static/icons-sprite.svg#ic-film" /></svg>
+                <span class="ot-text">
+                  <strong>clip_01.mp4</strong>
+                  <span>Rendered vertical or square video</span>
+                </span>
+              </button>
+              <button class="out-tab" type="button" role="tab" id="tab-draft" aria-selected="false" aria-controls="panel-draft" data-out-tab="draft">
+                <svg class="ic" width="16" height="16" aria-hidden="true"><use href="/static/icons-sprite.svg#ic-layers" /></svg>
+                <span class="ot-text">
+                  <strong>CapCut draft folder</strong>
+                  <span>Multi-track draft_content.json</span>
+                </span>
+              </button>
+              <button class="out-tab" type="button" role="tab" id="tab-data" aria-selected="false" aria-controls="panel-data" data-out-tab="data">
+                <svg class="ic" width="16" height="16" aria-hidden="true"><use href="/static/icons-sprite.svg#ic-file-text" /></svg>
+                <span class="ot-text">
+                  <strong>clips.json / .csv / index.html</strong>
+                  <span>Ranked scores &amp; offline gallery</span>
+                </span>
+              </button>
+              <button class="out-tab" type="button" role="tab" id="tab-pack" aria-selected="false" aria-controls="panel-pack" data-out-tab="pack">
+                <svg class="ic" width="16" height="16" aria-hidden="true"><use href="/static/icons-sprite.svg#ic-folder" /></svg>
+                <span class="ot-text">
+                  <strong>publish_pack/</strong>
+                  <span>TikTok pack &amp; BYO API uploads</span>
+                </span>
+              </button>
+            </aside>
 
-          <div class="local-facts">
-            <div class="lf-item">
-              <span class="lf-kicker">NO UPLOAD WAITING</span>
-              <p>Reads VODs or raw OBS recordings directly from your local NVMe or SSD disk workspace.</p>
-            </div>
-            <div class="lf-item">
-              <span class="lf-kicker">LOCAL MACHINE LEARNING</span>
-              <p>Faster-Whisper ASR, MediaPipe face tracking, and FFmpeg run natively with Metal / CUDA acceleration.
-              </p>
-            </div>
-            <div class="lf-item lf-item-accent">
-              <span class="lf-kicker">STRICT CSP ISOLATION</span>
-              <p>Dashboard operates under a strict self-only Content Security Policy with zero third-party telemetry
-                scripts.</p>
+            <div class="glass-window outputs-panels">
+              <div class="win-bar">
+                <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="win-url">clip.studio / outputs</span>
+                <span class="win-meta">PLAIN FILES</span>
+              </div>
+
+              <div class="win-body">
+                <div class="out-panel is-active" id="panel-mp4" role="tabpanel" aria-labelledby="tab-mp4" data-out-panel="mp4">
+                  <div class="op-head">
+                    <div>
+                      <h3>Ready-to-post MP4 + timeline sidecar</h3>
+                      <p>Rendered locally with FFmpeg using libass captions, loudness control, and optional speech cleanup.</p>
+                    </div>
+                    <span class="mono-pill">clip_01.mp4</span>
+                  </div>
+                  <div class="kv-grid">
+                    <div class="kv-card"><span>Aspect ratios</span><strong>9:16 (1080×1920) · 1:1 (1080×1080)</strong></div>
+                    <div class="kv-card"><span>Frame rate</span><strong>30 fps (RENDER_FPS = 30)</strong></div>
+                    <div class="kv-card"><span>Audio target</span><strong>-11.0 LUFS · -3 dBFS limiter (&lt; -1.2 dBTP)</strong></div>
+                    <div class="kv-card"><span>Speech cleanup</span><strong>Optional RNNoise (bd.rnnn, light/strong)</strong></div>
+                    <div class="kv-card"><span>Captions &amp; hooks</span><strong>Burned-in ASS, 15 presets, 3 hook banners</strong></div>
+                    <div class="kv-card"><span>Sidecar file</span><strong>clip_01.timeline.json (audit &amp; re-edit)</strong></div>
+                  </div>
+                  <div class="tree-bar">
+                    <code>clips/clip_01.mp4</code>
+                    <code>clips/clip_01.timeline.json</code>
+                    <span class="tree-note">Optional watermark, handle, intro/outro brand kit card</span>
+                  </div>
+                </div>
+
+                <div class="out-panel" id="panel-draft" role="tabpanel" aria-labelledby="tab-draft" data-out-panel="draft" hidden>
+                  <div class="op-head">
+                    <div>
+                      <h3>Editable CapCut Desktop project</h3>
+                      <p>Separate tracks so you can tweak timing, swap SFX, move text, or re-cut instead of starting from a baked video.</p>
+                    </div>
+                    <span class="mono-pill">draft_content.json</span>
+                  </div>
+                  <div class="track-stack" aria-label="CapCut Desktop draft track structure">
+                    <div class="track-row"><span class="tr-label">Track 4</span><div class="tr-bar tr-grad">Animated Captions (word-level keyframes &amp; fonts)</div></div>
+                    <div class="track-row"><span class="tr-label">Track 3</span><div class="tr-bar tr-slate">SFX cues &amp; hook headline banner</div></div>
+                    <div class="track-row"><span class="tr-label">Track 2</span><div class="tr-bar tr-emerald">Facecam panel (1080×672 crop in 9:16)</div></div>
+                    <div class="track-row"><span class="tr-label">Track 1</span><div class="tr-bar tr-dark">Gameplay base &amp; normalized audio</div></div>
+                  </div>
+                  <div class="tree-bar">
+                    <code>&lt;CapCut Drafts&gt;/clip_01/draft_content.json</code>
+                    <code>--portable-drafts → media/</code>
+                    <span class="tree-note">Canvas ratios: 9:16, 1:1, 4:5 (1080×1350), 16:9</span>
+                  </div>
+                </div>
+
+                <div class="out-panel" id="panel-data" role="tabpanel" aria-labelledby="tab-data" data-out-panel="data" hidden>
+                  <div class="op-head">
+                    <div>
+                      <h3>Ranked metadata &amp; static review gallery</h3>
+                      <p>Inspect every candidate moment, filter by score or category, and open a zero-JS HTML gallery straight from disk.</p>
+                    </div>
+                    <span class="mono-pill">clips.json</span>
+                  </div>
+                  <pre class="code-sample"><code>{
+  "rank": 1,
+  "start": 2538.0, "end": 2576.0, "score": 84,
+  "breakdown": { "hook": 88, "story": 80, "emotion": 89, "pacing": 78, "engagement": 86, "hud": 100 },
+  "category": "clutch", "caption_style": "bold-pop",
+  "title": "Sample candidate — review before posting",
+  "reason": "WASTED on screen; voice 18 dB above usual level"
+}</code></pre>
+                  <div class="tree-bar">
+                    <code>clips/clips.json</code>
+                    <code>clips/clips.csv</code>
+                    <code>clips/index.html (no scripts, offline-safe)</code>
+                  </div>
+                </div>
+
+                <div class="out-panel" id="panel-pack" role="tabpanel" aria-labelledby="tab-pack" data-out-panel="pack" hidden>
+                  <div class="op-head">
+                    <div>
+                      <h3>Honest publishing workflow</h3>
+                      <p>Direct uploads use your own API credentials—no Clip Studio cloud server sits between you and your channel.</p>
+                    </div>
+                    <span class="mono-pill">publish_pack/</span>
+                  </div>
+                  <div class="pub-list">
+                    <div class="pub-row">
+                      <div>
+                        <strong>TikTok</strong>
+                        <p>Folder with <code>clip.mp4</code>, <code>caption.txt</code>, <code>hashtags.txt</code>, and <code>best_time.txt</code> for manual posting (TikTok API requires app review).</p>
+                      </div>
+                      <span class="status-tag">Export Pack Only</span>
+                    </div>
+                    <div class="pub-row">
+                      <div>
+                        <strong>YouTube Shorts</strong>
+                        <p>Resumable Data API v3 upload with PKCE loopback sign-in using your own Google “Desktop app” OAuth JSON.</p>
+                      </div>
+                      <span class="status-tag status-cobalt">BYO OAuth Client</span>
+                    </div>
+                    <div class="pub-row">
+                      <div>
+                        <strong>Instagram Reels</strong>
+                        <p>Meta Graph API resumable upload using your own Business or Creator account linked to a Facebook Page.</p>
+                      </div>
+                      <span class="status-tag status-cobalt">BYO Graph Token</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <!-- ═══ 3. How Detection Works ═══ -->
+      <section class="section" id="signals" aria-labelledby="signals-title">
+        <div class="container">
+          <div class="sec-head">
+            <div class="sec-kicker-row">
+              <span class="sec-kicker">How Detection Works</span>
+              <span class="sample-badge">Illustrative sample data · Not live inference</span>
+            </div>
+            <h2 class="sec-title" id="signals-title">Multi-signal ranking, not just a volume spike.</h2>
+            <p class="sec-desc">
+              Candidate windows are scored by combining available audio, speech, chat, motion-quality, and game-HUD signals.
+              Click a scenario or scrub across the timeline to see how static menus get rejected.
+            </p>
+          </div>
+
+          <div class="glass-window timeline-shell" id="timeline-container">
+            <div class="win-bar">
+              <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="win-url">clip.studio / signals</span>
+              <span class="win-meta">5-SIGNAL ENGINE</span>
+            </div>
+
+            <div class="timeline-toolbar">
+              <div class="scenario-switches" role="group" aria-label="Sample scenarios">
+                <button class="sc-btn on" type="button" data-scenario="clutch">
+                  <span class="sc-dot dot-pass"></span>
+                  <span>00:42:18 · Gameplay Peak (Pass)</span>
+                </button>
+                <button class="sc-btn" type="button" data-scenario="reaction">
+                  <span class="sc-dot dot-cobalt"></span>
+                  <span>01:14:05 · Voice + Chat Spike (Pass)</span>
+                </button>
+                <button class="sc-btn" type="button" data-scenario="false_alarm">
+                  <span class="sc-dot dot-reject"></span>
+                  <span>01:58:30 · Static Menu Music (Rejected)</span>
+                </button>
+              </div>
+              <span class="timeline-hint">Click or drag on the lanes to inspect</span>
+            </div>
+
+            <div class="telemetry-bar" aria-live="off">
+              <div class="tb-item"><span class="tb-label">TIMECODE</span><span class="tb-val mono" id="tel-tc">00:42:18.40</span></div>
+              <div class="tb-item"><span class="tb-label">AUDIO</span><span class="tb-val" id="tel-audio">+18 dB above baseline</span></div>
+              <div class="tb-item"><span class="tb-label">CHAT</span><span class="tb-val" id="tel-chat">Active unique-viewer spike</span></div>
+              <div class="tb-item"><span class="tb-label">HUD CHECK</span><span class="tb-val" id="tel-hud">WASTED on screen (gta5)</span></div>
+              <div class="tb-item"><span class="tb-label">MOTION MAP</span><span class="tb-val" id="tel-quality">PASS · Above 0.4 YAVG</span></div>
+              <div class="tb-item"><span class="tb-label">STATUS</span><span class="tb-val tb-accept" id="tel-decision">CANDIDATE · SAMPLE 84</span></div>
+            </div>
+
+            <div class="lanes-wrapper" id="lanes-wrapper">
+              <div class="playhead-line" id="timeline-playhead" aria-hidden="true">
+                <div class="playhead-badge" id="playhead-badge">00:42:18</div>
+              </div>
+
+              <div class="signal-lane" data-lane="audio">
+                <div class="lane-header">
+                  <span class="lane-tag">01 · AUDIO</span>
+                  <span class="lane-name">Voice &amp; Scream Energy</span>
+                  <span class="lane-meta">Baseline delta · scream floor +24 dB</span>
+                </div>
+                <div class="lane-graph">
+                  <div class="lane-ruler-grid"></div>
+                  <div class="lane-threshold-line audio-thresh"></div>
+                  <svg class="lane-svg" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true">
+                    <path class="svg-area audio-area" d="" id="svg-audio-area"></path>
+                    <path class="svg-stroke audio-stroke" d="" id="svg-audio-stroke"></path>
+                  </svg>
+                  <div class="lane-marker-tag" id="audio-marker-tag">PEAK: +18 dB</div>
+                </div>
+              </div>
+
+              <div class="signal-lane" data-lane="chat">
+                <div class="lane-header">
+                  <span class="lane-tag">02 · CHAT</span>
+                  <span class="lane-name">Chat Replay Velocity</span>
+                  <span class="lane-meta">YouTube / Twitch rechat / JSONL</span>
+                </div>
+                <div class="lane-graph">
+                  <div class="lane-ruler-grid"></div>
+                  <svg class="lane-svg" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true">
+                    <path class="svg-area chat-area" d="" id="svg-chat-area"></path>
+                    <path class="svg-stroke chat-stroke" d="" id="svg-chat-stroke"></path>
+                  </svg>
+                  <div class="lane-marker-tag chat-marker" id="chat-marker-tag">UNIQUE SPIKE</div>
+                </div>
+              </div>
+
+              <div class="signal-lane" data-lane="hud">
+                <div class="lane-header">
+                  <span class="lane-tag">03 · GAME HUD</span>
+                  <span class="lane-name">On-Screen Event Profile</span>
+                  <span class="lane-meta">Shipped: gta5, gta6 (exp.), generic</span>
+                </div>
+                <div class="lane-graph hud-track">
+                  <div class="lane-ruler-grid"></div>
+                  <div class="hud-event-pill" id="hud-pill-active">
+                    <span class="hep-type">EVENT</span>
+                    <span class="hep-name" id="hud-pill-name">WASTED on screen</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="signal-lane" data-lane="quality">
+                <div class="lane-header">
+                  <span class="lane-tag">04 · QUALITY</span>
+                  <span class="lane-name">Static Screen Rejection</span>
+                  <span class="lane-meta">FFmpeg tblend/signalstats (YAVG &lt; 0.4)</span>
+                </div>
+                <div class="lane-graph">
+                  <div class="lane-ruler-grid"></div>
+                  <div class="lane-threshold-line static-thresh"></div>
+                  <svg class="lane-svg" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true">
+                    <path class="svg-area quality-area" d="" id="svg-quality-area"></path>
+                    <path class="svg-stroke quality-stroke" d="" id="svg-quality-stroke"></path>
+                  </svg>
+                  <div class="lane-marker-tag quality-marker" id="quality-marker-tag">DYNAMIC · PASS</div>
+                </div>
+              </div>
+
+              <div class="signal-lane" data-lane="candidate">
+                <div class="lane-header">
+                  <span class="lane-tag">05 · SCORE</span>
+                  <span class="lane-name">Renormalized Weighting</span>
+                  <span class="lane-meta">hook 20 · story 25 · emotion 25 · pacing 10 · engagement 20 (+ hud 15)</span>
+                </div>
+                <div class="lane-graph candidate-track">
+                  <div class="candidate-range" id="candidate-range-box">
+                    <span class="cr-label">HOOK</span>
+                    <span class="cr-label">SETUP</span>
+                    <span class="cr-label">PAYOFF</span>
+                    <span class="cr-label">REACTION</span>
+                    <span class="cr-score" id="cr-score-badge">SAMPLE 84</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p class="honest-note">
+              <strong>Benchmark note (v5.3.0):</strong> Blind unseen-stream eval recorded in <code>scoring.py</code> measures
+              ~16% TUNE precision (19/118) and ~8% HOLDOUT precision (5/62); <code>FACE_MOTION_WEIGHT</code> is currently
+              <code>0.0</code> (logged, not scored). Clip Studio ranks candidates to cut scrubbing time—not to replace human review.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ 4. Game Support ═══ -->
+      <section class="section" id="games" aria-labelledby="games-title">
+        <div class="container">
+          <div class="sec-head">
+            <span class="sec-kicker">Game Support</span>
+            <h2 class="sec-title" id="games-title">Computer vision where shipped. Metadata profiles everywhere else.</h2>
+            <p class="sec-desc">
+              We separate actual shipped HUD computer-vision detectors from text/hashtag/prompt metadata profiles so you know
+              exactly what runs on your game before installing.
+            </p>
+          </div>
+
+          <div class="two-col">
+            <article class="glass-card">
+              <div class="card-head-row">
+                <span class="status-tag status-emerald">Shipped HUD CV</span>
+                <span class="mono-dim">src/streamclipper/data/hud/</span>
+              </div>
+              <h3 class="card-title">3 computer-vision HUD profiles + calibration CLI</h3>
+              <p class="card-desc">OCR, desaturation-gated detection, star counts, flash detection, and kill-feed text bursts.</p>
+              <ul class="detail-list">
+                <li>
+                  <strong>gta5.json</strong>
+                  <span>Calibrated on 2 public GTA V videos, measured on 2 more. Detects WASTED, BUSTED, Mission passed/failed, Wanted 3+.</span>
+                </li>
+                <li>
+                  <strong>gta6.json</strong>
+                  <span class="inline-warn">Experimental</span>
+                  <span>Starts as a copy of <code>gta5.json</code> words/regions—intended to be finalized via <code>calibrate-hud</code> post-release.</span>
+                </li>
+                <li>
+                  <strong>generic.json</strong>
+                  <span>Works across games: <code>big_text</code>, screen <code>flash</code>, and top-right <code>kill_feed_burst</code> detection.</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="glass-card">
+              <div class="card-head-row">
+                <span class="status-tag status-cobalt">20 Game Profiles</span>
+                <span class="mono-dim">src/streamclipper/games.py</span>
+              </div>
+              <h3 class="card-title">Hooks, event taxonomy &amp; tags (not HUD templates)</h3>
+              <p class="card-desc">Guides optional LLM prompts, copy generation, and hashtags for 20 games plus a generic gaming fallback.</p>
+              <div class="chip-cloud" aria-label="Supported game metadata profiles">
+                <span class="game-chip">GTA VI</span>
+                <span class="game-chip">GTA V</span>
+                <span class="game-chip">GTA IV</span>
+                <span class="game-chip">Valorant</span>
+                <span class="game-chip">Counter-Strike 2</span>
+                <span class="game-chip">Fortnite</span>
+                <span class="game-chip">League of Legends</span>
+                <span class="game-chip">Minecraft</span>
+                <span class="game-chip">Elden Ring</span>
+                <span class="game-chip">Apex Legends</span>
+                <span class="game-chip">Call of Duty</span>
+                <span class="game-chip">Overwatch 2</span>
+                <span class="game-chip">Marvel Rivals</span>
+                <span class="game-chip">PUBG</span>
+                <span class="game-chip">Rocket League</span>
+                <span class="game-chip">Cyberpunk 2077</span>
+                <span class="game-chip">Helldivers 2</span>
+                <span class="game-chip">Palworld</span>
+                <span class="game-chip">Starfield</span>
+                <span class="game-chip">Black Myth Wukong</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ 5. Captions, Reframing & Pipeline ═══ -->
+      <section class="section" id="captions" aria-labelledby="captions-title">
+        <div class="container">
+          <div class="sec-head">
+            <span class="sec-kicker">Editing &amp; Workflow</span>
+            <h2 class="sec-title" id="captions-title">15 rendered caption presets, hybrid reframing, and a 5-stage pipeline.</h2>
+            <p class="sec-desc">
+              Default <code>--caption-style auto</code> picks a preset per clip category (e.g., <code>bold-pop</code> for clutch,
+              <code>comic-burst</code> for funny, <code>minimal-clean</code> for wholesome).
+            </p>
+          </div>
+
+          <div class="captions-layout">
+            <figure class="gallery-frame">
+              <img src="/static/styles_gallery.jpg" alt="Real rendered samples of all 15 Clip Studio caption presets (bold-pop, beast-bold, karaoke-highlight, word-by-word, two-line-stack, highlight-box, neon-glow, impact-shake, emoji-pop, typewriter, bounce, gradient-stroke, comic-burst, minimal-clean, gaming-glitch) and 3 hook banners." width="1572" height="1920">
+              <figcaption>Real FFmpeg renders from <code>streamclipper styles --preview</code> (15 caption styles + 3 hook banners)</figcaption>
+            </figure>
+
+            <div class="controls-stack">
+              <article class="glass-card">
+                <div class="card-head-row">
+                  <span class="mono-dim">LAYOUT ENGINE</span>
+                  <div class="seg-group" role="group" aria-label="Layout preview mode">
+                    <button class="br-chip on" type="button" data-reframe-mode="split">Split 9:16</button>
+                    <button class="br-chip" type="button" data-reframe-mode="face">Face</button>
+                    <button class="br-chip" type="button" data-reframe-mode="gameplay">Gameplay</button>
+                  </div>
+                </div>
+                <div class="reframe-demo">
+                  <div class="rf-phone" id="bento-reframe-wire" data-mode="split" aria-label="Reframe layout preview">
+                    <div class="rf-cam"><span>CAM · 1080×672</span></div>
+                    <div class="rf-game"><span>GAME · 1080×1248</span></div>
+                  </div>
+                  <div class="rf-copy">
+                    <h3 class="card-title" id="reframe-title">Split 9:16 (facecam top, game bottom)</h3>
+                    <p class="card-desc" id="reframe-desc">
+                      MediaPipe + Haar cascade detection fused with persistent border geometry. Falls back cleanly to full
+                      gameplay when no facecam is found.
+                    </p>
+                    <div class="rf-specs">
+                      <span>Also supports <strong>1:1</strong> (454/626 panels)</span>
+                      <span>CapCut canvas: <strong>9:16 · 1:1 · 4:5 · 16:9</strong></span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="glass-card">
+                <span class="mono-dim">QUICK CAPTION PREVIEW</span>
+                <div class="style-pills" role="tablist" aria-label="Preset style highlight">
+                  <button class="style-pill on" type="button" role="tab" aria-selected="true" data-cap-style="bold-pop">bold-pop</button>
+                  <button class="style-pill" type="button" role="tab" aria-selected="false" data-cap-style="comic-burst">comic-burst</button>
+                  <button class="style-pill" type="button" role="tab" aria-selected="false" data-cap-style="minimal-clean">minimal-clean</button>
+                </div>
+                <div class="cap-stage" id="bento-cap-stage" data-style="bold-pop" aria-live="off">
+                  <span class="bc-word">LAST</span>
+                  <span class="bc-word on">SHOT</span>
+                  <span class="bc-word">WINS</span>
+                  <span class="bc-word">IT</span>
+                </div>
+              </article>
+
+              <article class="glass-card">
+                <span class="mono-dim">5-STAGE PIPELINE</span>
+                <div class="mini-pipe" id="workflow">
+                  <div class="mp-rail" aria-hidden="true"><span class="mp-fill" id="pipeline-playhead-fill"></span></div>
+                  <ol class="mp-list">
+                    <li class="pipe-card is-active" data-stage="source"><strong>01 · Ingest</strong> — Local file, VOD URL (yt-dlp/streamlink), or live stream (~35s delay)</li>
+                    <li class="pipe-card" data-stage="detect"><strong>02 · Detect</strong> — Audio, chat, static filter, HUD OCR &amp; weighted scoring</li>
+                    <li class="pipe-card" data-stage="review"><strong>03 · Review</strong> — Local dashboard timeline, transcript &amp; brand kit</li>
+                    <li class="pipe-card" data-stage="reframe"><strong>04 · Reframe</strong> — Facecam-top split, face focus, or gameplay-only crop</li>
+                    <li class="pipe-card" data-stage="export"><strong>05 · Export</strong> — 30 fps -11 LUFS MP4, CapCut draft, CSV/JSON &amp; publish pack</li>
+                  </ol>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ 6. Local vs. Network Boundary ═══ -->
+      <section class="section section-last" id="privacy" aria-labelledby="privacy-title">
+        <div class="container">
+          <div class="glass-window boundary-shell" id="architecture">
+            <div class="win-bar">
+              <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="win-url">clip.studio / privacy</span>
+              <span class="win-meta">LOCAL-FIRST BOUNDARY</span>
+            </div>
+
+            <div class="win-body">
+              <div class="sec-head sec-head-tight">
+                <span class="sec-kicker">Privacy Boundary</span>
+                <h2 class="sec-title" id="privacy-title">What stays local vs. what uses the network.</h2>
+                <p class="sec-desc">
+                  Local files processed with local transcription stay on your disk. Network features are explicit and opt-in.
+                </p>
+              </div>
+
+              <div class="two-col">
+                <article class="sub-panel boundary-local">
+                  <div class="card-head-row">
+                    <span class="status-tag status-emerald">
+                      <svg class="ic" width="13" height="13" aria-hidden="true"><use href="/static/icons-sprite.svg#ic-hard-drive" /></svg>
+                      <span>Runs on your machine</span>
+                    </span>
+                  </div>
+                  <ul class="check-list">
+                    <li>FFmpeg video cutting, 30 fps H.264 rendering &amp; -11 LUFS limiting</li>
+                    <li>Motion-map static/menu filtering (<code>tblend</code>/<code>signalstats</code>)</li>
+                    <li>MediaPipe / Haar facecam detection &amp; RNNoise speech cleanup</li>
+                    <li>Faster-Whisper word-level ASR (after first model download)</li>
+                    <li>CapCut Desktop draft generation, <code>clips.json</code> &amp; offline HTML gallery</li>
+                    <li>Local dashboard bound to <code>127.0.0.1</code> with strict CSP &amp; CSRF tokens</li>
+                  </ul>
+                </article>
+
+                <article class="sub-panel boundary-net">
+                  <div class="card-head-row">
+                    <span class="status-tag status-neutral">
+                      <svg class="ic" width="13" height="13" aria-hidden="true"><use href="/static/icons-sprite.svg#ic-globe" /></svg>
+                      <span>Uses network (opt-in)</span>
+                    </span>
+                  </div>
+                  <ul class="check-list">
+                    <li>Downloading remote VODs or live streams via <code>yt-dlp</code> / <code>streamlink</code></li>
+                    <li>One-time download of Faster-Whisper model weights on first run</li>
+                    <li>Optional external LLM pass when you configure an API provider</li>
+                    <li>YouTube Shorts / Instagram Reels upload with your own OAuth/Graph credentials</li>
+                    <li>Optional Google Drive share links when using the Colab notebook</li>
+                  </ul>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </div><!-- /.mixed-mesh-bg -->
 
-    <!-- ═══ FOOTER CTA: Warm Alabaster & Bottom Peach Dome Glow ═══ -->
-    <footer class="footer-cta-section" id="start" aria-labelledby="cta-title">
-      <div class="cta-content">
-        <span class="cta-kicker">LOCAL DESKTOP ENGINE · V5.3.0</span>
-        <h2 class="cta-title" id="cta-title">Start clipping on your own hardware.</h2>
-        <p class="cta-sub">Launch the local dashboard, drop a recording, and inspect every frame.</p>
+    <!-- ═══ 7. Footer CTA: Warm Alabaster & Soft Peach Dome Glow ═══ -->
+    <footer class="footer-cta-section" id="start" aria-labelledby="start-title">
+      <div class="container">
+        <div class="cta-content">
+          <span class="cta-kicker">LOCAL DESKTOP ENGINE · v5.3.0</span>
+          <h2 class="cta-title" id="start-title">Start clipping on your own hardware.</h2>
+          <p class="cta-desc">Python 3.10+ and FFmpeg required. Start with the local dashboard, CLI, or zero-setup T4 notebook.</p>
 
-        <div class="cta-rail-log">
-          <div class="cta-rail-label">QUICK INSTALL · TERMINAL</div>
-          <code class="ct-code">$ pip install -e &quot;.[asr,vision]&quot; &amp;&amp; streamclipper dashboard</code>
+          <div class="install-box">
+            <div class="install-head">
+              <span>TERMINAL · LOCAL INSTALL &amp; DASHBOARD</span>
+              <button class="copy-btn" type="button" id="copy-cmd-btn" aria-label="Copy install command">
+                <svg class="ic" width="14" height="14" aria-hidden="true"><use href="/static/icons-sprite.svg#ic-copy" /></svg>
+                <span id="copy-cmd-label">Copy</span>
+              </button>
+            </div>
+            <pre class="install-code"><code id="install-cmd">git clone https://github.com/shubhProcoder/Clip-studio.git &amp;&amp; cd Clip-studio &amp;&amp; pip install -e ".[asr,vision]" &amp;&amp; streamclipper dashboard</code></pre>
+          </div>
+
+          <div class="start-paths">
+            <a class="path-card" href="#/home" data-local-link hidden>
+              <strong>Open Local Studio</strong>
+              <span>Jump straight into your running 127.0.0.1 dashboard</span>
+            </a>
+            <a class="path-card" href="https://colab.research.google.com/github/shubhProcoder/Clip-studio/blob/main/notebooks/StreamClipper_Colab.ipynb" target="_blank" rel="noopener noreferrer">
+              <strong>Google Colab (T4 GPU)</strong>
+              <span>No local GPU? Run the notebook in your browser</span>
+            </a>
+            <a class="path-card" href="https://github.com/shubhProcoder/Clip-studio/blob/main/docs/GUIDE.md" target="_blank" rel="noopener noreferrer">
+              <strong>Setup &amp; Publishing Guide</strong>
+              <span>Run <code>streamclipper doctor</code>, CapCut roots &amp; BYO OAuth</span>
+            </a>
+            <a class="path-card" href="https://github.com/shubhProcoder/Clip-studio" target="_blank" rel="noopener noreferrer">
+              <strong>GitHub Source (AGPL-3.0)</strong>
+              <span>Audit every module, test suite &amp; HUD profile</span>
+            </a>
+          </div>
         </div>
 
-        <a class="btn-dark" href="/#/home" data-open-studio>
-          <span>Open Studio</span>
-          <svg class="ic" width="15" height="15" aria-hidden="true">
-            <use href="/static/icons-sprite.svg#ic-arrow-right" />
-          </svg>
-        </a>
-      </div>
+        <hr class="footer-divider" />
 
-      <hr class="footer-divider" />
-
-      <div class="footer-bottom">
-        <span>&copy; 2026 Shubh Mehrotra &middot; Clip Studio v5.3.0</span>
-        <nav aria-label="Footer navigation">
-          <a href="https://github.com/shubhProcoder/Clip-studio" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://github.com/shubhProcoder/Clip-studio/blob/main/docs/GUIDE.md" target="_blank" rel="noopener noreferrer">Guide</a>
-          <a href="https://github.com/shubhProcoder/Clip-studio/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License (AGPL-3.0)</a>
-        </nav>
+        <div class="footer-bar">
+          <div class="fb-left">
+            <img src="/static/logo.svg" alt="" width="20" height="20">
+            <span>&copy; 2026 Shubh Mehrotra &middot; Clip Studio v5.3.0 (CLI: <code>streamclipper</code>)</span>
+          </div>
+          <nav class="fb-links" aria-label="Footer">
+            <a href="https://github.com/shubhProcoder/Clip-studio" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://github.com/shubhProcoder/Clip-studio/blob/main/docs/BRAND_AND_SPECS.md" target="_blank" rel="noopener noreferrer">Specs</a>
+            <a href="https://github.com/shubhProcoder/Clip-studio/blob/main/docs/GUIDE.md" target="_blank" rel="noopener noreferrer">Guide</a>
+            <a href="https://github.com/shubhProcoder/Clip-studio/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">AGPL-3.0</a>
+          </nav>
+        </div>
       </div>
     </footer>
   </main>

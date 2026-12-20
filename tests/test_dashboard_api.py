@@ -58,7 +58,7 @@ def test_index_static_and_headers(dash):
     assert "ISC License" in (server.STATIC_DIR / "icons.js").read_text(encoding="utf-8")
     assert "sc_theme" in (server.STATIC_DIR / "theme.js").read_text(encoding="utf-8")
     css = (server.STATIC_DIR / "app.css").read_text(encoding="utf-8")
-    assert '[data-theme="dark"]' in css and "#09090b" in css and "#8b5cf6" in css.lower()
+    assert '[data-theme="dark"]' in css and "#0c0d11" in css.lower() and "#2b4ae8" in css.lower()
 
     # landing showcase & portal assets (strict CSP: no inline style/script or external CDN)
     for route in ("/welcome", "/landing"):

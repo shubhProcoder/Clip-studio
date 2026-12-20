@@ -1,7 +1,8 @@
-/* Clip Studio Tokens
-   Hero Stage: Void Obsidian #050507 + Signal Cobalt #1A3DF5 / Violet #8B30FF Aperture
-   Below-the-Fold: 6-Point Mixed Atmospheric Mesh (#EDF5FD / #488CE8 / #7EB4F2 / #F27D65 / #F7B955 / #D7D8C5)
-   Typography: Geist Sans + Geist Mono */
+/* Clip Studio Design Tokens
+   Hero: Lighter Twilight Cobalt/Periwinkle Aperture + Obsidian Dashboard Frame
+   Body: 6-Point Mixed Atmospheric Mesh (Cerulean / Sky / Sand / Coral / Amber) + Frosted White Cards
+   Footer: Warm Alabaster #F5F0EB + Soft Peach Dome Glow #F3A683
+   Self-hosted Geist Sans (300–600) + Geist Mono (400–500). Zero external CDNs. */
 
 @font-face {
   font-family: "Geist";
@@ -52,8 +53,7 @@
 }
 
 :root {
-  /* ── Below-the-Fold: 6-Point Mixed Atmospheric Mesh & Glassmorphism ── */
-  --canvas: #EDF5FD;
+  /* ── Below-the-Fold: 6-Point Mixed Atmospheric Mesh ────────── */
   --mesh-base: #EDF5FD;
   --mesh-coral: #F27D65;
   --mesh-amber: #F7B955;
@@ -63,101 +63,74 @@
   --mesh-sand: #D7D8C5;
   --mesh-warm-glow: #FAF3E3;
 
-  --glass-bg: rgba(255, 255, 255, 0.86);
-  --glass-bg-strong: rgba(255, 255, 255, 0.92);
-  --glass-bg-soft: rgba(255, 255, 255, 0.62);
-  --glass-border: rgba(255, 255, 255, 0.65);
-
-  --surface-card: #FFFFFF;
-  --surface-well: rgba(241, 245, 249, 0.78);
-  --surface-tint: rgba(248, 250, 252, 0.84);
-  --border-card: rgba(15, 23, 42, 0.09);
-  --border-subtle: rgba(15, 23, 42, 0.06);
-  --border-dark: #232322;
-  --bevel-top: rgba(255, 255, 255, 0.92);
+  /* ── Frosted White Window Surfaces ─────────────────────────── */
+  --glass-bg: rgba(255, 255, 255, 0.87);
+  --glass-bg-strong: rgba(255, 255, 255, 0.94);
+  --glass-bg-soft: rgba(255, 255, 255, 0.64);
+  --glass-border: rgba(255, 255, 255, 0.78);
+  --surface: #FFFFFF;
+  --well: rgba(241, 245, 249, 0.84);
+  --border: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.16);
   --chrome-dot: rgba(15, 23, 42, 0.18);
 
-  /* ── Obsidian Hardware Viewport & Void Hero Stage (Preserved) ── */
-  --hero-void: #050507;
-  --hero-crosshair: #39404F;
-  --hero-telemetry: #7C879E;
-  --hero-outline: #2A3040;
-  --hero-nav-bg: rgba(12, 13, 18, 0.82);
-  --hero-nav-border: rgba(255, 255, 255, 0.12);
-  --hero-sub: rgba(255, 255, 255, 0.74);
-  --hero-btn-sec: rgba(255, 255, 255, 0.05);
-  --hero-btn-sec-bd: rgba(255, 255, 255, 0.16);
-  --rec-red: #FF3E1E;
-  --grad-cta: linear-gradient(135deg, #1A3DF5 0%, #8B30FF 100%);
+  /* ── Hero: Lighter Twilight Cobalt/Violet Atmospheric Stage ── */
+  --hero-bg: #171D33;
+  --hero-sub: rgba(235, 241, 255, 0.84);
+  --hero-muted: rgba(203, 213, 238, 0.72);
+  --hero-nav-bg: rgba(20, 25, 44, 0.72);
+  --hero-nav-border: rgba(255, 255, 255, 0.16);
 
-  --portal-cobalt: #1A3DF5;
-  --portal-violet: #8B30FF;
-  --portal-indigo: #182B9E;
-  --portal-lavender: #C6B4FF;
+  /* ── Dark Obsidian Hardware Monitor Frame ──────────────────── */
+  --monitor: #0C0D11;
+  --monitor-2: #141720;
+  --monitor-border: #262B3A;
+  --monitor-ink: #F2F0EC;
+  --monitor-muted: #9EA4B4;
 
-  --obs-900: #0C0D11;
-  --obs-800: #151822;
-  --obs-700: #1D212E;
-  --obs-600: #292F42;
-
-  /* ── Signal & Mesh Accents ──────────────────────────────────── */
+  /* ── Brand Accents (Cobalt → Violet + Vermilion REC) ───────── */
   --cobalt: #2B4AE8;
-  --cobalt-dark: #1E38BC;
-  --cobalt-50: rgba(43, 74, 232, 0.11);
-  --cobalt-20: rgba(43, 74, 232, 0.22);
-  --cobalt-glow: rgba(43, 74, 232, 0.16);
+  --cobalt-dark: #203AC4;
+  --violet: #6B44EE;
+  --grad-cta: linear-gradient(135deg, #2B4AE8 0%, #6B44EE 100%);
+  --cobalt-soft: rgba(43, 74, 232, 0.10);
+  --cobalt-line: rgba(43, 74, 232, 0.28);
 
-  --violet: #7B3FE4;
-  --violet-dark: #6329C7;
-  --violet-50: rgba(123, 63, 228, 0.11);
-  --violet-20: rgba(123, 63, 228, 0.22);
+  --rec: #EF442B;
+  --rec-soft: rgba(239, 68, 43, 0.11);
+  --rec-line: rgba(239, 68, 43, 0.30);
 
-  --emerald: #0E8F5B;
-  --emerald-50: rgba(14, 143, 91, 0.11);
-  --emerald-glow: rgba(14, 143, 91, 0.18);
+  --emerald: #0E7A4D;
+  --emerald-soft: rgba(14, 122, 77, 0.11);
+  --emerald-line: rgba(14, 122, 77, 0.28);
 
-  --amber: #D97706;
-  --amber-50: rgba(217, 119, 6, 0.11);
-  --accent-amber: #F59E2D;
-  --accent-amber-hover: #EAA238;
-  --accent-coral: #F27D65;
-
-  /* ── High-Contrast Text Inks (Deep Charcoal / Slate over Mesh) ─ */
+  /* ── High-Contrast Inks on Mesh & Frosted Cards ────────────── */
   --ink: #0F172A;
   --ink-2: #334155;
   --ink-3: #475569;
-  --ink-4: #64748B;
   --white: #FFFFFF;
 
-  /* ── Monitor Viewport Text ──────────────────────────────────── */
-  --mon-text: #ECEAE4;
-  --mon-text-2: #A8A49C;
-  --mon-text-3: #78756E;
-
-  /* ── Bottom Footer CTA: Warm Alabaster & Peach Dome Glow ────── */
+  /* ── Bottom Footer: Warm Alabaster & Peach Dome Glow ───────── */
   --footer-bg: #F5F0EB;
-  --footer-glow-core: rgba(243, 166, 131, 0.75);
+  --footer-glow-core: rgba(243, 166, 131, 0.76);
   --footer-glow-mid: rgba(247, 203, 180, 0.45);
   --footer-ink: #121212;
   --footer-ink-2: #4F4B47;
-  --footer-divider: #DDD6CE;
+  --footer-divider: rgba(18, 18, 18, 0.12);
 
-  /* ── Elevation Shadows ──────────────────────────────────────── */
-  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
-  --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.08), 0 2px 8px rgba(15, 23, 42, 0.04);
-  --shadow-lg: 0 24px 60px -12px rgba(15, 23, 42, 0.14), 0 4px 16px -4px rgba(15, 23, 42, 0.06);
-  --shadow-dock: 0 14px 36px -8px rgba(15, 23, 42, 0.18), 0 2px 6px rgba(15, 23, 42, 0.06);
+  /* ── Elevation & Geometry ──────────────────────────────────── */
+  --shadow-sm: 0 2px 6px rgba(20, 40, 80, 0.06);
+  --shadow-md: 0 14px 36px -10px rgba(20, 40, 80, 0.12), 0 2px 8px rgba(20, 40, 80, 0.05);
+  --shadow-lg: 0 28px 70px -16px rgba(15, 23, 42, 0.28), 0 6px 18px rgba(15, 23, 42, 0.10);
 
-  /* ── Layout & Typography Stacks ─────────────────────────────── */
-  --r-window: 22px;
-  --r-card: 20px;
+  --r-sm: 9px;
+  --r-md: 14px;
+  --r-lg: 20px;
   --r-pill: 999px;
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
 
   --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
-  --caustic-cobalt: rgba(43, 74, 232, 0.08);
-  --caustic-violet: rgba(123, 63, 228, 0.06);
+  --max-w: 1160px;
 }

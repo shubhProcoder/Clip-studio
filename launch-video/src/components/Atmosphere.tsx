@@ -1,7 +1,7 @@
 import React, { useId } from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { CameraMotionBlur } from "@remotion/motion-blur";
-import { COLORS, GRADIENTS } from "../theme";
+import { COLORS } from "../theme";
 import { FONTS } from "../fonts";
 import { sigLogoGlint } from "../signature";
 
@@ -16,94 +16,196 @@ function mulberry32(seed: number) {
   };
 }
 
+export type StageVariant = "hero" | "ingest" | "mesh" | "twilight" | "outro";
+
 /**
- * VolumetricSilkStage — Velvety violet-obsidian lighting rig (#06040C base)
- * with closest-side feathered violet/cobalt blooms and deterministic 2.5% grain
- * via SVG feTurbulence + seeded mulberry32 PRNG.
+ * VolumetricSilkStage — Nano Banana Luminous Twilight-Sky-Cerulean-Coral Lighting Rig.
+ * Matches all 5 styleframes with zero dead black voids and deterministic 2% grain.
  */
 export const VolumetricSilkStage: React.FC<{
+  variant?: StageVariant;
   driftSpeed?: number;
   parallaxX?: number;
   parallaxY?: number;
   centerGlowOpacity?: number;
-}> = ({ driftSpeed = 1, parallaxX = 0, parallaxY = 0, centerGlowOpacity = 0.28 }) => {
+}> = ({ variant = "hero", driftSpeed = 1, parallaxX = 0, parallaxY = 0 }) => {
   const frame = useCurrentFrame();
   const t = (frame * driftSpeed) / 2;
-
-  const drift1X = Math.sin(t / 46) * 70;
-  const drift1Y = Math.cos(t / 56) * 40;
-  const drift2X = Math.cos(t / 50) * 80;
-  const drift2Y = Math.sin(t / 42) * 45;
+  const dx1 = Math.sin(t / 46) * 48;
+  const dy1 = Math.cos(t / 56) * 30;
+  const dx2 = Math.cos(t / 50) * 54;
+  const dy2 = Math.sin(t / 42) * 34;
 
   const rng = mulberry32(1337 + Math.floor(frame / 2));
   const grainX = Math.floor(rng() * 220);
   const grainY = Math.floor(rng() * 220);
+  const noiseSvg = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='42'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)' opacity='0.55'/%3E%3C/svg%3E")`;
 
-  const noiseSvg = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='42'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)' opacity='0.65'/%3E%3C/svg%3E")`;
-
-  return (
-    <AbsoluteFill style={{ backgroundColor: COLORS.void, overflow: "hidden" }}>
-      {/* 1. Upper-Right Royal Violet Wash (#6D28D9 @ 45%, closest-side feathered) */}
-      <div
-        style={{
-          position: "absolute",
-          width: 1480,
-          height: 1480,
-          top: -380 + drift1Y + parallaxY * 0.25,
-          right: -260 + drift1X + parallaxX * 0.25,
-          background:
-            "radial-gradient(closest-side, rgba(109, 40, 217, 0.45) 0%, rgba(109, 40, 217, 0.18) 52%, transparent 100%)",
-          filter: "blur(48px)",
-          pointerEvents: "none",
-        }}
-      />
-
-      {/* 2. Lower-Left Cobalt-Indigo Counter-Wash (#2B4AE8 @ 32% + #5B21B6 @ 38%, closest-side) */}
-      <div
-        style={{
-          position: "absolute",
-          width: 1540,
-          height: 1380,
-          bottom: -440 + drift2Y - parallaxY * 0.2,
-          left: -300 + drift2X - parallaxX * 0.2,
-          background:
-            "radial-gradient(closest-side, rgba(91, 33, 182, 0.38) 0%, rgba(43, 74, 232, 0.32) 46%, transparent 100%)",
-          filter: "blur(52px)",
-          pointerEvents: "none",
-        }}
-      />
-
-      {/* 3. Diagonal Silk Wash Bridge + Camera-Reactive Center Specular Glow */}
-      <div
-        style={{
-          position: "absolute",
-          width: 2200,
-          height: 680,
-          top: 190 + parallaxY * 0.35,
-          left: -140 + parallaxX * 0.35,
-          transform: "rotate(-15deg)",
-          background: `radial-gradient(closest-side, rgba(168, 85, 247, ${centerGlowOpacity}) 0%, rgba(109, 40, 217, 0.16) 48%, transparent 100%)`,
-          filter: "blur(32px)",
-          pointerEvents: "none",
-        }}
-      />
-
-      {/* Soft peripheral vignette keeping edges deep velvety void */}
+  if (variant === "mesh") {
+    return (
       <AbsoluteFill
         style={{
-          background:
-            "radial-gradient(closest-side at 50% 50%, transparent 48%, rgba(6, 4, 12, 0.68) 100%)",
+          backgroundColor: COLORS.meshBase,
+          backgroundImage:
+            "radial-gradient(at 92% 10%, #F27D65 0px, transparent 56%), radial-gradient(at 88% 88%, #F7B955 0px, transparent 55%), radial-gradient(at 10% 88%, #488CE8 0px, transparent 58%), radial-gradient(at 12% 12%, #7EB4F2 0px, transparent 52%), radial-gradient(at 38% 18%, #F2F7FE 0px, transparent 48%), radial-gradient(at 52% 92%, #D7D8C5 0px, transparent 48%)",
+          overflow: "hidden",
+        }}
+      >
+        <div
+          style={{
+            position: "absolute",
+            width: 1100,
+            height: 900,
+            top: -220 + dy1 + parallaxY * 0.2,
+            right: -200 + dx1 + parallaxX * 0.2,
+            background: "radial-gradient(closest-side, rgba(242, 125, 101, 0.36) 0%, transparent 100%)",
+            pointerEvents: "none",
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            width: 1100,
+            height: 900,
+            bottom: -240 + dy2 - parallaxY * 0.2,
+            left: -200 + dx2 - parallaxX * 0.2,
+            background: "radial-gradient(closest-side, rgba(72, 140, 232, 0.34) 0%, transparent 100%)",
+            pointerEvents: "none",
+          }}
+        />
+        <AbsoluteFill
+          style={{
+            backgroundImage: noiseSvg,
+            backgroundSize: "220px 220px",
+            backgroundPosition: `${grainX}px ${grainY}px`,
+            opacity: 0.02,
+            mixBlendMode: "overlay",
+            pointerEvents: "none",
+          }}
+        />
+      </AbsoluteFill>
+    );
+  }
+
+  if (variant === "outro") {
+    return (
+      <AbsoluteFill
+        style={{
+          backgroundColor: "#EDF5FD",
+          backgroundImage:
+            "radial-gradient(ellipse 68% 60% at 8% 12%, #7EB4F2 0px, transparent 62%), radial-gradient(ellipse 60% 58% at 50% 8%, #4C6EC8 0px, transparent 58%), radial-gradient(ellipse 64% 62% at 96% 18%, #F27D65 0px, transparent 62%), radial-gradient(ellipse 60% 56% at 88% 92%, #F7B955 0px, transparent 60%), linear-gradient(180deg, #91B8F0 0%, #E7EEF9 58%, #F8F3ED 100%)",
+          overflow: "hidden",
+        }}
+      >
+        <div
+          style={{
+            position: "absolute",
+            width: 1200,
+            height: 1000,
+            top: -180 + dy1,
+            right: -180 + dx1,
+            background: "radial-gradient(closest-side, rgba(242, 125, 101, 0.26) 0%, transparent 100%)",
+            pointerEvents: "none",
+          }}
+        />
+        <AbsoluteFill
+          style={{
+            backgroundImage: noiseSvg,
+            backgroundSize: "220px 220px",
+            backgroundPosition: `${grainX}px ${grainY}px`,
+            opacity: 0.02,
+            mixBlendMode: "overlay",
+            pointerEvents: "none",
+          }}
+        />
+      </AbsoluteFill>
+    );
+  }
+
+  if (variant === "ingest") {
+    return (
+      <AbsoluteFill
+        style={{
+          backgroundColor: "#3D5593",
+          backgroundImage:
+            "radial-gradient(ellipse 70% 62% at 14% 16%, #B5CEF2 0px, transparent 60%), radial-gradient(ellipse 62% 56% at 86% 12%, #2D4273 0px, transparent 64%), radial-gradient(ellipse 56% 52% at 92% 94%, #F27D65 0px, transparent 64%), linear-gradient(145deg, #6E91D6 0%, #3E5390 50%, #584D8C 100%)",
+          overflow: "hidden",
+        }}
+      >
+        <div
+          style={{
+            position: "absolute",
+            width: 1180,
+            height: 980,
+            top: -200 + dy1 + parallaxY * 0.25,
+            left: -240 + dx1 + parallaxX * 0.25,
+            background: "radial-gradient(closest-side, rgba(181, 206, 242, 0.34) 0%, transparent 100%)",
+            pointerEvents: "none",
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            width: 1080,
+            height: 920,
+            bottom: -240 + dy2 - parallaxY * 0.2,
+            right: -200 + dx2 - parallaxX * 0.2,
+            background: "radial-gradient(closest-side, rgba(242, 125, 101, 0.42) 0%, transparent 100%)",
+            pointerEvents: "none",
+          }}
+        />
+        <AbsoluteFill
+          style={{
+            backgroundImage: noiseSvg,
+            backgroundSize: "220px 220px",
+            backgroundPosition: `${grainX}px ${grainY}px`,
+            opacity: 0.022,
+            mixBlendMode: "overlay",
+            pointerEvents: "none",
+          }}
+        />
+      </AbsoluteFill>
+    );
+  }
+
+  // Default "hero" / "twilight" — Exact Nano Banana hero atmosphere
+  return (
+    <AbsoluteFill
+      style={{
+        backgroundColor: "#4264B6",
+        backgroundImage:
+          "radial-gradient(ellipse 68% 58% at 10% 14%, #2B4075 0%, transparent 66%), radial-gradient(ellipse 58% 50% at 90% 14%, #4C75C9 0%, transparent 64%), radial-gradient(ellipse 58% 48% at 92% 96%, #F27D65 0%, transparent 66%), radial-gradient(ellipse 60% 48% at 10% 96%, #7EB4F2 0%, transparent 68%), linear-gradient(180deg, #2D4273 0%, #557AD4 54%, #B5CEF2 100%)",
+        overflow: "hidden",
+      }}
+    >
+      <div
+        style={{
+          position: "absolute",
+          width: 1200,
+          height: 1100,
+          top: -260 + dy1 + parallaxY * 0.22,
+          right: -220 + dx1 + parallaxX * 0.22,
+          background: "radial-gradient(closest-side, rgba(123, 92, 255, 0.34) 0%, transparent 100%)",
           pointerEvents: "none",
         }}
       />
-
-      {/* Deterministic 2.5% Monochrome Film Grain preventing H.264 color banding */}
+      <div
+        style={{
+          position: "absolute",
+          width: 1180,
+          height: 980,
+          bottom: -240 + dy2 - parallaxY * 0.2,
+          right: -140 + dx2 - parallaxX * 0.2,
+          background: "radial-gradient(closest-side, rgba(242, 125, 101, 0.36) 0%, transparent 100%)",
+          pointerEvents: "none",
+        }}
+      />
       <AbsoluteFill
         style={{
           backgroundImage: noiseSvg,
           backgroundSize: "220px 220px",
           backgroundPosition: `${grainX}px ${grainY}px`,
-          opacity: 0.025,
+          opacity: 0.022,
           mixBlendMode: "overlay",
           pointerEvents: "none",
         }}
@@ -114,9 +216,7 @@ export const VolumetricSilkStage: React.FC<{
 
 /**
  * BorderLightBeam — 3-Pass Additive Light Beam (mix-blend-mode: plus-lighter)
- * 1) 44px #9333EA atmospheric spill
- * 2) 10px #E879F9 hot magenta-violet flare
- * 3) 2.2px #FFF7ED warm-white core filament
+ * Matches Frame 1's incandescent white -> orchid violet -> electric cobalt bevel filament.
  */
 export const BorderLightBeam: React.FC<{
   width: number;
@@ -141,7 +241,7 @@ export const BorderLightBeam: React.FC<{
     `L ${w - 2} ${h - r}`,
     `A ${r - 2} ${r - 2} 0 0 1 ${w - r} ${h - 2}`,
     `L ${r} ${h - 2}`,
-    `A ${r - 2} ${r - 2} 0 0 1 2 ${h - r}`,
+    `A ${r - 2} ${r - 2} 0 0 1 ${2} ${h - r}`,
     `L 2 ${r}`,
     `A ${r - 2} ${r - 2} 0 0 1 ${r} 2`,
     "Z",
@@ -166,19 +266,19 @@ export const BorderLightBeam: React.FC<{
       <defs>
         <linearGradient id={spillGradId} x1="0%" y1="0%" x2="100%" y2="0%">
           <stop offset="0%" stopColor={COLORS.cobalt} stopOpacity="0" />
-          <stop offset="45%" stopColor={COLORS.beamSpill} stopOpacity="0.85" />
-          <stop offset="100%" stopColor={COLORS.beamFlare} stopOpacity="0.9" />
+          <stop offset="45%" stopColor={COLORS.beamSpill} stopOpacity="0.88" />
+          <stop offset="100%" stopColor={COLORS.beamFlare} stopOpacity="0.92" />
         </linearGradient>
         <linearGradient id={flareGradId} x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor={COLORS.violet} stopOpacity="0.1" />
+          <stop offset="0%" stopColor={COLORS.cobalt} stopOpacity="0.18" />
           <stop offset="50%" stopColor={COLORS.beamFlare} stopOpacity="0.95" />
           <stop offset="100%" stopColor={COLORS.beamCore} stopOpacity="1" />
         </linearGradient>
         <filter id={spillBlurId} x="-40%" y="-40%" width="180%" height="180%">
-          <feGaussianBlur stdDeviation="22" />
+          <feGaussianBlur stdDeviation="20" />
         </filter>
         <filter id={flareBlurId} x="-25%" y="-25%" width="150%" height="150%">
-          <feGaussianBlur stdDeviation="6" />
+          <feGaussianBlur stdDeviation="5.5" />
         </filter>
       </defs>
 
@@ -186,49 +286,44 @@ export const BorderLightBeam: React.FC<{
         d={d}
         fill="none"
         stroke={`url(#${spillGradId})`}
-        strokeWidth={44}
+        strokeWidth={40}
         strokeLinecap="round"
         strokeDasharray={`${beamLength * 1.15} ${perim}`}
         strokeDashoffset={offset}
         filter={`url(#${spillBlurId})`}
-        opacity={0.65}
+        opacity={0.62}
       />
-
       <path
         d={d}
         fill="none"
         stroke={`url(#${flareGradId})`}
-        strokeWidth={10}
+        strokeWidth={9}
         strokeLinecap="round"
         strokeDasharray={`${beamLength} ${perim}`}
         strokeDashoffset={offset}
         filter={`url(#${flareBlurId})`}
-        opacity={0.9}
+        opacity={0.92}
       />
-
       <path
         d={d}
         fill="none"
         stroke={COLORS.beamCore}
-        strokeWidth={2.2}
+        strokeWidth={2.4}
         strokeLinecap="round"
-        strokeDasharray={`${beamLength * 0.72} ${perim}`}
+        strokeDasharray={`${beamLength * 0.7} ${perim}`}
         strokeDashoffset={offset - beamLength * 0.14}
       />
     </svg>
   );
 };
 
-/** CameraMotionBlur (shutterAngle=180, samples=6) wrapping AbsoluteFill when active. */
 export const ConditionalWhipBlur: React.FC<{
   active: boolean;
   shutterAngle?: number;
   samples?: number;
   children: React.ReactNode;
 }> = ({ active, shutterAngle = 180, samples = 6, children }) => {
-  if (!active) {
-    return <AbsoluteFill>{children}</AbsoluteFill>;
-  }
+  if (!active) return <AbsoluteFill>{children}</AbsoluteFill>;
   return (
     <CameraMotionBlur shutterAngle={shutterAngle} samples={samples}>
       <AbsoluteFill>{children}</AbsoluteFill>
@@ -236,7 +331,6 @@ export const ConditionalWhipBlur: React.FC<{
   );
 };
 
-/** Method B Directional SVG Blur — returns filter: undefined when sigma <= 0. */
 export const DirectionalBlurSvg: React.FC<{
   sigmaX?: number;
   sigmaY?: number;
@@ -250,19 +344,9 @@ export const DirectionalBlurSvg: React.FC<{
   const filterId = `dirBlur-${uid}`;
 
   return (
-    <div
-      style={{
-        ...style,
-        filter: active ? `url(#${filterId})` : undefined,
-      }}
-    >
+    <div style={{ ...style, filter: active ? `url(#${filterId})` : undefined }}>
       {active && (
-        <svg
-          width={0}
-          height={0}
-          aria-hidden="true"
-          style={{ position: "absolute", width: 0, height: 0, pointerEvents: "none" }}
-        >
+        <svg width={0} height={0} aria-hidden="true" style={{ position: "absolute", width: 0, height: 0 }}>
           <defs>
             <filter id={filterId} x="-35%" y="-35%" width="170%" height="170%">
               <feGaussianBlur in="SourceGraphic" stdDeviation={`${sx} ${sy}`} />
@@ -275,82 +359,111 @@ export const DirectionalBlurSvg: React.FC<{
   );
 };
 
-/** Clip Studio Vector Emblem + 21.9 Logo Glint (dual -20deg bands strictly masked to mark SVG alpha, unmounted after glint). */
+/**
+ * ClipStudioMark — Exact vectorized uploaded icon matching Frame 4's beveled 3D mark:
+ * matte obsidian tile (#0D0E11), bold white rounded C, cobalt-violet 9:16 pill,
+ * centered white bar, vermilion REC dot (#EF442B), and diagonal -20° specular glint.
+ */
 export const ClipStudioMark: React.FC<{
   size?: number;
   glintStart?: number;
-}> = ({ size = 74, glintStart }) => {
+  stacked?: boolean;
+  darkText?: boolean;
+}> = ({ size = 84, glintStart, stacked = false, darkText = false }) => {
   const frame = useCurrentFrame();
   const uid = useId().replace(/:/g, "");
-  const maskId = `markAlphaMask-${uid}`;
-  const bandGrad1Id = `markGlint1-${uid}`;
-  const bandGrad2Id = `markGlint2-${uid}`;
+  const maskId = `markAlpha-${uid}`;
+  const pillGradId = `markPill-${uid}`;
+  const band1Id = `markGlint1-${uid}`;
+  const band2Id = `markGlint2-${uid}`;
 
   const glint =
     typeof glintStart === "number"
       ? sigLogoGlint(frame, glintStart)
       : { active: false, sweep1: -140, sweep2: -140, angleDeg: -20 };
 
-  const iconSize = Math.round(size * 0.54);
-  const sweep1ViewX = ((glint.sweep1 + 140) / 380) * 68 - 20;
-  const sweep2ViewX = ((glint.sweep2 + 140) / 380) * 68 - 20;
+  const sweep1X = ((glint.sweep1 + 140) / 380) * 90 - 20;
+  const sweep2X = ((glint.sweep2 + 140) / 380) * 90 - 20;
 
   return (
-    <div style={{ display: "inline-flex", alignItems: "center", gap: 20 }}>
+    <div
+      style={{
+        display: "inline-flex",
+        flexDirection: stacked ? "column" : "row",
+        alignItems: "center",
+        gap: stacked ? 20 : 22,
+      }}
+    >
       <div
         style={{
           width: size,
           height: size,
-          borderRadius: Math.round(size * 0.26),
-          background: GRADIENTS.cobaltViolet,
+          borderRadius: Math.round(size * 0.24),
+          background: "linear-gradient(145deg, #252732 0%, #0D0E11 58%, #07080B 100%)",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
           position: "relative",
-          border: `1px solid ${COLORS.hairlineBright}`,
-          boxShadow: "0 14px 40px rgba(109, 40, 217, 0.55)",
+          border: "1.5px solid rgba(255, 255, 255, 0.22)",
+          boxShadow:
+            "0 24px 60px -10px rgba(15, 23, 52, 0.44), 0 8px 20px rgba(15, 23, 52, 0.22), inset 0 2px 2px rgba(255, 255, 255, 0.28)",
+          overflow: "hidden",
         }}
       >
-        <svg width={iconSize} height={iconSize} viewBox="0 0 36 36" fill="none">
-          {glint.active && (
-            <defs>
-              <mask id={maskId}>
-                <path d="M8 7L29 18L8 29V21.5L17.5 18L8 14.5V7Z" fill="#FFFFFF" />
-                <circle cx="28" cy="9" r="3.4" fill="#FFFFFF" />
-              </mask>
-              <linearGradient id={bandGrad1Id} x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0" />
-                <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.88" />
-                <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
-              </linearGradient>
-              <linearGradient id={bandGrad2Id} x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor={COLORS.orchid} stopOpacity="0" />
-                <stop offset="50%" stopColor={COLORS.orchid} stopOpacity="0.85" />
-                <stop offset="100%" stopColor={COLORS.orchid} stopOpacity="0" />
-              </linearGradient>
-            </defs>
-          )}
+        <svg width={size} height={size} viewBox="0 0 64 64" fill="none">
+          <defs>
+            <linearGradient id={pillGradId} x1="0" y1="0" x2="0.4" y2="1">
+              <stop offset="0%" stopColor={COLORS.cobalt} />
+              <stop offset="100%" stopColor={COLORS.royalViolet} />
+            </linearGradient>
+            {glint.active && (
+              <>
+                <mask id={maskId}>
+                  <rect x="0" y="0" width="64" height="64" rx="14" fill="#FFFFFF" />
+                </mask>
+                <linearGradient id={band1Id} x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0" />
+                  <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.42" />
+                  <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+                </linearGradient>
+                <linearGradient id={band2Id} x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor={COLORS.skyLight} stopOpacity="0" />
+                  <stop offset="50%" stopColor={COLORS.skyLight} stopOpacity="0.32" />
+                  <stop offset="100%" stopColor={COLORS.skyLight} stopOpacity="0" />
+                </linearGradient>
+              </>
+            )}
+          </defs>
 
-          <path d="M8 7L29 18L8 29V21.5L17.5 18L8 14.5V7Z" fill="#FFFFFF" />
-          <circle cx="28" cy="9" r="3.4" fill={COLORS.vermilion} />
+          <path
+            d="M40.5 16H24a8.5 8.5 0 0 0-8.5 8.5v15A8.5 8.5 0 0 0 24 48h16.5"
+            fill="none"
+            stroke="#FFFFFF"
+            strokeWidth="6.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <rect x="29" y="21.5" width="13.5" height="21" rx="4.2" fill={`url(#${pillGradId})`} />
+          <line x1="35.75" y1="26.5" x2="35.75" y2="37.5" stroke="#FFFFFF" strokeWidth="2.6" strokeLinecap="round" />
+          <circle cx="48.5" cy="17.5" r="4.1" fill={COLORS.vermilion} />
 
           {glint.active && (
             <g mask={`url(#${maskId})`}>
               <rect
-                x={sweep1ViewX}
-                y={-12}
-                width={10}
-                height={60}
-                fill={`url(#${bandGrad1Id})`}
-                transform={`rotate(${glint.angleDeg} 18 18)`}
+                x={sweep1X}
+                y={-18}
+                width={16}
+                height={100}
+                fill={`url(#${band1Id})`}
+                transform={`rotate(${glint.angleDeg} 32 32)`}
               />
               <rect
-                x={sweep2ViewX}
-                y={-12}
-                width={5.5}
-                height={60}
-                fill={`url(#${bandGrad2Id})`}
-                transform={`rotate(${glint.angleDeg} 18 18)`}
+                x={sweep2X}
+                y={-18}
+                width={8}
+                height={100}
+                fill={`url(#${band2Id})`}
+                transform={`rotate(${glint.angleDeg} 32 32)`}
               />
             </g>
           )}
@@ -360,10 +473,10 @@ export const ClipStudioMark: React.FC<{
       <span
         style={{
           fontFamily: FONTS.display,
-          fontSize: Math.round(size * 0.58),
-          fontWeight: 800,
-          letterSpacing: "-0.03em",
-          color: COLORS.white,
+          fontSize: stacked ? Math.round(size * 0.44) : Math.round(size * 0.56),
+          fontWeight: 700,
+          letterSpacing: "-0.035em",
+          color: darkText ? COLORS.inkDark : COLORS.white,
         }}
       >
         Clip Studio

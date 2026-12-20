@@ -79,7 +79,9 @@ STATIC_TYPES = {
     "media/monitor.mp4": "video/mp4",
     "media/monitor-vertical.mp4": "video/mp4",
     "media/monitor-poster.jpg": "image/jpeg",
+    "logo.svg": "image/svg+xml",
     "logo.png": "image/png",
+    "og_card.png": "image/png",
     "studio_preview.png": "image/png",
     "styles_gallery.jpg": "image/jpeg",
 }
@@ -733,7 +735,8 @@ class Handler(BaseHTTPRequestHandler):
             if (media_dir / name).is_file()
         ]
         page = (STATIC_DIR / "landing.html").read_text(encoding="utf-8")
-        page = page.replace("{{MEDIA}}", ",".join(avail) if avail else "none").replace("{{STUDIO}}", "local")
+        page = page.replace('data-studio="static"', 'data-studio="local"')
+        page = page.replace('data-media="none"', f'data-media="{",".join(avail) if avail else "none"}"')
         self._send(200, page.encode("utf-8"), "text/html; charset=utf-8", {"Cache-Control": "no-store"})
 
     def _static(self, name: str):

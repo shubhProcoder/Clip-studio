@@ -1,51 +1,51 @@
-/* StreamClipper dashboard design system. Both themes are CSS variables only; spacing on a 4 px scale. */
+/* Clip Studio dashboard design system. Warm broadcast stone + Signal Cobalt accent; spacing on a 4 px scale. */
 :root, [data-theme="light"] {
-  --bg: #fafafa;
+  --bg: #f4f2ee;
   --surface-1: #ffffff;
-  --surface-2: #f4f4f5;
-  --surface-3: #e4e4e7;
-  --border: #e4e4e7;
-  --border-strong: #d4d4d8;
-  --text: #09090b;
-  --text-2: #52525b;
-  --text-3: #71717a;
-  --accent: #7c3aed;
-  --accent-hover: #6d28d9;
-  --accent-text: #6d28d9;
-  --accent-soft: #f3effe;
-  --accent-line: #c4b5fd;
+  --surface-2: #ece9e2;
+  --surface-3: #e3dfd6;
+  --border: #dfdbd2;
+  --border-strong: #ccc6b9;
+  --text: #111110;
+  --text-2: #4c4944;
+  --text-3: #66625b;
+  --accent: #2b4ae8;
+  --accent-hover: #203ac4;
+  --accent-text: #203ac4;
+  --accent-soft: #eef1fd;
+  --accent-line: #b4c1fa;
   --on-accent: #ffffff;
-  --success: #166534;
-  --success-soft: #dcfce7;
+  --success: #0e7a4d;
+  --success-soft: #e3f5ec;
   --warn: #92400e;
   --warn-soft: #fef3c7;
-  --danger: #b91c1c;
-  --danger-soft: #fee2e2;
-  --frame: #0b0b0e;
-  --overlay: rgba(9, 9, 11, .45);
-  --shadow-1: 0 1px 2px rgba(16, 24, 40, .06), 0 1px 3px rgba(16, 24, 40, .04);
-  --shadow-2: 0 12px 32px rgba(16, 24, 40, .14), 0 2px 6px rgba(16, 24, 40, .06);
-  --hero-glow: rgba(124, 58, 237, .10);
+  --danger: #c8331b;
+  --danger-soft: #fde8e4;
+  --frame: #0c0d11;
+  --overlay: rgba(17, 17, 16, .45);
+  --shadow-1: 0 1px 2px rgba(17, 17, 16, .06), 0 1px 3px rgba(17, 17, 16, .04);
+  --shadow-2: 0 12px 32px rgba(17, 17, 16, .14), 0 2px 6px rgba(17, 17, 16, .06);
+  --hero-glow: rgba(43, 74, 232, .08);
   color-scheme: light;
 }
 [data-theme="dark"] {
-  --bg: #09090b;
-  --surface-1: #111113;
-  --surface-2: #18181b;
-  --surface-3: #232327;
-  --border: #27272a;
-  --border-strong: #3f3f46;
-  --text: #fafafa;
-  --text-2: #a1a1aa;
-  --text-3: #8b8b94;
-  --accent: #8b5cf6;
-  --accent-hover: #7c3aed;
-  --accent-text: #b69cfb;
-  --accent-soft: rgba(139, 92, 246, .14);
-  --accent-line: #5b3fa8;
+  --bg: #0c0d11;
+  --surface-1: #14161d;
+  --surface-2: #1c1f28;
+  --surface-3: #252834;
+  --border: #252834;
+  --border-strong: #373c4d;
+  --text: #f2f0ec;
+  --text-2: #a5a29b;
+  --text-3: #8a8780;
+  --accent: #5270ff;
+  --accent-hover: #3b5bf5;
+  --accent-text: #93a8fa;
+  --accent-soft: rgba(82, 112, 255, .14);
+  --accent-line: #3148b3;
   --on-accent: #ffffff;
-  --success: #4ade80;
-  --success-soft: rgba(34, 197, 94, .14);
+  --success: #34d399;
+  --success-soft: rgba(52, 211, 153, .14);
   --warn: #fbbf24;
   --warn-soft: rgba(245, 158, 11, .14);
   --danger: #f87171;
@@ -54,7 +54,7 @@
   --overlay: rgba(0, 0, 0, .6);
   --shadow-1: 0 1px 2px rgba(0, 0, 0, .5);
   --shadow-2: 0 16px 40px rgba(0, 0, 0, .55), 0 2px 8px rgba(0, 0, 0, .4);
-  --hero-glow: rgba(139, 92, 246, .16);
+  --hero-glow: rgba(82, 112, 255, .14);
   color-scheme: dark;
 }
 :root {
@@ -64,7 +64,7 @@
   --font: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
   --side-w: 232px;
-  --grad: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 50%, #6d28d9 100%);
+  --grad: linear-gradient(135deg, #2b4ae8 0%, #6b44ee 100%);
   /* names used by the editor styles */
   --panel: var(--surface-1); --panel-2: var(--surface-2); --muted: var(--text-2); --accent-fg: var(--accent-text);
   --ok: var(--success); --ok-soft: var(--success-soft); --bad: var(--danger); --bad-soft: var(--danger-soft);

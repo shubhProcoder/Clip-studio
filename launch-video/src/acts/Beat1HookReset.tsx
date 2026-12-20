@@ -1,280 +1,224 @@
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
-import { COLORS, F, GRADIENTS, SHADOWS } from "../theme";
+import { COLORS, GRADIENTS, SHADOWS } from "../theme";
 import { FONTS } from "../fonts";
 import { clampInterp, EASE, tween } from "../motion";
 import { sigSwitchOn, sigTaglineWord } from "../signature";
 import { ConditionalWhipBlur, VolumetricSilkStage } from "../components/Atmosphere";
 
-const TAGLINE_WORDS = ["4-hour", "VODs.", "Zero", "scrubbing"] as const;
+const TAGLINE_LINE1 = ["Long", "streams", "in."] as const;
+const TAGLINE_LINE2 = ["Editable", "clips", "out"] as const;
 
-const CAPSULE_SPECS = [
-  { width: 1180, height: 460, radius: 230, background: GRADIENTS.capsule1, shadow: SHADOWS.capsuleDrop },
-  { width: 940, height: 344, radius: 172, background: GRADIENTS.capsule2, shadow: SHADOWS.capsuleDrop },
-  {
-    width: 740,
-    height: 248,
-    radius: 124,
-    background: `linear-gradient(135deg, #581C87 0%, ${COLORS.capsuleCore} 60%, #1E0538 100%)`,
-    shadow: "0 18px 44px rgba(10, 4, 24, 0.58), inset 0 1.5px 1px rgba(255,255,255,0.28)",
-  },
-] as const;
+const WAVE_BAR_COUNT = 128;
 
 export const Beat1HookReset: React.FC = () => {
-  const frame = useCurrentFrame(); // Global f0..f269 (60fps, 0.0s..4.5s)
+  const frame = useCurrentFrame(); // Global f0..f269 @ 60fps
   const { fps } = useVideoConfig();
 
-  // Decoupled capsule expansion already active at frame 0 (scale/translate 100% expoOut, opacity 55% quartOut)
-  const capDuration = F(32); // 64f
-  const capOpacityDuration = Math.round(capDuration * 0.55); // 35f (55%)
-  const capMotion = CAPSULE_SPECS.map((_, idx) => {
-    const start = -18 + idx * F(3);
-    const scaleP = tween(frame, start, capDuration, 0, 1, EASE.expoOut);
-    const opP = tween(frame, start, capOpacityDuration, 0, 1, EASE.quartOut);
-    return {
-      scale: 0.72 + scaleP * 0.28,
-      translateY: (1 - scaleP) * 34,
-      opacity: opP,
-    };
+  // Giant kinetic CLIP STUDIO waveform wordmark drifting on frame 0 (matches Hero Mockup)
+  const wordScale = clampInterp(frame, [0, 210], [0.98, 1.035], EASE.expoOut);
+  const wordFadeOut = 1 - tween(frame, 210, 38, 0, 1, EASE.cubicInOut);
+  const phase = frame * 0.045;
+
+  // 21.4 Tagline Build: "Long streams in. Editable clips out."
+  const words = [0, 1, 2, 3, 4, 5].map((i) =>
+    sigTaglineWord(frame, fps, 4, i, i === 5, 3)
+  );
+  const taglineExitP = tween(frame, 152, 20, 0, 1, EASE.cubicIn);
+  const taglineOpacity = 1 - taglineExitP;
+
+  // 21.1 Switch On ignition at F(92)=184 ("Auto-clip on")
+  const sw = sigSwitchOn(frame, fps, 184);
+  const promptFadeOut = 1 - tween(frame, 224, 20, 0, 1, EASE.cubicIn);
+  const nowEnterP = tween(frame, 168, 18, 0, 1, EASE.expoOut);
+  const nowOpP = tween(frame, 168, 10, 0, 1, EASE.quartOut);
+
+  // Match Cut expanding smoked-glass card into Beat 2
+  const matchP = tween(frame, 214, 42, 0, 1, EASE.expoInOut);
+  const beatExitOpacity = 1 - tween(frame, 248, 22, 0, 1, EASE.cubicInOut);
+  const isWhipActive = frame >= 218 && frame <= 250;
+
+  // Build deterministic wave bars & dual liquid crests inside giant CLIP STUDIO backdrop
+  const wavePoints = Array.from({ length: WAVE_BAR_COUNT }, (_, i) => {
+    const u = i / (WAVE_BAR_COUNT - 1);
+    const x = u * 1920;
+    const env = 0.22 + 0.78 * Math.pow(Math.sin(u * Math.PI), 0.75);
+    const burst = 0.45 + 0.55 * Math.abs(Math.sin(u * 9.5 - phase * 0.9));
+    const amp = (24 + 148 * Math.abs(Math.sin(i * 0.43 + phase * 1.35)) * burst) * env;
+    return { x, amp, bright: i % 3 === 0 };
   });
 
-  const capBreath = Math.sin(frame / 28) * 0.014;
-  const globalCapExpand = clampInterp(frame, [0, 174], [0.97, 1.04], EASE.expoOut);
+  const lowerSilkPath =
+    Array.from({ length: 64 }, (_, i) => {
+      const u = i / 63;
+      const x = u * 1920;
+      const y =
+        348 +
+        Math.sin(u * 9.5 + phase * 1.1) * 64 +
+        Math.cos(u * 17 - phase * 0.8) * 28;
+      return `${i === 0 ? "M" : "L"} ${x.toFixed(1)} ${y.toFixed(1)}`;
+    }).join(" ") + " L 1920 600 L 0 600 Z";
 
-  // Outer & mid capsules peel outward cleanly before the Match Cut
-  const outerPeelP = tween(frame, 168, 42, 0, 1, EASE.cubicIn);
-  const outerOpacity = 1 - outerPeelP;
-  const outerScaleBoost = 1 + outerPeelP * 0.22;
-
-  // Orbiting medallions (decoupled entrance + continuous orbit on frame 0)
-  const orbitAngle = clampInterp(frame, [0, 174], [-0.42, 0.36], EASE.cubicInOut);
-  const medLeftX = -512 + Math.sin(orbitAngle) * 34;
-  const medLeftY = -168 - Math.cos(orbitAngle) * 16;
-  const medRightX = 512 - Math.sin(orbitAngle) * 34;
-  const medRightY = 168 + Math.cos(orbitAngle) * 16;
-
-  const medDur = F(26);
-  const medScaleP = tween(frame, -10, medDur, 0, 1, EASE.expoOut);
-  const medOpP = tween(frame, -10, Math.round(medDur * 0.55), 0, 1, EASE.quartOut);
-  const medOpacity = medOpP * outerOpacity;
-
-  // 21.4 Tagline Build: "4-hour VODs. Zero scrubbing." (4f@30fps stagger)
-  const taglineStart = 2;
-  const taglineWords = TAGLINE_WORDS.map((_, idx) =>
-    sigTaglineWord(frame, fps, taglineStart, idx, idx === 3, 4)
-  );
-  const taglineExitP = tween(frame, 152, 22, 0, 1, EASE.cubicIn);
-  const taglineOpacity = 1 - taglineExitP;
-  const taglineExitY = -taglineExitP * 24;
-
-  // "Now watch this." + 21.1 Switch On at F(92) = 184
-  const nowEnterP = tween(frame, 170, 18, 0, 1, EASE.expoOut);
-  const nowOpP = tween(frame, 170, 10, 0, 1, EASE.quartOut);
-  const sw = sigSwitchOn(frame, fps, 184);
-  const payload0 = sw.payloadProgress(0);
-  const payload1 = sw.payloadProgress(1);
-  const payload2 = sw.payloadProgress(2);
-
-  // Match Cut: dark inner capsule expands seamlessly into Beat 2's macro-zoomed card (2.05 * 1040x460)
-  const matchP = tween(frame, 214, 38, 0, 1, EASE.expoInOut);
-  const promptFadeOut = 1 - tween(frame, 224, 18, 0, 1, EASE.cubicIn);
-  const beatExitOpacity = 1 - tween(frame, 248, 22, 0, 1, EASE.cubicInOut);
-
-  const innerBaseW = CAPSULE_SPECS[2].width * (capMotion[2].scale * (globalCapExpand + capBreath));
-  const innerBaseH = CAPSULE_SPECS[2].height * (capMotion[2].scale * (globalCapExpand + capBreath));
-  const matchW = innerBaseW + (1040 * 2.05 - innerBaseW) * matchP;
-  const matchH = innerBaseH + (460 * 2.05 - innerBaseH) * matchP;
-  const matchRadius = 124 + (34 * 2.05 - 124) * matchP;
-
-  const isWhipActive = frame >= 218 && frame <= 250;
+  const tracePath = Array.from({ length: 64 }, (_, i) => {
+    const u = i / 63;
+    const x = u * 1920;
+    const y = 266 + Math.sin(u * 16 + phase * 1.5) * 44 * Math.sin(u * Math.PI);
+    return `${i === 0 ? "M" : "L"} ${x.toFixed(1)} ${y.toFixed(1)}`;
+  }).join(" ");
 
   return (
     <AbsoluteFill style={{ opacity: beatExitOpacity }}>
-      <VolumetricSilkStage
-        driftSpeed={1.15}
-        centerGlowOpacity={frame >= 170 ? 0.36 : 0.24}
-      />
+      <VolumetricSilkStage variant="hero" driftSpeed={1.2} />
 
       <ConditionalWhipBlur active={isWhipActive}>
-        <AbsoluteFill
-          style={{
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          {/* Outer & Mid Nested Capsules + Orbiting Medallions (peel out cleanly before Match Cut) */}
-          {outerOpacity > 0.005 && (
-            <div
-              style={{
-                position: "absolute",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                opacity: outerOpacity,
-                transform: `scale(${(globalCapExpand + capBreath) * outerScaleBoost})`,
-              }}
-            >
-              {/* Capsule 1 (Outer Lavender) */}
-              <div
-                style={{
-                  width: CAPSULE_SPECS[0].width,
-                  height: CAPSULE_SPECS[0].height,
-                  borderRadius: CAPSULE_SPECS[0].radius,
-                  background: CAPSULE_SPECS[0].background,
-                  boxShadow: CAPSULE_SPECS[0].shadow,
-                  opacity: capMotion[0].opacity,
-                  transform: `translateY(${capMotion[0].translateY}px) scale(${capMotion[0].scale})`,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                {/* Capsule 2 (Mid Plum) */}
-                <div
+        <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
+          {/* Giant Hero CLIP STUDIO Kinetic Waveform Wordmark (frame 0 in motion!) */}
+          <svg
+            width={1920}
+            height={600}
+            viewBox="0 0 1920 600"
+            style={{
+              position: "absolute",
+              opacity: wordFadeOut,
+              transform: `scale(${wordScale})`,
+              pointerEvents: "none",
+            }}
+          >
+            <defs>
+              <linearGradient id="b1WordGrad" x1="0%" y1="0%" x2="100%" y2="55%">
+                <stop offset="0%" stopColor="rgba(34, 58, 178, 0.78)" />
+                <stop offset="48%" stopColor="rgba(76, 56, 212, 0.76)" />
+                <stop offset="100%" stopColor="rgba(138, 92, 246, 0.76)" />
+              </linearGradient>
+              <linearGradient id="b1SilkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="rgba(64, 134, 255, 0.85)" />
+                <stop offset="52%" stopColor="rgba(123, 63, 228, 0.88)" />
+                <stop offset="100%" stopColor="rgba(192, 132, 252, 0.86)" />
+              </linearGradient>
+              <clipPath id="b1WordClip">
+                <text
+                  x={960}
+                  y={316}
+                  textAnchor="middle"
+                  dominantBaseline="middle"
                   style={{
-                    width: CAPSULE_SPECS[1].width,
-                    height: CAPSULE_SPECS[1].height,
-                    borderRadius: CAPSULE_SPECS[1].radius,
-                    background: CAPSULE_SPECS[1].background,
-                    boxShadow: CAPSULE_SPECS[1].shadow,
-                    opacity: capMotion[1].opacity,
-                    transform: `translateY(${capMotion[1].translateY}px) scale(${capMotion[1].scale})`,
+                    fontFamily: FONTS.display,
+                    fontSize: 278,
+                    fontWeight: 800,
+                    letterSpacing: "-0.055em",
                   }}
+                  transform="translate(0 -260) scale(1 1.85)"
+                >
+                  CLIP STUDIO
+                </text>
+              </clipPath>
+            </defs>
+
+            <text
+              x={960}
+              y={316}
+              textAnchor="middle"
+              dominantBaseline="middle"
+              fill="url(#b1WordGrad)"
+              stroke="rgba(255, 255, 255, 0.28)"
+              strokeWidth={2}
+              style={{
+                fontFamily: FONTS.display,
+                fontSize: 278,
+                fontWeight: 800,
+                letterSpacing: "-0.055em",
+              }}
+              transform="translate(0 -260) scale(1 1.85)"
+            >
+              CLIP STUDIO
+            </text>
+
+            <g clipPath="url(#b1WordClip)">
+              <path d={lowerSilkPath} fill="url(#b1SilkGrad)" opacity={0.78} />
+              {wavePoints.map((pt, i) => (
+                <rect
+                  key={i}
+                  x={pt.x - 2.5}
+                  y={266 - pt.amp * 0.6}
+                  width={pt.bright ? 4.2 : 2.8}
+                  height={pt.amp * 1.15}
+                  rx={1.5}
+                  fill={pt.bright ? "rgba(232, 240, 255, 0.82)" : "rgba(186, 210, 255, 0.45)"}
                 />
-              </div>
+              ))}
+              <path d={tracePath} fill="none" stroke="rgba(255,255,255,0.9)" strokeWidth={3} />
+            </g>
+          </svg>
 
-              {/* Orbiting Medallion 1 (Top-Left Rim: Waveform) */}
-              <div
-                style={{
-                  position: "absolute",
-                  transform: `translate(${medLeftX}px, ${medLeftY}px) scale(${0.76 + medScaleP * 0.24})`,
-                  opacity: medOpacity,
-                  width: 110,
-                  height: 110,
-                  borderRadius: "50%",
-                  background:
-                    "radial-gradient(circle at 30% 28%, rgba(44, 24, 84, 0.96) 0%, rgba(9, 5, 20, 0.96) 100%)",
-                  border: "1.5px solid rgba(255, 255, 255, 0.28)",
-                  boxShadow:
-                    "0 18px 42px rgba(6, 2, 16, 0.72), inset 0 1px 1px rgba(255,255,255,0.4)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <svg width={52} height={52} viewBox="0 0 48 48" fill="none">
-                  <rect x="6" y="18" width="5" height="12" rx="2.5" fill="#FFFFFF" />
-                  <rect x="14" y="10" width="5" height="28" rx="2.5" fill="#E9D5FF" />
-                  <rect x="22" y="6" width="5" height="36" rx="2.5" fill="#FFFFFF" />
-                  <rect x="30" y="14" width="5" height="20" rx="2.5" fill="#E9D5FF" />
-                  <rect x="38" y="19" width="5" height="10" rx="2.5" fill="#FFFFFF" />
-                </svg>
-              </div>
-
-              {/* Orbiting Medallion 2 (Bottom-Right Rim: Clip Blade) */}
-              <div
-                style={{
-                  position: "absolute",
-                  transform: `translate(${medRightX}px, ${medRightY}px) scale(${0.76 + medScaleP * 0.24})`,
-                  opacity: medOpacity,
-                  width: 110,
-                  height: 110,
-                  borderRadius: "50%",
-                  background:
-                    "radial-gradient(circle at 30% 28%, rgba(44, 24, 84, 0.96) 0%, rgba(9, 5, 20, 0.96) 100%)",
-                  border: "1.5px solid rgba(255, 255, 255, 0.28)",
-                  boxShadow:
-                    "0 18px 42px rgba(6, 2, 16, 0.72), inset 0 1px 1px rgba(255,255,255,0.4)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <svg width={48} height={48} viewBox="0 0 36 36" fill="none">
-                  <path d="M8 7L29 18L8 29V21.5L17.5 18L8 14.5V7Z" fill="#FFFFFF" />
-                  <circle cx="28" cy="9" r="3.4" fill={COLORS.beamFlare} />
-                </svg>
-              </div>
-            </div>
-          )}
-
-          {/* Capsule 3 (Dark Inner Capsule -> Expands via Match Cut directly into Beat 2's smoked-glass card) */}
+          {/* Soft atmospheric scrim keeping foreground white headline razor-sharp */}
           <div
             style={{
               position: "absolute",
-              width: matchW,
-              height: matchH,
-              borderRadius: matchRadius,
+              width: 1200,
+              height: 540,
               background:
-                matchP > 0.005
-                  ? `linear-gradient(${Math.round(135 + 20 * matchP)}deg, rgba(${Math.round(
-                      88 - 66 * matchP
-                    )}, ${Math.round(28 - 15 * matchP)}, ${Math.round(
-                      135 - 91 * matchP
-                    )}, ${(1 - 0.1 * matchP).toFixed(3)}) 0%, rgba(${Math.round(
-                      30 - 21 * matchP
-                    )}, ${Math.round(5)}, ${Math.round(56 - 36 * matchP)}, ${(
-                      1 -
-                      0.05 * matchP
-                    ).toFixed(3)}) 100%)`
-                  : CAPSULE_SPECS[2].background,
-              boxShadow:
-                payload2 > 0.01
-                  ? `0 24px 80px rgba(10, 4, 24, 0.75), 0 0 ${48 * payload2}px rgba(168, 85, 247, ${
-                      0.45 * (1 - matchP * 0.5)
-                    }), inset 0 1.5px 1px rgba(255,255,255,${0.28 * (1 - matchP)})`
-                  : CAPSULE_SPECS[2].shadow,
-              opacity: capMotion[2].opacity,
-              transform: `translate3d(${(240 * 2.05 * matchP).toFixed(1)}px, ${(
-                capMotion[2].translateY * (1 - matchP) +
-                56 * 2.05 * matchP
-              ).toFixed(1)}px, 0)`,
+                "radial-gradient(closest-side, rgba(29, 43, 83, 0.48) 0%, rgba(29, 43, 83, 0.14) 60%, transparent 100%)",
+              opacity: 1 - matchP,
+              pointerEvents: "none",
             }}
           />
 
-          {/* 21.4 Tagline Build: "4-hour VODs. Zero scrubbing." */}
+          {/* Match Cut Smoked-Glass Slab rising into Beat 2 */}
+          {matchP > 0.01 && (
+            <div
+              style={{
+                position: "absolute",
+                width: 680 + (1040 * 2.05 - 680) * matchP,
+                height: 220 + (460 * 2.05 - 220) * matchP,
+                borderRadius: 110 + (68 - 110) * matchP,
+                background: "linear-gradient(155deg, rgba(22, 24, 34, 0.94) 0%, rgba(12, 13, 17, 0.98) 100%)",
+                boxShadow: SHADOWS.obsidianCard,
+                border: `1.5px solid ${COLORS.hairlineBright}`,
+                opacity: clampInterp(matchP, [0, 0.25], [0, 1]),
+                transform: `translate3d(${(240 * 2.05 * matchP).toFixed(1)}px, ${(56 * 2.05 * matchP).toFixed(1)}px, 0)`,
+              }}
+            />
+          )}
+
+          {/* 21.4 Tagline Build: "Long streams in. Editable clips out." */}
           {taglineOpacity > 0.005 && (
             <h1
               style={{
                 position: "absolute",
                 margin: 0,
                 fontFamily: FONTS.display,
-                fontSize: 78,
+                fontSize: 98,
                 fontWeight: 700,
-                letterSpacing: "-0.035em",
-                lineHeight: 1.08,
+                letterSpacing: "-0.04em",
+                lineHeight: 1.04,
                 color: COLORS.white,
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "center",
-                gap: 8,
+                gap: 6,
                 opacity: taglineOpacity,
-                transform: `translateY(${taglineExitY}px)`,
-                textShadow: "0 6px 28px rgba(15, 5, 36, 0.85)",
+                transform: `translateY(${-taglineExitP * 24}px)`,
+                textShadow: "0 12px 42px rgba(15, 23, 52, 0.48)",
               }}
             >
-              <span style={{ display: "inline-flex", alignItems: "baseline", gap: 20 }}>
-                {TAGLINE_WORDS.slice(0, 2).map((word, idx) => {
-                  const w = taglineWords[idx];
-                  return (
-                    <span
-                      key={word}
-                      style={{
-                        display: "inline-block",
-                        opacity: w.opacity,
-                        transform: `translateY(${w.translateY}px) scale(${w.scale})`,
-                      }}
-                    >
-                      {word}
-                    </span>
-                  );
-                })}
+              <span style={{ display: "inline-flex", alignItems: "baseline", gap: 22 }}>
+                {TAGLINE_LINE1.map((word, idx) => (
+                  <span
+                    key={word}
+                    style={{
+                      display: "inline-block",
+                      opacity: words[idx].opacity,
+                      transform: `translateY(${words[idx].translateY}px) scale(${words[idx].scale})`,
+                    }}
+                  >
+                    {word}
+                  </span>
+                ))}
               </span>
-              <span style={{ display: "inline-flex", alignItems: "baseline", gap: 20 }}>
-                {TAGLINE_WORDS.slice(2).map((word, localIdx) => {
-                  const idx = localIdx + 2;
-                  const w = taglineWords[idx];
-                  const isKeyword = idx === 3;
+              <span style={{ display: "inline-flex", alignItems: "baseline", gap: 22 }}>
+                {TAGLINE_LINE2.map((word, li) => {
+                  const idx = li + 3;
+                  const w = words[idx];
                   return (
                     <span
                       key={word}
@@ -287,30 +231,30 @@ export const Beat1HookReset: React.FC = () => {
                       }}
                     >
                       <span>{word}</span>
-                      {isKeyword && (
+                      {idx === 5 && (
                         <>
                           <span
                             style={{
                               display: "inline-block",
-                              width: 15,
-                              height: 15,
+                              width: 19,
+                              height: 19,
                               borderRadius: "50%",
                               backgroundColor: COLORS.vermilion,
-                              marginLeft: 5,
+                              marginLeft: 10,
                               transform: `scale(${w.dotScale})`,
-                              boxShadow: "0 0 18px rgba(255, 77, 28, 0.85)",
+                              boxShadow: "0 0 22px rgba(239, 68, 43, 0.85)",
                             }}
                           />
                           <span
                             style={{
                               position: "absolute",
                               left: 0,
-                              bottom: -8,
-                              height: 5,
+                              bottom: -14,
+                              height: 6,
                               width: `${w.underlineProgress * 100}%`,
                               borderRadius: 999,
-                              background: `linear-gradient(90deg, ${COLORS.orchid} 0%, ${COLORS.vermilion} 100%)`,
-                              boxShadow: "0 0 16px rgba(255, 77, 28, 0.55)",
+                              background: "linear-gradient(90deg, #93C5FD 0%, #FFFFFF 100%)",
+                              boxShadow: "0 0 14px rgba(147, 197, 253, 0.7)",
                             }}
                           />
                         </>
@@ -322,93 +266,69 @@ export const Beat1HookReset: React.FC = () => {
             </h1>
           )}
 
-          {/* At F(92) = 184: "Now watch this." + 21.1 Switch On */}
-          {frame >= 170 && promptFadeOut > 0.005 && (
+          {/* Switch On Moment: "Now watch this." + Cobalt-Violet Ignition Toggle */}
+          {frame >= 168 && promptFadeOut > 0.005 && (
             <div
               style={{
                 position: "absolute",
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "center",
-                gap: 34,
+                gap: 32,
                 opacity: nowOpP * promptFadeOut,
-                transform: `translateY(${(1 - nowEnterP) * 26}px) scale(${1 + matchP * 0.08})`,
+                transform: `translateY(${(1 - nowEnterP) * 26}px)`,
               }}
             >
               <h1
                 style={{
                   margin: 0,
                   fontFamily: FONTS.display,
-                  fontSize: 96,
-                  letterSpacing: "-0.035em",
-                  display: "flex",
+                  fontSize: 94,
+                  fontWeight: 700,
+                  letterSpacing: "-0.04em",
+                  color: COLORS.white,
+                  display: "inline-flex",
                   alignItems: "baseline",
-                  gap: 24,
+                  gap: 20,
+                  textShadow: "0 12px 42px rgba(15, 23, 52, 0.45)",
                 }}
               >
-                <span style={{ fontWeight: 400, color: COLORS.white }}>Now</span>
+                <span style={{ fontWeight: 400 }}>Now</span>
+                <span style={{ color: "#E9D5FF" }}>watch this</span>
                 <span
                   style={{
-                    fontWeight: 500,
-                    color: COLORS.orchid,
-                    textShadow: `0 0 ${32 + payload1 * 28}px rgba(192, 132, 252, ${
-                      0.45 + payload1 * 0.35
-                    })`,
-                    transform: `scale(${0.96 + payload1 * 0.04})`,
-                    display: "inline-flex",
-                    alignItems: "baseline",
+                    width: 18,
+                    height: 18,
+                    borderRadius: "50%",
+                    backgroundColor: COLORS.vermilion,
+                    boxShadow: "0 0 20px rgba(239, 68, 43, 0.8)",
                   }}
-                >
-                  <span>watch this</span>
-                  <span
-                    style={{
-                      display: "inline-block",
-                      width: 15,
-                      height: 15,
-                      borderRadius: "50%",
-                      backgroundColor: COLORS.vermilion,
-                      marginLeft: 6,
-                      transform: `scale(${0.8 + payload1 * 0.2})`,
-                    }}
-                  />
-                </span>
+                />
               </h1>
 
-              {/* 21.1 Switch On Control */}
               <div
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
-                  gap: 20,
-                  padding: "12px 24px 12px 14px",
+                  gap: 18,
+                  padding: "12px 26px 12px 14px",
                   borderRadius: 999,
                   backgroundColor: COLORS.obsidianOverlay,
-                  border: `1.5px solid ${
-                    sw.isOn ? "rgba(192, 132, 252, 0.55)" : COLORS.hairlineBright
-                  }`,
-                  boxShadow:
-                    sw.trackGlow > 0
-                      ? `0 18px 46px rgba(123, 63, 228, ${0.42 * sw.trackGlow})`
-                      : "0 14px 32px rgba(6, 2, 16, 0.6)",
+                  border: `1.5px solid ${COLORS.hairlineBright}`,
+                  boxShadow: SHADOWS.obsidianCard,
                   transform: `scale(${sw.scale})`,
                 }}
               >
                 <div
                   style={{
                     position: "relative",
-                    width: 104,
-                    height: 52,
+                    width: 100,
+                    height: 50,
                     borderRadius: 999,
-                    background: sw.isOn
-                      ? `linear-gradient(90deg, ${COLORS.cobalt} 0%, ${COLORS.violet} 65%, ${COLORS.tealBright} 100%)`
-                      : "rgba(255, 255, 255, 0.14)",
-                    padding: 6,
+                    background: sw.isOn ? GRADIENTS.cobaltViolet : "rgba(255,255,255,0.16)",
+                    padding: 5,
                     display: "flex",
                     alignItems: "center",
-                    boxShadow:
-                      sw.trackGlow > 0
-                        ? `0 0 ${28 * sw.trackGlow}px rgba(168, 85, 247, 0.7)`
-                        : undefined,
                   }}
                 >
                   <div
@@ -417,23 +337,20 @@ export const Beat1HookReset: React.FC = () => {
                       height: 40,
                       borderRadius: "50%",
                       backgroundColor: COLORS.white,
-                      boxShadow: "0 4px 14px rgba(6, 2, 16, 0.55)",
-                      transform: `translateX(${sw.thumbProgress * 52}px)`,
+                      transform: `translateX(${sw.thumbProgress * 50}px)`,
                     }}
                   />
                 </div>
-
                 <span
                   style={{
                     fontFamily: FONTS.mono,
-                    fontSize: 24,
+                    fontSize: 22,
                     fontWeight: 700,
                     letterSpacing: "0.04em",
                     color: sw.isOn ? COLORS.tealBright : COLORS.textSecondary,
-                    transform: `scale(${0.94 + payload0 * 0.06})`,
                   }}
                 >
-                  {sw.isOn ? "AUTO-CLIP ON" : "ARM ENGINE"}
+                  {sw.isOn ? "LOCAL ENGINE ON" : "ARM ENGINE"}
                 </span>
               </div>
             </div>

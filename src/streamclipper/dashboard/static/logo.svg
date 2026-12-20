@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Clip Studio">
+  <defs>
+    <linearGradient id="cs-pill" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#2B4AE8"/>
+      <stop offset="100%" stop-color="#6B44EE"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="64" height="64" rx="14" fill="#0D0E11"/>
+  <path d="M40.5 16H24a8.5 8.5 0 0 0-8.5 8.5v15A8.5 8.5 0 0 0 24 48h16.5" fill="none" stroke="#FFFFFF" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="29" y="21.5" width="13.5" height="21" rx="4.2" fill="url(#cs-pill)"/>
+  <line x1="35.75" y1="26.5" x2="35.75" y2="37.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="48.5" cy="17.5" r="4.1" fill="#EF442B"/>
+</svg>

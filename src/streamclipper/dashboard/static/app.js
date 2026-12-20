@@ -1007,7 +1007,7 @@ async function pageHome(root) {
   const hero = h(
     "section",
     { class: "hero" },
-    h("div", { class: "hero-text" }, h("span", { class: "eyebrow" }, icon("sparkles", 14), "Clips from your streams, made on your PC"), h("h1", { text: "Turn a stream into ready-to-post clips" }), h("p", { class: "muted", text: "Paste a link or drop a video. StreamClipper finds the best moments, adds captions and makes vertical MP4s." })),
+    h("div", { class: "hero-text" }, h("span", { class: "eyebrow" }, icon("sparkles", 14), "Clips from your streams, made on your PC"), h("h1", { text: "Turn a stream into ready-to-post clips" }), h("p", { class: "muted", text: "Paste a link or drop a video. Clip Studio finds the best moments, adds captions and makes vertical MP4s." })),
     form
   );
   ["dragenter", "dragover"].forEach((t) =>

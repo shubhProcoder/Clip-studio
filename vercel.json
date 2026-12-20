@@ -7,11 +7,14 @@
     { "src": "src/streamclipper/dashboard/static/landing.css", "use": "@vercel/static" },
     { "src": "src/streamclipper/dashboard/static/landing.js", "use": "@vercel/static" },
     { "src": "src/streamclipper/dashboard/static/icons-sprite.svg", "use": "@vercel/static" },
+    { "src": "src/streamclipper/dashboard/static/logo.svg", "use": "@vercel/static" },
     { "src": "src/streamclipper/dashboard/static/logo.png", "use": "@vercel/static" },
+    { "src": "src/streamclipper/dashboard/static/og_card.png", "use": "@vercel/static" },
+    { "src": "src/streamclipper/dashboard/static/studio_preview.png", "use": "@vercel/static" },
+    { "src": "src/streamclipper/dashboard/static/styles_gallery.jpg", "use": "@vercel/static" },
     { "src": "src/streamclipper/dashboard/static/robots.txt", "use": "@vercel/static" },
     { "src": "src/streamclipper/dashboard/static/landing/*.js", "use": "@vercel/static" },
-    { "src": "src/streamclipper/dashboard/static/fonts/*.woff2", "use": "@vercel/static" },
-    { "src": "src/streamclipper/dashboard/static/vendor/*", "use": "@vercel/static" }
+    { "src": "src/streamclipper/dashboard/static/fonts/*.woff2", "use": "@vercel/static" }
   ],
   "routes": [
     {
@@ -26,11 +29,11 @@
       "continue": true
     },
     {
-      "src": "^/static/(fonts|vendor)/(.*)$",
+      "src": "^/static/fonts/(.*)$",
       "headers": {
         "Cache-Control": "public, max-age=31536000, immutable"
       },
-      "dest": "/src/streamclipper/dashboard/static/$1/$2"
+      "dest": "/src/streamclipper/dashboard/static/fonts/$1"
     },
     {
       "src": "^/static/(.*)$",
