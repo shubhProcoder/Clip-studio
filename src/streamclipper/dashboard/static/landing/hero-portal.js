@@ -1,7 +1,7 @@
-/* hero-portal.js — Volumetric Optical Silk CLIP STUDIO Wordmark + Adaptive Pill Navbar
- * Uses a low-res offscreen aurora buffer upscaled smoothly (zero ctx.filter, zero external images)
- * to create true 3D silky cobalt-violet-white folds inside fat condensed CLIP STUDIO letterforms,
- * topped with soft gradient-faded equalizer bursts and crisp sine traces. */
+/* hero-portal.js — Solid Extra-Heavy Condensed CLIP STUDIO Wordmark + Flowing Audio Waveforms
+ * Builds geometric heavy condensed grotesque Path2D glyphs (weight ~850-900 equivalent)
+ * filled with solid deep indigo -> cobalt -> controlled violet gradients, layered with a smooth
+ * flowing audio waveform ribbon, restrained equalizer bar clusters, and fine signal lines. */
 "use strict";
 
 function initHeroHeader() {
@@ -30,7 +30,7 @@ function initHeroHeader() {
   var W = 1440;
   var H = 640;
 
-  /* Low-res offscreen buffer for butter-smooth silky optical aurora blur without ctx.filter */
+  /* Low-res offscreen buffer for silky smooth wave illumination inside solid glyphs */
   var SW = 180;
   var SH = 80;
   var silkCanvas = document.createElement("canvas");
@@ -38,33 +38,99 @@ function initHeroHeader() {
   silkCanvas.height = SH;
   var sctx = silkCanvas.getContext("2d");
 
-  /* Dedicated solid text mask canvas (avoids destination-in double-draw erasing letter interiors!) */
+  /* Condensed Extra-Heavy Grotesque SVG subpaths on 360-unit height grid (chunky ~900 weight) */
+  var GLYPHS = {
+    C: {
+      w: 98,
+      d: "M 98 130 L 60 130 L 60 58 C 60 47 55 43 49 43 C 43 43 38 47 38 58 L 38 302 C 38 313 43 317 49 317 C 55 317 60 313 60 302 L 60 230 L 98 230 L 98 314 C 98 346 78 360 49 360 C 20 360 0 346 0 314 L 0 46 C 0 14 20 0 49 0 C 78 0 98 14 98 46 Z"
+    },
+    L: {
+      w: 90,
+      d: "M 0 0 L 38 0 L 38 316 L 90 316 L 90 360 L 0 360 Z"
+    },
+    I: {
+      w: 40,
+      d: "M 0 0 L 40 0 L 40 360 L 0 360 Z"
+    },
+    P: {
+      w: 98,
+      d: "M 0 0 L 56 0 C 82 0 98 14 98 46 L 98 164 C 98 196 82 210 56 210 L 38 210 L 38 360 L 0 360 Z M 38 43 L 38 167 L 50 167 C 57 167 61 162 61 152 L 61 58 C 61 48 57 43 50 43 Z"
+    },
+    S: {
+      w: 98,
+      d: "M 97 108 L 60 108 L 60 56 C 60 46 55 42 49 42 C 42 42 38 46 38 56 L 38 118 C 38 136 46 144 65 156 C 89 170 98 188 98 220 L 98 314 C 98 346 78 360 49 360 C 20 360 0 346 0 314 L 0 250 L 37 250 L 37 304 C 37 314 42 318 49 318 C 56 318 61 314 61 304 L 61 232 C 61 213 52 204 33 192 C 9 178 0 160 0 128 L 0 46 C 0 14 20 0 49 0 C 78 0 97 14 97 46 Z"
+    },
+    T: {
+      w: 98,
+      d: "M 0 0 L 98 0 L 98 44 L 68 44 L 68 360 L 30 360 L 30 44 L 0 44 Z"
+    },
+    U: {
+      w: 100,
+      d: "M 0 0 L 38 0 L 38 302 C 38 313 43 317 50 317 C 57 317 62 313 62 302 L 62 0 L 100 0 L 100 314 C 100 346 80 360 50 360 C 20 360 0 346 0 314 Z"
+    },
+    D: {
+      w: 100,
+      d: "M 0 0 L 52 0 C 81 0 100 16 100 48 L 100 312 C 100 344 81 360 52 360 L 0 360 Z M 38 43 L 38 317 L 50 317 C 58 317 63 311 63 300 L 63 60 C 63 49 58 43 50 43 Z"
+    },
+    O: {
+      w: 100,
+      d: "M 50 0 C 80 0 100 16 100 48 L 100 312 C 100 344 80 360 50 360 C 20 360 0 344 0 312 L 0 48 C 0 16 20 0 50 0 Z M 50 43 C 42 43 37 49 37 60 L 37 300 C 37 311 42 317 50 317 C 58 317 63 311 63 300 L 63 60 C 63 49 58 43 50 43 Z"
+    }
+  };
+
+  var wordmarkPath = null;
+  var wordmarkStrokePath = null;
   var maskCanvas = document.createElement("canvas");
   maskCanvas.width = W;
   maskCanvas.height = H;
   var mctx = maskCanvas.getContext("2d");
   var maskBuilt = false;
 
-  function buildMask() {
-    if (!mctx) return;
-    mctx.clearRect(0, 0, W, H);
-    mctx.save();
-    mctx.translate(W * 0.5, H * 0.5);
-    mctx.scale(1.04, 2.58);
-    mctx.font = '600 198px "Geist", -apple-system, BlinkMacSystemFont, sans-serif';
-    mctx.textAlign = "center";
-    mctx.textBaseline = "middle";
-    mctx.fillStyle = "#FFFFFF";
-    mctx.strokeStyle = "#FFFFFF";
-    mctx.lineWidth = 17;
-    mctx.lineJoin = "round";
-    mctx.strokeText("CLIP STUDIO", 0, 0);
-    mctx.fillText("CLIP STUDIO", 0, 0);
-    mctx.restore();
-    maskBuilt = true;
+  function buildWordmark() {
+    var tokens = ["C", "L", "I", "P", " ", "S", "T", "U", "D", "I", "O"];
+    var gap = 13;
+    var spaceW = 36;
+    var rawW = 0;
+    for (var i = 0; i < tokens.length; i++) {
+      var ch = tokens[i];
+      if (ch === " ") rawW += spaceW;
+      else rawW += GLYPHS[ch].w + (i < tokens.length - 1 && tokens[i + 1] !== " " ? gap : 0);
+    }
+    var targetW = W * 0.91;
+    var scale = targetW / rawW;
+    var scaleY = scale * 1.05;
+    var glyphH = 360 * scaleY;
+    var originX = (W - targetW) * 0.5;
+    var originY = (H - glyphH) * 0.5;
+
+    var combined = new Path2D();
+    var cursorX = 0;
+    for (var j = 0; j < tokens.length; j++) {
+      var c = tokens[j];
+      if (c === " ") {
+        cursorX += spaceW;
+        continue;
+      }
+      var g = GLYPHS[c];
+      var p = new Path2D(g.d);
+      var mat = new DOMMatrix();
+      mat.translateSelf(originX + cursorX * scale, originY);
+      mat.scaleSelf(scale, scaleY);
+      combined.addPath(p, mat);
+      cursorX += g.w + (j < tokens.length - 1 && tokens[j + 1] !== " " ? gap : 0);
+    }
+    wordmarkPath = combined;
+    wordmarkStrokePath = combined;
+
+    if (mctx) {
+      mctx.clearRect(0, 0, W, H);
+      mctx.fillStyle = "#FFFFFF";
+      mctx.fill(wordmarkPath, "evenodd");
+      maskBuilt = true;
+    }
   }
 
-  var t = 1.25;
+  var t = 1.15;
   var heroVisible = true;
   var running = false;
   var rafId = 0;
@@ -86,28 +152,29 @@ function initHeroHeader() {
 
   function renderSilkBuffer(phase) {
     if (!sctx) return;
-    /* Saturated deep navy -> cobalt -> electric blue -> deep purple -> violet base */
-    var bg = sctx.createLinearGradient(0, 0, SW, SH * 0.9);
-    bg.addColorStop(0.0, "#17234F");
-    bg.addColorStop(0.24, "#2454D8");
-    bg.addColorStop(0.50, "#3A37C8");
-    bg.addColorStop(0.76, "#5C2BC4");
-    bg.addColorStop(1.0, "#6534D8");
+    /* Solid deep indigo upper base transitioning seamlessly into cobalt (left) and controlled violet (right/lower) */
+    var bg = sctx.createLinearGradient(0, 0, SW * 0.90, SH);
+    bg.addColorStop(0.0, "#23306A");
+    bg.addColorStop(0.32, "#2B3D8C");
+    bg.addColorStop(0.66, "#3C53BE");
+    bg.addColorStop(1.0, "#7560EA");
     sctx.fillStyle = bg;
     sctx.fillRect(0, 0, SW, SH);
 
-    /* Dimensional top-edge shadow inside upper stems */
-    var topShade = sctx.createLinearGradient(0, 0, 0, SH * 0.44);
-    topShade.addColorStop(0, "rgba(18, 24, 68, 0.72)");
-    topShade.addColorStop(1, "rgba(18, 24, 68, 0)");
-    sctx.fillStyle = topShade;
-    sctx.fillRect(0, 0, SW, SH * 0.46);
+    /* Smooth top-to-mid indigo anchor (full-rect fill prevents horizontal edge seam) */
+    var topIndigo = sctx.createLinearGradient(0, 0, SW * 0.3, SH * 0.62);
+    topIndigo.addColorStop(0.0, "rgba(32, 43, 94, 0.96)");
+    topIndigo.addColorStop(0.45, "rgba(40, 55, 118, 0.78)");
+    topIndigo.addColorStop(0.82, "rgba(52, 70, 148, 0.18)");
+    topIndigo.addColorStop(1.0, "rgba(52, 70, 148, 0)");
+    sctx.fillStyle = topIndigo;
+    sctx.fillRect(0, 0, SW, SH);
 
-    /* Saturated cobalt & royal-purple sweeping aurora ribbons (zero milky white wash) */
+    /* Smooth flowing cobalt & violet horizontal wave ribbons inside the letters */
     var baseRibbons = [
-      { y: SH * 0.50, tilt: 0.14, amp: 14, freq: 0.032, sp: 0.52, r: 22, col: "rgba(36, 84, 216, 0.88)" },
-      { y: SH * 0.62, tilt: -0.10, amp: 15, freq: 0.036, sp: -0.62, r: 20, col: "rgba(73, 33, 165, 0.92)" },
-      { y: SH * 0.54, tilt: -0.06, amp: 13, freq: 0.039, sp: 0.48, r: 14, col: "rgba(101, 52, 216, 0.84)" },
+      { y: SH * 0.56, tilt: 0.08, amp: 10, freq: 0.030, sp: 0.42, r: 22, col: "rgba(44, 74, 214, 0.76)" },
+      { y: SH * 0.63, tilt: -0.07, amp: 11, freq: 0.034, sp: -0.48, r: 19, col: "rgba(108, 74, 234, 0.70)" },
+      { y: SH * 0.59, tilt: -0.04, amp: 9.5, freq: 0.037, sp: 0.38, r: 13, col: "rgba(92, 122, 245, 0.58)" }
     ];
     for (var bi = 0; bi < baseRibbons.length; bi++) {
       var br = baseRibbons[bi];
@@ -118,22 +185,21 @@ function initHeroHeader() {
       sctx.beginPath();
       for (var bx = -8; bx <= SW + 8; bx += 5) {
         var bnx = bx / SW;
-        var blift = Math.max(0, 1 - Math.abs(bnx - pointerX) * 2.5) * pointerVel * 5;
+        var blift = Math.max(0, 1 - Math.abs(bnx - pointerX) * 2.4) * pointerVel * 4;
         var by =
           br.y + (bnx - 0.5) * SH * br.tilt +
-          Math.sin(bx * br.freq + phase * br.sp + bi * 1.4) * br.amp +
-          Math.cos(bx * br.freq * 1.45 - phase * br.sp * 0.6) * (br.amp * 0.30) - blift;
+          Math.sin(bx * br.freq + phase * br.sp + bi * 1.3) * br.amp +
+          Math.cos(bx * br.freq * 1.4 - phase * br.sp * 0.55) * (br.amp * 0.28) - blift;
         if (bx === -8) sctx.moveTo(bx, by);
         else sctx.lineTo(bx, by);
       }
       sctx.stroke();
     }
 
-    /* Controlled lavender / electric-blue crest highlights */
+    /* Soft translucent blue-to-lavender wave crest */
     var crests = [
-      { y: SH * 0.56, tilt: -0.10, amp: 14, freq: 0.036, sp: -0.62, r: 8, col: "rgba(49, 92, 235, 0.78)" },
-      { y: SH * 0.53, tilt: -0.07, amp: 13, freq: 0.039, sp: 0.48, r: 5.5, col: "rgba(165, 138, 255, 0.66)" },
-      { y: SH * 0.51, tilt: -0.05, amp: 12, freq: 0.041, sp: 0.50, r: 2.8, col: "rgba(220, 212, 255, 0.56)" },
+      { y: SH * 0.58, tilt: -0.06, amp: 9.5, freq: 0.034, sp: -0.48, r: 7.5, col: "rgba(136, 170, 255, 0.36)" },
+      { y: SH * 0.56, tilt: -0.04, amp: 9.0, freq: 0.038, sp: 0.40, r: 4.0, col: "rgba(212, 206, 255, 0.28)" }
     ];
     sctx.save();
     sctx.globalCompositeOperation = "screen";
@@ -146,11 +212,11 @@ function initHeroHeader() {
       sctx.beginPath();
       for (var sx = -8; sx <= SW + 8; sx += 5) {
         var nx = sx / SW;
-        var lift = Math.max(0, 1 - Math.abs(nx - pointerX) * 2.5) * pointerVel * 5;
+        var lift = Math.max(0, 1 - Math.abs(nx - pointerX) * 2.4) * pointerVel * 4;
         var sy =
           fd.y + (nx - 0.5) * SH * fd.tilt +
           Math.sin(sx * fd.freq + phase * fd.sp + fi * 1.1) * fd.amp +
-          Math.cos(sx * fd.freq * 1.45 - phase * fd.sp * 0.6) * (fd.amp * 0.30) - lift;
+          Math.cos(sx * fd.freq * 1.4 - phase * fd.sp * 0.55) * (fd.amp * 0.28) - lift;
         if (sx === -8) sctx.moveTo(sx, sy);
         else sctx.lineTo(sx, sy);
       }
@@ -158,71 +224,96 @@ function initHeroHeader() {
     }
     sctx.restore();
 
-    /* Rich saturated purple atmosphere on right stems (D-I-O) */
-    var purpleGlow = sctx.createRadialGradient(SW * 0.84, SH * 0.58, 4, SW * 0.84, SH * 0.58, SW * 0.36);
-    purpleGlow.addColorStop(0, "rgba(124, 58, 237, 0.58)");
-    purpleGlow.addColorStop(1, "rgba(101, 52, 216, 0)");
-    sctx.fillStyle = purpleGlow;
+    /* Subtle cobalt left-lower anchor & controlled violet right-lower gradient */
+    var leftCobalt = sctx.createRadialGradient(SW * 0.18, SH * 0.72, 4, SW * 0.18, SH * 0.72, SW * 0.32);
+    leftCobalt.addColorStop(0, "rgba(62, 92, 224, 0.44)");
+    leftCobalt.addColorStop(1, "rgba(52, 73, 165, 0)");
+    sctx.fillStyle = leftCobalt;
     sctx.fillRect(0, 0, SW, SH);
 
-    /* Deep cobalt intensity on left stems (C-L-I-P) */
-    var cobaltGlow = sctx.createRadialGradient(SW * 0.16, SH * 0.62, 4, SW * 0.16, SH * 0.62, SW * 0.32);
-    cobaltGlow.addColorStop(0, "rgba(49, 92, 235, 0.52)");
-    cobaltGlow.addColorStop(1, "rgba(36, 84, 216, 0)");
-    sctx.fillStyle = cobaltGlow;
+    var rightViolet = sctx.createRadialGradient(SW * 0.80, SH * 0.74, 4, SW * 0.80, SH * 0.74, SW * 0.34);
+    rightViolet.addColorStop(0, "rgba(134, 102, 242, 0.48)");
+    rightViolet.addColorStop(1, "rgba(107, 74, 232, 0)");
+    sctx.fillStyle = rightViolet;
+    sctx.fillRect(0, 0, SW, SH);
+
+    /* Smooth upper-35% deep indigo veil (full rect, zero seam) */
+    var calmTop = sctx.createLinearGradient(0, 0, 0, SH * 0.46);
+    calmTop.addColorStop(0.0, "rgba(33, 46, 102, 0.78)");
+    calmTop.addColorStop(0.65, "rgba(35, 48, 106, 0.32)");
+    calmTop.addColorStop(1.0, "rgba(35, 48, 106, 0)");
+    sctx.fillStyle = calmTop;
     sctx.fillRect(0, 0, SW, SH);
   }
 
   function drawFrame(phase) {
     if (!ctx) return;
+    if (!maskBuilt) buildWordmark();
     renderSilkBuffer(phase);
 
     ctx.clearRect(0, 0, W, H);
     ctx.save();
 
-    /* 1. Draw deep silky aurora buffer scaled up smoothly */
+    /* 1. Paint solid indigo-cobalt-violet silk interior */
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
     ctx.drawImage(silkCanvas, 0, 0, SW, SH, 0, 0, W, H);
 
-    /* 2. Subtle high-frequency background audio ticks inside letterforms */
-    var axisY = H * 0.60 + Math.sin(phase * 0.45) * 3;
+    /* 2. Fine subtle high-density audio signal ticks */
+    var axisY = H * 0.61 + Math.sin(phase * 0.4) * 2.5;
     for (var f = 0; f < W; f += 6) {
       var fu = f / W;
-      var fAmp = 14 + 46 * Math.abs(Math.sin(f * 0.017 + phase * 1.1)) * (0.4 + 0.6 * hash(f * 0.13));
-      var fEnv = (fu < 0.34 || fu > 0.66) ? 0.22 : 0.08;
-      ctx.fillStyle = "rgba(169, 201, 255, " + fEnv.toFixed(2) + ")";
-      ctx.fillRect(f, axisY - fAmp * 0.5, 1.5, fAmp);
+      var fAmp = 14 + 42 * Math.abs(Math.sin(f * 0.017 + phase * 0.9)) * (0.4 + 0.6 * hash(f * 0.13));
+      var fEnv = (fu < 0.32 || fu > 0.68) ? 0.14 : 0.03;
+      ctx.fillStyle = "rgba(208, 224, 255, " + fEnv.toFixed(2) + ")";
+      ctx.fillRect(f, axisY - fAmp * 0.5, 1.3, fAmp);
     }
 
-    /* 3. Crisp center-mirrored equalizer bars bursting across CL & DIO */
-    var step = 9;
+    /* 3. Subtle centerline thread connecting the bar clusters */
+    var axisGrad = ctx.createLinearGradient(0, axisY, W, axisY);
+    axisGrad.addColorStop(0.0, "rgba(210, 226, 255, 0.20)");
+    axisGrad.addColorStop(0.32, "rgba(210, 226, 255, 0.28)");
+    axisGrad.addColorStop(0.45, "rgba(210, 226, 255, 0.04)");
+    axisGrad.addColorStop(0.55, "rgba(210, 226, 255, 0.04)");
+    axisGrad.addColorStop(0.68, "rgba(218, 214, 255, 0.28)");
+    axisGrad.addColorStop(1.0, "rgba(218, 214, 255, 0.20)");
+    ctx.strokeStyle = axisGrad;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, axisY);
+    ctx.lineTo(W, axisY);
+    ctx.stroke();
+
+    /* 4. Controlled white & pale-blue vertical equalizer bar clusters */
+    var step = 8.5;
     var count = Math.floor(W / step);
     for (var i = 0; i < count; i++) {
       var u = i / count;
-      var g1 = Math.exp(-Math.pow((u - 0.19) / 0.075, 2));
-      var g2 = Math.exp(-Math.pow((u - 0.81) / 0.075, 2));
-      var g3 = Math.exp(-Math.pow((u - 0.085) / 0.048, 2));
-      var g4 = Math.exp(-Math.pow((u - 0.915) / 0.048, 2));
-      var env = Math.min(1, g1 + g2 + g3 * 0.62 + g4 * 0.62);
-      if (env < 0.06) continue;
-      var n1 = 0.28 + 0.72 * Math.abs(Math.sin(i * 0.60 + phase * 1.9));
-      var n2 = 0.44 + 0.56 * hash(i * 0.71 + Math.floor(phase * 1.1) * 0.09);
-      var prox = Math.max(0, 1 - Math.abs(u - pointerX) * 3.4);
-      var h = (28 + 206 * n1 * n2) * env + prox * (22 + pointerVel * 32);
+      var g0 = Math.exp(-Math.pow((u - 0.085) / 0.034, 2)) * 0.78;
+      var g1 = Math.exp(-Math.pow((u - 0.185) / 0.052, 2));
+      var g2 = Math.exp(-Math.pow((u - 0.275) / 0.032, 2)) * 0.62;
+      var g3 = Math.exp(-Math.pow((u - 0.725) / 0.032, 2)) * 0.62;
+      var g4 = Math.exp(-Math.pow((u - 0.815) / 0.052, 2));
+      var g5 = Math.exp(-Math.pow((u - 0.910) / 0.034, 2)) * 0.78;
+      var env = Math.min(1, g0 + g1 + g2 + g3 + g4 + g5);
+      if (env < 0.08) continue;
+      var n1 = 0.28 + 0.72 * Math.abs(Math.sin(i * 0.64 + phase * 1.55));
+      var n2 = 0.46 + 0.54 * hash(i * 0.71 + Math.floor(phase * 0.9) * 0.09);
+      var prox = Math.max(0, 1 - Math.abs(u - pointerX) * 3.2);
+      var h = (26 + 186 * n1 * n2) * env + prox * (16 + pointerVel * 24);
       var x = i * step;
       var yTop = axisY - h * 0.5;
       var yBot = axisY + h * 0.5;
 
       var barGrad = ctx.createLinearGradient(x, yTop, x, yBot);
-      barGrad.addColorStop(0.0, "rgba(165, 138, 255, 0)");
-      barGrad.addColorStop(0.28, "rgba(186, 206, 255, " + (0.64 * env).toFixed(2) + ")");
-      barGrad.addColorStop(0.50, "rgba(255, 255, 255, " + (0.86 * env).toFixed(2) + ")");
-      barGrad.addColorStop(0.72, "rgba(196, 176, 255, " + (0.62 * env).toFixed(2) + ")");
-      barGrad.addColorStop(1.0, "rgba(165, 138, 255, 0)");
+      barGrad.addColorStop(0.0, "rgba(210, 224, 255, 0)");
+      barGrad.addColorStop(0.24, "rgba(220, 232, 255, " + (0.52 * env).toFixed(2) + ")");
+      barGrad.addColorStop(0.50, "rgba(250, 252, 255, " + (0.82 * env).toFixed(2) + ")");
+      barGrad.addColorStop(0.76, "rgba(218, 214, 255, " + (0.50 * env).toFixed(2) + ")");
+      barGrad.addColorStop(1.0, "rgba(210, 224, 255, 0)");
 
       ctx.strokeStyle = barGrad;
-      ctx.lineWidth = 3.4;
+      ctx.lineWidth = 2.8;
       ctx.lineCap = "round";
       ctx.beginPath();
       ctx.moveTo(x, yTop);
@@ -230,10 +321,10 @@ function initHeroHeader() {
       ctx.stroke();
     }
 
-    /* 4. Delicate flowing signal lines */
+    /* 5. Fine audio signal sine lines */
     var traces = [
-      { y: H * 0.28, col: "rgba(169, 201, 255, 0.52)", amp: 24, freq: 0.013, sp: 1.3, lw: 1.5 },
-      { y: H * 0.72, col: "rgba(205, 184, 255, 0.56)", amp: 28, freq: 0.015, sp: -1.1, lw: 1.5 },
+      { y: H * 0.27, col: "rgba(210, 226, 255, 0.34)", amp: 24, freq: 0.013, sp: 1.0, lw: 1.2 },
+      { y: H * 0.74, col: "rgba(222, 210, 255, 0.34)", amp: 22, freq: 0.015, sp: -0.9, lw: 1.2 }
     ];
     for (var ti = 0; ti < traces.length; ti++) {
       var tr = traces[ti];
@@ -242,7 +333,7 @@ function initHeroHeader() {
       ctx.beginPath();
       for (var tx = 0; tx <= W; tx += 12) {
         var tu = tx / W;
-        var mod = 0.40 + 0.60 * Math.sin(tu * Math.PI * 1.1);
+        var mod = 0.35 + 0.65 * Math.sin(tu * Math.PI * 1.1);
         var ty = tr.y + Math.sin(tx * tr.freq + phase * tr.sp) * tr.amp * mod;
         if (tx === 0) ctx.moveTo(tx, ty);
         else ctx.lineTo(tx, ty);
@@ -250,31 +341,29 @@ function initHeroHeader() {
       ctx.stroke();
     }
 
-    /* 5. Mask cleanly to monumental solid filled "CLIP STUDIO" letterforms */
-    if (!maskBuilt) buildMask();
+    /* 6. Mask strictly to solid heavy condensed CLIP STUDIO glyphs */
     ctx.globalCompositeOperation = "destination-in";
     ctx.drawImage(maskCanvas, 0, 0);
 
-    /* 6. Restrained edge definition matching Image 1 */
-    ctx.globalCompositeOperation = "source-over";
-    ctx.save();
-    ctx.translate(W * 0.5, H * 0.5);
-    ctx.scale(1.04, 2.58);
-    ctx.font = '600 198px "Geist", -apple-system, BlinkMacSystemFont, sans-serif';
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.strokeStyle = "rgba(169, 201, 255, 0.30)";
-    ctx.lineWidth = 1.2;
-    ctx.lineJoin = "round";
-    ctx.strokeText("CLIP STUDIO", 0, 0);
-    ctx.restore();
+    /* 7. Crisp subtle outer rim edge highlight (exact Path2D contour) */
+    if (wordmarkStrokePath) {
+      ctx.globalCompositeOperation = "source-over";
+      var rimGrad = ctx.createLinearGradient(0, H * 0.12, 0, H * 0.88);
+      rimGrad.addColorStop(0.0, "rgba(220, 232, 255, 0.34)");
+      rimGrad.addColorStop(0.55, "rgba(202, 216, 255, 0.22)");
+      rimGrad.addColorStop(1.0, "rgba(228, 224, 255, 0.16)");
+      ctx.strokeStyle = rimGrad;
+      ctx.lineWidth = 1.4;
+      ctx.lineJoin = "round";
+      ctx.stroke(wordmarkStrokePath);
+    }
 
     ctx.restore();
   }
 
   function loop() {
     if (!running || !heroVisible || document.hidden) return;
-    t += 0.020;
+    t += 0.018;
     pointerVel *= 0.92;
     drawFrame(t);
     rafId = requestAnimationFrame(loop);
@@ -296,12 +385,9 @@ function initHeroHeader() {
 
   if (canvas && ctx) {
     sizeCanvas();
-    var ready = document.fonts ? document.fonts.ready : Promise.resolve();
-    ready.then(function () {
-      buildMask();
-      drawFrame(t);
-      if (!reduced) start();
-    });
+    buildWordmark();
+    drawFrame(t);
+    if (!reduced) start();
   }
 
   if (hero && !reduced) {
@@ -310,7 +396,7 @@ function initHeroHeader() {
       if (!rect.width) return;
       pointerX = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
       if (lastMouseX >= 0) {
-        pointerVel = Math.min(1, pointerVel + Math.abs(ev.clientX - lastMouseX) * 0.014);
+        pointerVel = Math.min(1, pointerVel + Math.abs(ev.clientX - lastMouseX) * 0.012);
       }
       lastMouseX = ev.clientX;
     }, { passive: true });

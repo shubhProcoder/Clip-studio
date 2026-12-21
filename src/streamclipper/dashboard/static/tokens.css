@@ -74,20 +74,22 @@
   --border-strong: rgba(15, 23, 42, 0.16);
   --chrome-dot: rgba(15, 23, 42, 0.18);
 
-  /* ── Hero: Saturated Navy → Cobalt → Violet Atmospheric Stage ─ */
-  --hero-bg: #17234F;
-  --hero-navy: #17234F;
-  --hero-cobalt: #2454D8;
-  --hero-electric: #315CEB;
-  --hero-violet: #6534D8;
-  --hero-purple: #4921A5;
-  --hero-lavender: #A58AFF;
+  /* ── Hero: Editorial Blue Atmosphere -> Lavender / Off-White / Peach ─ */
+  --hero-bg: #293454;
+  --hero-navy: #293454;
+  --hero-cobalt: #3449A5;
+  --hero-sky-mid: #5B83D3;
+  --hero-soft-blue: #8FA9DF;
+  --hero-violet: #6B4AE8;
+  --hero-lavender: #CCD1EB;
+  --hero-offwhite: #F1F0F3;
+  --hero-peach: #E8C6BD;
   --hero-orange: #FF754D;
   --hero-sky: #A9C9FF;
-  --hero-sub: rgba(235, 241, 255, 0.88);
-  --hero-muted: rgba(203, 213, 238, 0.76);
-  --hero-nav-bg: rgba(16, 24, 54, 0.44);
-  --hero-nav-border: rgba(255, 255, 255, 0.28);
+  --hero-sub: rgba(242, 245, 255, 0.90);
+  --hero-muted: rgba(215, 224, 246, 0.80);
+  --hero-nav-bg: rgba(114, 142, 200, 0.28);
+  --hero-nav-border: rgba(255, 255, 255, 0.34);
 
   /* ── Dark Obsidian Hardware Monitor Frame ──────────────────── */
   --monitor: #0C0D11;

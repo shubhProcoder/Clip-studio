@@ -114,11 +114,11 @@ footer {
   padding: 0 10px 0 18px;
   border-radius: var(--r-pill);
   background: var(--hero-nav-bg);
-  backdrop-filter: blur(18px) saturate(135%);
-  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  backdrop-filter: blur(20px) saturate(135%);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
   border: 1px solid var(--hero-nav-border);
   color: var(--white);
-  box-shadow: 0 14px 36px rgba(10, 16, 40, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  box-shadow: 0 12px 32px rgba(24, 38, 84, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.36);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -301,12 +301,12 @@ footer {
 }
 
 .btn-cta-grad {
-  background: linear-gradient(135deg, var(--hero-cobalt) 0%, var(--hero-violet) 100%);
+  background: linear-gradient(135deg, #3B5BFF 0%, #6D42EF 100%);
   color: var(--white);
-  height: 48px;
+  height: 46px;
   padding: 0 26px;
-  font-size: 15px;
-  box-shadow: 0 10px 26px rgba(36, 84, 216, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+  font-size: 14.5px;
+  box-shadow: 0 10px 24px rgba(52, 73, 165, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 .btn-cta-grad:hover {
@@ -314,20 +314,21 @@ footer {
 }
 
 .btn-hero-sec {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.38);
+  background: rgba(54, 72, 126, 0.30);
+  border-color: rgba(255, 255, 255, 0.48);
   color: var(--white);
-  height: 48px;
+  height: 46px;
   padding: 0 26px;
-  font-size: 15px;
+  font-size: 14.5px;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 8px 22px rgba(12, 18, 44, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  box-shadow: 0 8px 20px rgba(24, 38, 84, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  text-shadow: 0 1px 2px rgba(18, 28, 64, 0.24);
 }
 
 .btn-hero-sec:hover {
-  background: rgba(255, 255, 255, 0.24);
-  border-color: rgba(255, 255, 255, 0.56);
+  background: rgba(54, 72, 126, 0.42);
+  border-color: rgba(255, 255, 255, 0.66);
 }
 
 .hero-text-link {
@@ -345,23 +346,24 @@ footer {
   text-decoration-color: var(--white);
 }
 
-/* ── 1. Hero: Deep Navy → Cobalt → Saturated Violet Stage ──────────── */
+/* ── 1. Hero: Editorial Blue Atmosphere → Pale Lavender / Off-White / Peach ── */
 .hero {
   position: relative;
   width: 100%;
-  min-height: 820px;
-  padding: 178px 0 0;
+  min-height: max(810px, 100vh);
+  padding: 174px 0 0;
   color: var(--white);
   background-color: var(--hero-navy);
   background-image:
-    radial-gradient(ellipse 60% 56% at 8% 8%, #17234F 0%, transparent 64%),
-    radial-gradient(ellipse 52% 48% at 96% 8%, rgba(169, 201, 255, 0.48) 0%, transparent 58%),
-    radial-gradient(ellipse 58% 62% at 68% 54%, rgba(101, 52, 216, 0.78) 0%, transparent 64%),
-    radial-gradient(ellipse 54% 58% at 28% 58%, rgba(36, 84, 216, 0.78) 0%, transparent 64%),
-    radial-gradient(ellipse 46% 42% at 96% 96%, rgba(255, 117, 77, 0.56) 0%, transparent 60%),
-    radial-gradient(ellipse 62% 52% at 6% 98%, rgba(169, 201, 255, 0.78) 0%, transparent 66%),
-    radial-gradient(ellipse 52% 38% at 50% 100%, #DCE8FB 0%, transparent 70%),
-    linear-gradient(180deg, #17234F 0%, #2454D8 46%, #4921A5 82%, #A9C9FF 100%);
+    radial-gradient(ellipse 60% 52% at 6% 6%, #293454 0%, rgba(41, 52, 84, 0.78) 38%, transparent 72%),
+    radial-gradient(ellipse 56% 52% at 94% 6%, #749CE2 0%, rgba(91, 131, 211, 0.80) 42%, transparent 74%),
+    radial-gradient(ellipse 54% 48% at 24% 46%, rgba(52, 73, 165, 0.54) 0%, transparent 68%),
+    radial-gradient(ellipse 52% 46% at 74% 44%, rgba(91, 131, 211, 0.42) 0%, transparent 68%),
+    radial-gradient(ellipse 36% 28% at 62% 52%, rgba(122, 98, 214, 0.16) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 34% at 94% 94%, #E8C6BD 0%, rgba(232, 198, 189, 0.68) 40%, transparent 72%),
+    radial-gradient(ellipse 54% 42% at 8% 96%, #B4C3EB 0%, rgba(204, 209, 235, 0.74) 44%, transparent 74%),
+    radial-gradient(ellipse 66% 38% at 50% 100%, #F1F0F3 0%, rgba(241, 240, 243, 0.90) 44%, rgba(204, 209, 235, 0.40) 70%, transparent 86%),
+    linear-gradient(180deg, #33457C 0%, #4E72C2 38%, #8FA9DF 66%, #CCD1EB 85%, #F1F0F3 100%);
   overflow: hidden;
   text-align: center;
   display: flex;
@@ -369,13 +371,13 @@ footer {
   justify-content: space-between;
 }
 
-/* Massive Edge-to-Edge Live Kinetic CLIP STUDIO Canvas */
+/* Massive Edge-to-Edge Solid Indigo CLIP STUDIO Typography + Waveforms */
 .hero-aperture {
   position: absolute;
-  top: 394px;
+  top: 344px;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: min(1720px, 100vw);
+  width: min(1680px, 100vw);
   z-index: 1;
   pointer-events: none;
 }
@@ -399,9 +401,9 @@ footer {
 .hero-copy::before {
   content: "";
   position: absolute;
-  inset: -28px -80px;
+  inset: -24px -72px;
   z-index: -1;
-  background: radial-gradient(ellipse 56% 58% at 50% 48%, rgba(23, 35, 79, 0.36) 0%, rgba(23, 35, 79, 0) 100%);
+  background: radial-gradient(ellipse 54% 52% at 50% 44%, rgba(36, 48, 92, 0.24) 0%, rgba(36, 48, 92, 0) 100%);
   pointer-events: none;
 }
 
@@ -513,14 +515,14 @@ footer {
 }
 
 .hero-mock {
-  max-width: 676px;
+  max-width: 688px;
   margin: 0 auto;
   background: #0F1016;
   border-radius: 14px 14px 0 0;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   border-bottom: 0;
   overflow: hidden;
-  box-shadow: 0 -10px 44px rgba(15, 22, 58, 0.30), 0 32px 84px rgba(10, 14, 34, 0.52);
+  box-shadow: 0 -8px 36px rgba(24, 34, 72, 0.18), 0 28px 72px rgba(20, 28, 60, 0.34);
   text-align: left;
 }
 
@@ -547,7 +549,7 @@ footer {
 .mock-body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 198px;
-  min-height: 248px;
+  min-height: 234px;
 }
 
 .mock-editor {
@@ -737,7 +739,7 @@ footer {
   position: relative;
   width: 100%;
   height: 100%;
-  min-height: 248px;
+  min-height: 234px;
   border-radius: 12px 12px 0 0;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -2064,8 +2066,8 @@ footer {
   }
 
   .hero-aperture {
-    top: 230px;
-    opacity: 0.55;
+    top: 215px;
+    opacity: 0.65;
   }
 
   .sub-br {
