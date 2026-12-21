@@ -50,13 +50,13 @@ function initHeroHeader() {
     mctx.clearRect(0, 0, W, H);
     mctx.save();
     mctx.translate(W * 0.5, H * 0.5);
-    mctx.scale(1.06, 2.52);
+    mctx.scale(1.04, 2.58);
     mctx.font = '600 198px "Geist", -apple-system, BlinkMacSystemFont, sans-serif';
     mctx.textAlign = "center";
     mctx.textBaseline = "middle";
     mctx.fillStyle = "#FFFFFF";
     mctx.strokeStyle = "#FFFFFF";
-    mctx.lineWidth = 10;
+    mctx.lineWidth = 17;
     mctx.lineJoin = "round";
     mctx.strokeText("CLIP STUDIO", 0, 0);
     mctx.fillText("CLIP STUDIO", 0, 0);
@@ -86,36 +86,59 @@ function initHeroHeader() {
 
   function renderSilkBuffer(phase) {
     if (!sctx) return;
-    /* Deep indigo-cobalt to royal-orchid backdrop */
-    var bg = sctx.createLinearGradient(0, 0, SW, SH);
-    bg.addColorStop(0.0, "#1A2B72");
-    bg.addColorStop(0.28, "#2946C8");
-    bg.addColorStop(0.55, "#5A3FD6");
-    bg.addColorStop(0.82, "#874FE8");
-    bg.addColorStop(1.0, "#7654E0");
+    /* Saturated deep navy -> cobalt -> electric blue -> deep purple -> violet base */
+    var bg = sctx.createLinearGradient(0, 0, SW, SH * 0.9);
+    bg.addColorStop(0.0, "#17234F");
+    bg.addColorStop(0.24, "#2454D8");
+    bg.addColorStop(0.50, "#3A37C8");
+    bg.addColorStop(0.76, "#5C2BC4");
+    bg.addColorStop(1.0, "#6534D8");
     sctx.fillStyle = bg;
     sctx.fillRect(0, 0, SW, SH);
 
-    /* Dark atmospheric trough at upper-left & upper-right for high 3D contrast */
-    var darkTop = sctx.createLinearGradient(0, 0, 0, SH * 0.52);
-    darkTop.addColorStop(0, "rgba(18, 28, 76, 0.86)");
-    darkTop.addColorStop(1, "rgba(18, 28, 76, 0)");
-    sctx.fillStyle = darkTop;
-    sctx.fillRect(0, 0, SW, SH * 0.55);
+    /* Dimensional top-edge shadow inside upper stems */
+    var topShade = sctx.createLinearGradient(0, 0, 0, SH * 0.44);
+    topShade.addColorStop(0, "rgba(18, 24, 68, 0.72)");
+    topShade.addColorStop(1, "rgba(18, 24, 68, 0)");
+    sctx.fillStyle = topShade;
+    sctx.fillRect(0, 0, SW, SH * 0.46);
 
-    /* Sweeping silky volumetric folds (low-res upscaling yields silky natural blur!) */
-    var folds = [
-      { y: SH * 0.44, tilt: 0.14, amp: 13, freq: 0.032, sp: 0.55, r: 24, col: "rgba(38, 92, 255, 0.90)" },
-      { y: SH * 0.56, tilt: -0.10, amp: 15, freq: 0.038, sp: -0.68, r: 21, col: "rgba(156, 98, 255, 0.88)" },
-      { y: SH * 0.62, tilt: 0.08, amp: 12, freq: 0.042, sp: 0.48, r: 16, col: "rgba(116, 178, 255, 0.82)" },
-      { y: SH * 0.52, tilt: -0.06, amp: 14, freq: 0.036, sp: -0.62, r: 11, col: "rgba(232, 212, 255, 0.84)" },
-      { y: SH * 0.48, tilt: 0.09, amp: 11, freq: 0.040, sp: 0.52, r: 7, col: "rgba(255, 255, 255, 0.72)" },
+    /* Saturated cobalt & royal-purple sweeping aurora ribbons (zero milky white wash) */
+    var baseRibbons = [
+      { y: SH * 0.50, tilt: 0.14, amp: 14, freq: 0.032, sp: 0.52, r: 22, col: "rgba(36, 84, 216, 0.88)" },
+      { y: SH * 0.62, tilt: -0.10, amp: 15, freq: 0.036, sp: -0.62, r: 20, col: "rgba(73, 33, 165, 0.92)" },
+      { y: SH * 0.54, tilt: -0.06, amp: 13, freq: 0.039, sp: 0.48, r: 14, col: "rgba(101, 52, 216, 0.84)" },
     ];
+    for (var bi = 0; bi < baseRibbons.length; bi++) {
+      var br = baseRibbons[bi];
+      sctx.strokeStyle = br.col;
+      sctx.lineWidth = br.r;
+      sctx.lineCap = "round";
+      sctx.lineJoin = "round";
+      sctx.beginPath();
+      for (var bx = -8; bx <= SW + 8; bx += 5) {
+        var bnx = bx / SW;
+        var blift = Math.max(0, 1 - Math.abs(bnx - pointerX) * 2.5) * pointerVel * 5;
+        var by =
+          br.y + (bnx - 0.5) * SH * br.tilt +
+          Math.sin(bx * br.freq + phase * br.sp + bi * 1.4) * br.amp +
+          Math.cos(bx * br.freq * 1.45 - phase * br.sp * 0.6) * (br.amp * 0.30) - blift;
+        if (bx === -8) sctx.moveTo(bx, by);
+        else sctx.lineTo(bx, by);
+      }
+      sctx.stroke();
+    }
 
+    /* Controlled lavender / electric-blue crest highlights */
+    var crests = [
+      { y: SH * 0.56, tilt: -0.10, amp: 14, freq: 0.036, sp: -0.62, r: 8, col: "rgba(49, 92, 235, 0.78)" },
+      { y: SH * 0.53, tilt: -0.07, amp: 13, freq: 0.039, sp: 0.48, r: 5.5, col: "rgba(165, 138, 255, 0.66)" },
+      { y: SH * 0.51, tilt: -0.05, amp: 12, freq: 0.041, sp: 0.50, r: 2.8, col: "rgba(220, 212, 255, 0.56)" },
+    ];
     sctx.save();
     sctx.globalCompositeOperation = "screen";
-    for (var fi = 0; fi < folds.length; fi++) {
-      var fd = folds[fi];
+    for (var fi = 0; fi < crests.length; fi++) {
+      var fd = crests[fi];
       sctx.strokeStyle = fd.col;
       sctx.lineWidth = fd.r;
       sctx.lineCap = "round";
@@ -123,13 +146,11 @@ function initHeroHeader() {
       sctx.beginPath();
       for (var sx = -8; sx <= SW + 8; sx += 5) {
         var nx = sx / SW;
-        var lift = Math.max(0, 1 - Math.abs(nx - pointerX) * 2.5) * pointerVel * 6;
+        var lift = Math.max(0, 1 - Math.abs(nx - pointerX) * 2.5) * pointerVel * 5;
         var sy =
-          fd.y +
-          (nx - 0.5) * SH * fd.tilt +
-          Math.sin(sx * fd.freq + phase * fd.sp + fi * 1.35) * fd.amp +
-          Math.cos(sx * fd.freq * 1.5 - phase * fd.sp * 0.6) * (fd.amp * 0.35) -
-          lift;
+          fd.y + (nx - 0.5) * SH * fd.tilt +
+          Math.sin(sx * fd.freq + phase * fd.sp + fi * 1.1) * fd.amp +
+          Math.cos(sx * fd.freq * 1.45 - phase * fd.sp * 0.6) * (fd.amp * 0.30) - lift;
         if (sx === -8) sctx.moveTo(sx, sy);
         else sctx.lineTo(sx, sy);
       }
@@ -137,18 +158,18 @@ function initHeroHeader() {
     }
     sctx.restore();
 
-    /* Warm lavender bloom along bottom right letterforms */
-    var bloomR = sctx.createRadialGradient(SW * 0.86, SH * 0.62, 2, SW * 0.86, SH * 0.62, SW * 0.36);
-    bloomR.addColorStop(0, "rgba(216, 164, 255, 0.55)");
-    bloomR.addColorStop(1, "rgba(216, 164, 255, 0)");
-    sctx.fillStyle = bloomR;
+    /* Rich saturated purple atmosphere on right stems (D-I-O) */
+    var purpleGlow = sctx.createRadialGradient(SW * 0.84, SH * 0.58, 4, SW * 0.84, SH * 0.58, SW * 0.36);
+    purpleGlow.addColorStop(0, "rgba(124, 58, 237, 0.58)");
+    purpleGlow.addColorStop(1, "rgba(101, 52, 216, 0)");
+    sctx.fillStyle = purpleGlow;
     sctx.fillRect(0, 0, SW, SH);
 
-    /* Deep cobalt bloom along bottom left letterforms */
-    var bloomL = sctx.createRadialGradient(SW * 0.14, SH * 0.64, 2, SW * 0.14, SH * 0.64, SW * 0.32);
-    bloomL.addColorStop(0, "rgba(74, 134, 255, 0.52)");
-    bloomL.addColorStop(1, "rgba(74, 134, 255, 0)");
-    sctx.fillStyle = bloomL;
+    /* Deep cobalt intensity on left stems (C-L-I-P) */
+    var cobaltGlow = sctx.createRadialGradient(SW * 0.16, SH * 0.62, 4, SW * 0.16, SH * 0.62, SW * 0.32);
+    cobaltGlow.addColorStop(0, "rgba(49, 92, 235, 0.52)");
+    cobaltGlow.addColorStop(1, "rgba(36, 84, 216, 0)");
+    sctx.fillStyle = cobaltGlow;
     sctx.fillRect(0, 0, SW, SH);
   }
 
@@ -159,59 +180,60 @@ function initHeroHeader() {
     ctx.clearRect(0, 0, W, H);
     ctx.save();
 
-    /* 1. Draw silky aurora buffer scaled up with high smoothing */
+    /* 1. Draw deep silky aurora buffer scaled up smoothly */
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
     ctx.drawImage(silkCanvas, 0, 0, SW, SH, 0, 0, W, H);
 
-    /* 2. Soft luminous center-mirrored equalizer bars on Left (CL) & Right (DIO) */
-    var axisY = H * 0.60 + Math.sin(phase * 0.5) * 3;
-    var step = 10;
+    /* 2. Subtle high-frequency background audio ticks inside letterforms */
+    var axisY = H * 0.60 + Math.sin(phase * 0.45) * 3;
+    for (var f = 0; f < W; f += 6) {
+      var fu = f / W;
+      var fAmp = 14 + 46 * Math.abs(Math.sin(f * 0.017 + phase * 1.1)) * (0.4 + 0.6 * hash(f * 0.13));
+      var fEnv = (fu < 0.34 || fu > 0.66) ? 0.22 : 0.08;
+      ctx.fillStyle = "rgba(169, 201, 255, " + fEnv.toFixed(2) + ")";
+      ctx.fillRect(f, axisY - fAmp * 0.5, 1.5, fAmp);
+    }
+
+    /* 3. Crisp center-mirrored equalizer bars bursting across CL & DIO */
+    var step = 9;
     var count = Math.floor(W / step);
     for (var i = 0; i < count; i++) {
       var u = i / count;
-      var g1 = Math.exp(-Math.pow((u - 0.19) / 0.08, 2));
-      var g2 = Math.exp(-Math.pow((u - 0.81) / 0.08, 2));
-      var g3 = Math.exp(-Math.pow((u - 0.09) / 0.055, 2));
-      var g4 = Math.exp(-Math.pow((u - 0.91) / 0.055, 2));
-      var env = Math.min(1, g1 + g2 + g3 * 0.6 + g4 * 0.6);
+      var g1 = Math.exp(-Math.pow((u - 0.19) / 0.075, 2));
+      var g2 = Math.exp(-Math.pow((u - 0.81) / 0.075, 2));
+      var g3 = Math.exp(-Math.pow((u - 0.085) / 0.048, 2));
+      var g4 = Math.exp(-Math.pow((u - 0.915) / 0.048, 2));
+      var env = Math.min(1, g1 + g2 + g3 * 0.62 + g4 * 0.62);
       if (env < 0.06) continue;
-      var n1 = 0.25 + 0.75 * Math.abs(Math.sin(i * 0.58 + phase * 1.9));
-      var n2 = 0.42 + 0.58 * hash(i * 0.71 + Math.floor(phase * 1.1) * 0.09);
+      var n1 = 0.28 + 0.72 * Math.abs(Math.sin(i * 0.60 + phase * 1.9));
+      var n2 = 0.44 + 0.56 * hash(i * 0.71 + Math.floor(phase * 1.1) * 0.09);
       var prox = Math.max(0, 1 - Math.abs(u - pointerX) * 3.4);
-      var h = (26 + 198 * n1 * n2) * env + prox * (24 + pointerVel * 36);
+      var h = (28 + 206 * n1 * n2) * env + prox * (22 + pointerVel * 32);
       var x = i * step;
       var yTop = axisY - h * 0.5;
       var yBot = axisY + h * 0.5;
 
       var barGrad = ctx.createLinearGradient(x, yTop, x, yBot);
-      barGrad.addColorStop(0.0, "rgba(255, 255, 255, 0)");
-      barGrad.addColorStop(0.30, "rgba(226, 236, 255, " + (0.68 * env).toFixed(2) + ")");
+      barGrad.addColorStop(0.0, "rgba(165, 138, 255, 0)");
+      barGrad.addColorStop(0.28, "rgba(186, 206, 255, " + (0.64 * env).toFixed(2) + ")");
       barGrad.addColorStop(0.50, "rgba(255, 255, 255, " + (0.86 * env).toFixed(2) + ")");
-      barGrad.addColorStop(0.70, "rgba(232, 222, 255, " + (0.64 * env).toFixed(2) + ")");
-      barGrad.addColorStop(1.0, "rgba(255, 255, 255, 0)");
+      barGrad.addColorStop(0.72, "rgba(196, 176, 255, " + (0.62 * env).toFixed(2) + ")");
+      barGrad.addColorStop(1.0, "rgba(165, 138, 255, 0)");
 
       ctx.strokeStyle = barGrad;
-      ctx.lineWidth = 4.2;
+      ctx.lineWidth = 3.4;
       ctx.lineCap = "round";
       ctx.beginPath();
       ctx.moveTo(x, yTop);
       ctx.lineTo(x, yBot);
       ctx.stroke();
-
-      /* Soft glow halo */
-      ctx.strokeStyle = "rgba(182, 206, 255, " + (0.14 * env).toFixed(2) + ")";
-      ctx.lineWidth = 9.0;
-      ctx.beginPath();
-      ctx.moveTo(x, yTop + h * 0.14);
-      ctx.lineTo(x, yBot - h * 0.14);
-      ctx.stroke();
     }
 
-    /* 3. Delicate sweeping horizontal sine oscilloscope lines */
+    /* 4. Delicate flowing signal lines */
     var traces = [
-      { y: H * 0.28, col: "rgba(220, 232, 255, 0.42)", amp: 24, freq: 0.014, sp: 1.3, lw: 1.6 },
-      { y: H * 0.72, col: "rgba(244, 228, 255, 0.46)", amp: 28, freq: 0.016, sp: -1.1, lw: 1.6 },
+      { y: H * 0.28, col: "rgba(169, 201, 255, 0.52)", amp: 24, freq: 0.013, sp: 1.3, lw: 1.5 },
+      { y: H * 0.72, col: "rgba(205, 184, 255, 0.56)", amp: 28, freq: 0.015, sp: -1.1, lw: 1.5 },
     ];
     for (var ti = 0; ti < traces.length; ti++) {
       var tr = traces[ti];
@@ -228,21 +250,21 @@ function initHeroHeader() {
       ctx.stroke();
     }
 
-    /* 4. Mask cleanly to solid bold condensed "CLIP STUDIO" letterforms via pre-built maskCanvas */
+    /* 5. Mask cleanly to monumental solid filled "CLIP STUDIO" letterforms */
     if (!maskBuilt) buildMask();
     ctx.globalCompositeOperation = "destination-in";
     ctx.drawImage(maskCanvas, 0, 0);
 
-    /* 5. Crisp translucent rim edge highlight */
+    /* 6. Restrained edge definition matching Image 1 */
     ctx.globalCompositeOperation = "source-over";
     ctx.save();
     ctx.translate(W * 0.5, H * 0.5);
-    ctx.scale(1.06, 2.52);
+    ctx.scale(1.04, 2.58);
     ctx.font = '600 198px "Geist", -apple-system, BlinkMacSystemFont, sans-serif';
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.26)";
-    ctx.lineWidth = 1.4;
+    ctx.strokeStyle = "rgba(169, 201, 255, 0.30)";
+    ctx.lineWidth = 1.2;
     ctx.lineJoin = "round";
     ctx.strokeText("CLIP STUDIO", 0, 0);
     ctx.restore();

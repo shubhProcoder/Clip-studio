@@ -74,12 +74,20 @@
   --border-strong: rgba(15, 23, 42, 0.16);
   --chrome-dot: rgba(15, 23, 42, 0.18);
 
-  /* ── Hero: Lighter Twilight Cobalt/Violet Atmospheric Stage ── */
-  --hero-bg: #171D33;
-  --hero-sub: rgba(235, 241, 255, 0.84);
-  --hero-muted: rgba(203, 213, 238, 0.72);
-  --hero-nav-bg: rgba(20, 25, 44, 0.72);
-  --hero-nav-border: rgba(255, 255, 255, 0.16);
+  /* ── Hero: Saturated Navy → Cobalt → Violet Atmospheric Stage ─ */
+  --hero-bg: #17234F;
+  --hero-navy: #17234F;
+  --hero-cobalt: #2454D8;
+  --hero-electric: #315CEB;
+  --hero-violet: #6534D8;
+  --hero-purple: #4921A5;
+  --hero-lavender: #A58AFF;
+  --hero-orange: #FF754D;
+  --hero-sky: #A9C9FF;
+  --hero-sub: rgba(235, 241, 255, 0.88);
+  --hero-muted: rgba(203, 213, 238, 0.76);
+  --hero-nav-bg: rgba(16, 24, 54, 0.44);
+  --hero-nav-border: rgba(255, 255, 255, 0.28);
 
   /* ── Dark Obsidian Hardware Monitor Frame ──────────────────── */
   --monitor: #0C0D11;

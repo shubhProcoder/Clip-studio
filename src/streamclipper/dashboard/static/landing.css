@@ -113,12 +113,12 @@ footer {
   height: 58px;
   padding: 0 10px 0 18px;
   border-radius: var(--r-pill);
-  background: rgba(18, 28, 58, 0.24);
-  backdrop-filter: blur(22px) saturate(145%);
-  -webkit-backdrop-filter: blur(22px) saturate(145%);
-  border: 1px solid rgba(255, 255, 255, 0.40);
+  background: var(--hero-nav-bg);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  border: 1px solid var(--hero-nav-border);
   color: var(--white);
-  box-shadow: 0 16px 40px rgba(15, 24, 52, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+  box-shadow: 0 14px 36px rgba(10, 16, 40, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -301,12 +301,12 @@ footer {
 }
 
 .btn-cta-grad {
-  background: linear-gradient(135deg, #4E6BFF 0%, #7C3AED 100%);
+  background: linear-gradient(135deg, var(--hero-cobalt) 0%, var(--hero-violet) 100%);
   color: var(--white);
   height: 48px;
   padding: 0 26px;
   font-size: 15px;
-  box-shadow: 0 12px 30px rgba(72, 68, 232, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  box-shadow: 0 10px 26px rgba(36, 84, 216, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.20);
 }
 
 .btn-cta-grad:hover {
@@ -314,20 +314,20 @@ footer {
 }
 
 .btn-hero-sec {
-  background: rgba(255, 255, 255, 0.24);
-  border-color: rgba(255, 255, 255, 0.46);
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.38);
   color: var(--white);
   height: 48px;
   padding: 0 26px;
   font-size: 15px;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 8px 24px rgba(15, 24, 52, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.30);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 22px rgba(12, 18, 44, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }
 
 .btn-hero-sec:hover {
-  background: rgba(255, 255, 255, 0.34);
-  border-color: rgba(255, 255, 255, 0.62);
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.56);
 }
 
 .hero-text-link {
@@ -345,21 +345,23 @@ footer {
   text-decoration-color: var(--white);
 }
 
-/* ── 1. Hero: Exact Luminous Sky-Periwinkle-Coral Stage ────────────── */
+/* ── 1. Hero: Deep Navy → Cobalt → Saturated Violet Stage ──────────── */
 .hero {
   position: relative;
   width: 100%;
   min-height: 820px;
   padding: 178px 0 0;
   color: var(--white);
-  background-color: #4668B2;
+  background-color: var(--hero-navy);
   background-image:
-    radial-gradient(ellipse 68% 60% at 8% 10%, #1F3060 0%, transparent 66%),
-    radial-gradient(ellipse 58% 54% at 92% 10%, #4472C9 0%, transparent 64%),
-    radial-gradient(ellipse 56% 52% at 97% 95%, #F79A7B 0%, transparent 62%),
-    radial-gradient(ellipse 64% 52% at 8% 98%, #79B2F2 0%, transparent 66%),
-    radial-gradient(ellipse 54% 40% at 50% 100%, #EEF4FC 0%, transparent 72%),
-    linear-gradient(180deg, #243668 0%, #5074CC 50%, #BFD5F4 100%);
+    radial-gradient(ellipse 60% 56% at 8% 8%, #17234F 0%, transparent 64%),
+    radial-gradient(ellipse 52% 48% at 96% 8%, rgba(169, 201, 255, 0.48) 0%, transparent 58%),
+    radial-gradient(ellipse 58% 62% at 68% 54%, rgba(101, 52, 216, 0.78) 0%, transparent 64%),
+    radial-gradient(ellipse 54% 58% at 28% 58%, rgba(36, 84, 216, 0.78) 0%, transparent 64%),
+    radial-gradient(ellipse 46% 42% at 96% 96%, rgba(255, 117, 77, 0.56) 0%, transparent 60%),
+    radial-gradient(ellipse 62% 52% at 6% 98%, rgba(169, 201, 255, 0.78) 0%, transparent 66%),
+    radial-gradient(ellipse 52% 38% at 50% 100%, #DCE8FB 0%, transparent 70%),
+    linear-gradient(180deg, #17234F 0%, #2454D8 46%, #4921A5 82%, #A9C9FF 100%);
   overflow: hidden;
   text-align: center;
   display: flex;
@@ -397,9 +399,9 @@ footer {
 .hero-copy::before {
   content: "";
   position: absolute;
-  inset: -32px -90px;
+  inset: -28px -80px;
   z-index: -1;
-  background: radial-gradient(ellipse 56% 58% at 50% 48%, rgba(28, 36, 78, 0.24) 0%, rgba(28, 36, 78, 0) 100%);
+  background: radial-gradient(ellipse 56% 58% at 50% 48%, rgba(23, 35, 79, 0.36) 0%, rgba(23, 35, 79, 0) 100%);
   pointer-events: none;
 }
 
@@ -446,12 +448,11 @@ footer {
   display: inline-block;
   width: 15px;
   height: 15px;
-  margin-left: 10px;
+  margin-left: 9px;
   border-radius: 50%;
-  background: #FF3B30;
-  box-shadow: 0 0 18px rgba(255, 59, 48, 0.72);
-  vertical-align: 0.06em;
-  animation: rec-pulse 2.4s ease-in-out infinite;
+  background: var(--hero-orange);
+  box-shadow: 0 1px 4px rgba(23, 35, 79, 0.28);
+  vertical-align: 0.05em;
 }
 
 @keyframes rec-pulse {
@@ -516,10 +517,10 @@ footer {
   margin: 0 auto;
   background: #0F1016;
   border-radius: 14px 14px 0 0;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-bottom: 0;
   overflow: hidden;
-  box-shadow: 0 -8px 40px rgba(15, 24, 52, 0.22), 0 32px 84px rgba(10, 14, 28, 0.45);
+  box-shadow: 0 -10px 44px rgba(15, 22, 58, 0.30), 0 32px 84px rgba(10, 14, 34, 0.52);
   text-align: left;
 }
 
