@@ -56,7 +56,8 @@ def test_host_header_and_csrf_and_origin(dash):
     st, hdrs, _ = dash.req("GET", "/welcome")
     assert st == 200
     assert hdrs["Content-Security-Policy"] == (
-        "default-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; object-src 'none'; frame-ancestors 'none'"
+        "default-src 'self'; font-src 'self'; img-src 'self' data:; "
+        "media-src 'self'; object-src 'none'; frame-ancestors 'none'"
     )
     assert dash.req("GET", "/api/jobs", headers={"Host": f"evil.example:{dash.port}"})[0] == 403
     body = {"source": "https://example.com/v"}

@@ -93,7 +93,10 @@ FILE_TYPES = {
     ".csv": "text/csv; charset=utf-8",
     ".json": "application/json; charset=utf-8",
 }
-CSP = "default-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; object-src 'none'; frame-ancestors 'none'"
+CSP = (
+    "default-src 'self'; font-src 'self'; img-src 'self' data:; "
+    "media-src 'self'; object-src 'none'; frame-ancestors 'none'"
+)
 LOOPBACK = ("127.0.0.1", "localhost", "::1")
 UPLOAD_CHUNK = 1 << 20
 SEND_CHUNK = 256 * 1024
