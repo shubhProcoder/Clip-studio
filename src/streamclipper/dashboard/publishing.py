@@ -49,7 +49,15 @@ class Publisher:
         self.schedules = set()  # job ids with a running Schedule week
         self.connecting = {"running": False, "error": ""}
         self.queue = QueueStore(store.ws)
-        threading.Thread(target=self._queue_loop, daemon=True, name="publish-queue").start()
+        self._stop = threading.Event()
+        self._queue_thread = threading.Thread(target=self._queue_loop, daemon=True, name="publish-queue")
+        self._queue_thread.start()
+
+    def close(self, wait: float = 2.0) -> None:
+        """Stop the background publishing queue loop."""
+        self._stop.set()
+        if self._queue_thread.is_alive():
+            self._queue_thread.join(timeout=wait)
 
     # ---- settings ---------------------------------------------------------------------------------------
 
@@ -243,9 +251,10 @@ class Publisher:
             self.queue.mark_failed(item["id"], f"{type(e).__name__}: {e}"[:500])
 
     def _queue_loop(self) -> None:
-        while True:
-            time.sleep(15)
+        while not self._stop.wait(15):
             for item in self.queue.due():
+                if self._stop.is_set():
+                    break
                 claimed = self.queue.claim(item["id"])
                 if claimed:
                     try:

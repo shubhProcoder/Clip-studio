@@ -316,6 +316,7 @@ class DashboardServer(ThreadingHTTPServer):
         return st
 
     def close_dashboard(self, wait: float = 30.0):
+        self.publisher.close(min(wait, 2.0))
         self.runner.shutdown(wait)
         self.server_close()
 
